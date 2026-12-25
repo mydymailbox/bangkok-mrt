@@ -10,7 +10,7 @@ body='''
         g=at('2026-12-28T'+h);ok('sky '+h,g.evaluate("document.querySelector('#hero').dataset.t")==t);g.evaluate('scrollTo(0,0)');g.wait_for_timeout(1700);g.screenshot(path=SHOTS+f'/home-{h[:2]}.png')
     # 標題用到的字都有下載
     font=set(urllib.parse.unquote(re.search(r'LXGW[^"]*text=([^"]+)"',open('index.html').read())[1]))
-    txt=''.join(g.locator('#home h2,#home .wk1 b,#hero h1').all_inner_texts());miss={c for c in txt if '\\u4e00'<=c<='\\u9fff'}-font-set('曼谷捷運怎麼搭');ok('font glyphs',not miss,miss)
+    txt=''.join(g.locator('#home h2,#home .wk1 b,#hero h1').all_inner_texts())+'今天的車票，收好了我的車票分享路線';miss={c for c in txt if '\\u4e00'<=c<='\\u9fff'}-font-set('曼谷捷運怎麼搭');ok('font glyphs',not miss,miss)
     # 機場
     g=at('2026-12-28T14:00');g.tap('[data-qk=air]');g.wait_for_timeout(100);g.screenshot(path=SHOTS+'/air.png');g.tap('[data-air] >> nth=0');g.wait_for_timeout(150);ok('air asks dest',vis(g,'ov') and not vis(g,'sh'));g.fill('#q','E4');g.press('#q','Enter');g.wait_for_timeout(150);ok('air route','Suvarnabhumi' in g.inner_text('#bfrom') and g.is_visible('.dir'))
     # 回酒店：沒存過先請使用者存，存過直接查路線

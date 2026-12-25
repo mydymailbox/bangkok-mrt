@@ -31,9 +31,11 @@
 | `sky()`、`#hero[data-t]` | 首頁插畫與問候，依曼谷時間分早、白天、傍晚、夜裡 |
 | `WK`、`walkSheet()` | 散步路線。景點名稱要和 `P` 一致，暫停開放的會自動略過 |
 | `airSheet()`、`lastSheet()` | 「機場進市區」「末班車」捷徑。「回酒店」用圖示是酒店的常用車站 |
+| `shareRoute()`、`openShared()` | 分享路線。連結是 `#r=起點~終點`（車站代號或景點編號 `p0`），放在 `#` 後面所以不會送到伺服器；常用車站只給車站代號 |
+| `TK`、`tkDraw()`、`tkOpen()` | 紀念車票，用 canvas 在手機上畫。站名字型一次下載全部站名的用字，不能改成只下載單張車票的字，否則會洩漏行程 |
 | `layer()`、`hist()` | 視窗與手機返回鍵 |
 
-localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`、`m`、`cal`、`osm`。
+localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`、`m`、`cal`、`osm`、`tix`（紀念車票）。
 
 ## 資料來源與判斷
 
