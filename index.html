@@ -93,7 +93,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .strip{display:flex;gap:4px;margin:16px 0 18px;height:34px}.strip span{background:var(--c);color:var(--t);border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;min-width:10px}.strip .k{background:none;flex:none;width:20px;color:var(--mut)}.strip svg{width:20px;height:20px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px;margin-bottom:18px}.seg button{min-height:44px;border-radius:13px;text-align:center;font-weight:700}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg [aria-pressed=true] small{color:inherit}
 .ride{border-radius:22px;background:var(--soft);overflow:hidden}
-.dir{background:var(--c);color:var(--t);padding:14px 18px;display:flex;align-items:center;gap:12px}.dir div{flex:1}.dir small{display:block;font-size:14px;font-weight:600}.dir b{display:block;font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.dir{background:var(--c);color:var(--t);padding:14px 18px;display:flex;align-items:center;gap:12px}.dir div{flex:1;min-width:0}.pf{flex:none;min-width:76px;text-align:center;background:#fff;color:#1b1027;border-radius:16px;padding:8px 8px 9px}.dir .pf b{font-size:38px;font-weight:900;line-height:1}.dir .pf small{font-size:13px;margin-top:3px}.opp{background:light-dark(#ffe9d6,#3b2119);padding:11px 18px;font-size:15px;line-height:1.5}.opp b{display:block;font-size:16px}.chk{font-size:15px;margin-bottom:2px}.dir small{display:block;font-size:14px;font-weight:600}.dir b{display:block;font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .stops{padding:18px;position:relative}.sp{position:relative;padding-left:34px}.ride{--l:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 28%))}.sp::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--l);z-index:1}
 .sp::after{content:"";position:absolute;left:7px;width:6px;top:14px;bottom:-14px;background:var(--l)}.sp.z::after{display:none}
 .sp b{font-size:20px;font-weight:900;line-height:1.35}.sp .n{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -567,6 +567,10 @@ function legs(p){const out=[];let min=0,x=0;
   if(k==='ride'){const up=b.i>a.i;if(last&&last.ride&&last.l===a.l){last.stops.push(b.c);last.min+=m;last.i1=b.i}else{min+=hw(a.l)/2;x++;out.push({ride:1,min:m,l:a.l,up,i0:a.i,i1:b.i,via:a.l==='BL'&&(up?a.i<10:a.i>10),stops:[a.c,b.c]})}}
   else out.push({a:a.c,b:b.c,al:a.l,bl:b.l,m})}
  return{legs:out,min:Math.max(1,Math.round(min)),x:Math.max(0,x-1)}}
+// 月台號碼。藍線每站都查證過；其他線只列查證過的車站，沒列的就不顯示。[往路線末端, 往路線起點]
+const PFS={PP:[1,2,['PP1','PP2','PP6','PP11','PP15']],SK:[1,2,['N24','N17','N8','N3','CEN','E4','E9','E15','E23']],SL:[3,4,['W1','CEN','S2','S6','S12']],GL:[1,2,['G1','G3']],YL:[1,2,['YL1','YL11','YL23']]};
+function pf(l,i,up){if(l==='BL')return i===0?(up?'3、4':null):up?1:2;if(l==='PP'&&i===15&&!up)return 4;const p=PFS[l];return p&&p[2].includes(L[l][6][i])?p[up?0:1]:null}
+const endOf=(l,up)=>L[l][6][up?L[l][6].length-1:0],viaOf=(l,i,up)=>l==='BL'&&(up?i<10:i>10)?'經 Bang Sue':'';
 // 這段車的末班時刻（要能一路坐到下車站）
 function lastOf(g){let best=null;for(const t of TT.LT[g.l]){const f=x=>{for(let j=0;j+1<t.length;j++){const[a,p]=t[j],[b,q]=t[j+1];if((x-a)*(x-b)<=0)return p+(q-p)*(b===a?0:(x-a)/(b-a))}return null};
   if((t[t.length-1][0]>t[0][0])!==g.up)continue;const a=f(g.i0);if(a!==null&&f(g.i1)!==null&&(best===null||a>best))best=a}return best}
@@ -696,7 +700,7 @@ function locate(){if(wid!==null)navigator.geolocation.clearWatch(wid);if(!near){
   if(!touched&&(first||!sel.to)&&(!sel.from||sel.from.k!=='s'+n[0].g))set('from','s'+n[0].g);else if(was!=='ok')draw();else upd();
   if(q.acc<=200||Date.now()-t0>3e4)first=false},
   e=>{if(e.code===1){geo='deny';near=null;me=null;draw()}else if(!near){geo='fail';draw()}else upd()},{enableHighAccuracy:true,timeout:20000,maximumAge:3000})}
-const relocate=()=>{touched=false;first=true;near=null;man=null;an=null;rest=false;off=false;locate()};
+const relocate=()=>{touched=false;first=true;near=null;man=null;an=null;rest=false;off=false;bad=atS=null;locate()};
 document.addEventListener('visibilitychange',()=>{if(wid===null)return;if(document.hidden)navigator.geolocation.clearWatch(wid);else{if(shown&&Date.now()-drawn>3e5&&!moving())draw();if(geo!=='deny')locate();if(wantLock)keep()}});
 setInterval(()=>{if(!document.hidden&&shown&&an)upd()},5000);
 
@@ -720,8 +724,17 @@ function est(F,t){ // 地下收不到定位時，用行車時間往前推估，�
  let left=(t-an.t)/6e4,u=an.u;
  for(;;){const i=Math.floor(u+1e-9);if(i+1>=F.length||F[i].g!==F[i+1].g){u=i;break}const m=segM(F,i),need=(1-(u-i))*m;if(left<need){u+=left/m;break}left-=need;u=i+1}
  return{u,e:true}}
+// 搭錯方向：剛才在上車站，現在卻沿同一條線往反方向走了 600 公尺以上
+let atS=null,bad=null;
+function wrongWay(F,q,t){const legs=shown.legs.filter(g=>g.ride);for(const g of legs)if(dist(q,pos(g.stops[0]))<.35){atS={g,t};bad=null;return}
+ const g=atS&&legs.includes(atS.g)&&t-atS.t<9e5?atS.g:null;if(!g){if(bad&&!legs.includes(bad.g))bad=null;return}
+ const st=L[g.l][6],d=g.up?-1:1,o=xy(pos(g.stops[0]));let near1=1/0,on=null;
+ for(let i=g.i0;st[i+d]&&Math.abs(i-g.i0)<4;i+=d){const a=xy(pos(st[i])),c=xy(pos(st[i+d])),p=xy(q),x=c[0]-a[0],y=c[1]-a[1],u=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1))),e=Math.hypot(a[0]+x*u-p[0],a[1]+y*u-p[1])*.111;if(e<near1){near1=e;on=u>.85?i+2*d:i+d}}
+ const f=xy(pos(g.stops[1])),p=xy(q),ok=proj(F,q);
+ if(near1<.35&&dist(q,pos(g.stops[0]))>.6&&!(ok.d<.35&&ok.u>.15))bad={g,next:st[on]||st[on-d]};else if(ok.d<.35&&ok.u>.3)bad=null}
 function track(q){const F=flat();if(!F.length)return;const k=key(),t=Date.now();if(an&&an.k!==k)an=null;
  if(q.acc>700){vague=true;return}vague=false;
+ if(q.acc<=300)wrongWay(F,q,t);
  const b=proj(F,q),good=q.acc<=150,lim=good?.7:Math.max(.7,q.acc/1000*1.2);
  if(man!==null){if(q.acc<=300&&b.d<=lim&&(!manAt||dist(q,manAt)>.3)){man=null;an=null}else return}
  if(b.d>lim){if(good&&(++miss>=2||!an)){an=null;off=true}return}
@@ -740,7 +753,7 @@ function trip(){const F=flat();if(!F.length)return null;const k=key();if(man!==n
  return{F,n,at,e,pre:n===0&&at&&!e&&an.pre&&an.d0>.3,walk:n===0&&at&&!e&&!an.mt&&an.d0>.3?an.d0:0,old:!e&&t-an.t>45e3?Math.round((t-an.t)/6e4):null}}
 function say(T){const x=T.F[T.n],q=x.g.stops,rem=x.end-x.i,what=x.fin?'下車':'轉車',c=T.at?x.c:q[x.i+1],S0=S[c];
  return{x,rem,c,top:T.walk?'先走到':T.e?(T.at?'推估到':'推估正開往'):T.old!=null?'最後收到的位置':T.at&&!T.pre?'你現在在':'正開往',zh:S0[0],en:S0[1],now:rem<=1&&!T.walk,
-  go:T.over?'可能坐過站了，請看月台站名確認':T.walk?`離車站約 ${km(T.walk*1.3)}，上車後搭 ${rem} 站${what}`:rem===0?`到了，在這站${what}`:rem===1?`下一站就要${what}`:x.i===0&&T.at&&!T.pre?`從這裡上車，搭 ${rem} 站${what}`:`再 ${rem} 站${what}`}}
+  go:T.over?'可能坐過站了，請看月台站名確認':T.walk?`離車站約 ${km(T.walk*1.3)}，上車後搭 ${rem} 站${what}`:rem===0?`到了，在這站${what}`:rem===1?`下一站就要${what}`:x.i===0&&T.at&&!T.pre?`${(p=>p?p+' 號月台上車':'從這裡上車')(pf(x.g.l,x.g.i0,x.g.up))}，往 ${S[endOf(x.g.l,x.g.up)][1]}，搭 ${rem} 站${what}`:`再 ${rem} 站${what}`}}
 const weak=T=>{const t=T.e?'目前收不到準確定位，依行車時間推估，請對照車上站名。':T.old!=null?`${T.old<1?'剛才':T.old+' 分鐘前'}之後沒有收到新的位置，可以按下方按鈕校正。`:me&&me.acc>300&&!T.man?'定位訊號較弱，站名可能有誤差，可用下方按鈕校正。':'';return t?`<p class="wk">${t}</p>`:''};
 // 按「我上車了」：從那一站開始依行車時間推估
 function board(){const T=trip(),F=flat(),t=Date.now();if(!F.length)return;let n=T?T.n:0;if(F[n].i===F[n].end&&n+1<F.length)n++;man=null;off=false;miss=0;an={k:key(),u:n,t,g:t-3e4,mt:t,r:n,d0:0};upd(1)}
@@ -754,12 +767,12 @@ let buzz='';
 let press=false,late=false;const put=(el,h)=>{if(el._h!==h){el._h=h;const f=el.contains(document.activeElement)&&document.activeElement.dataset.st;el.innerHTML=h;if(f){const b=el.querySelector(`[data-st="${f}"]:not(:disabled)`)||el.querySelector('[data-st]:not(:disabled)');if(b)b.focus({preventScroll:true})}}};
 addEventListener('pointerdown',()=>{press=true},true);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>setTimeout(()=>{press=false;if(late){late=false;upd()}},60),true);
 function upd(now){if(press&&!now){late=true;return}if(me&&geo==='ok'&&shown&&man===null&&(!an||an.k!==key())&&!off)track(me);const T=trip(),el=$('live');
- if(el){if(T){const v=say(T),l=v.x.g.l,t=v.top+' '+v.zh+' '+v.en+'，'+v.go;if($('say').textContent!==t)$('say').textContent=t;
+ if(el){if(T&&!(bad&&!T.man&&shown.legs.includes(bad.g))){const v=say(T),l=v.x.g.l,t=v.top+' '+v.zh+' '+v.en+'，'+v.go;if($('say').textContent!==t)$('say').textContent=t;
    const al=v.now&&(an&&an.mt||T.man)&&!T.old;if(al&&buzz!==v.c+v.go){buzz=v.c+v.go;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
    put(el,`<div class="live${al?' al':''}" style="${css(l)}"><div class="t"><small>${v.top}</small><b>${v.zh} ${tag(v.c)}</b><span class="en">${v.en}　${S[v.c][2]}</span><p class="go${v.now?' now':''}">${v.go}</p><div class="dots" aria-hidden="true">${v.x.g.stops.map((_,i)=>`<i class="${i<=v.x.i?'d':''}"></i>`).join('')}</div>${weak(T)}</div><div class="adj"><button data-st="-1"${T.n<1?' disabled':''}>‹ 上一站</button><button data-st="1"${T.n>=T.F.length-1?' disabled':''}>下一站 ›</button></div>${tools(T)}</div>`);
    if(an&&moving()&&!T.done&&sel.from&&sel.to){const z=[Math.round(an.u*4),opt,an.k].join();if(z!==saved){saved=z;store('bkk-trip',JSON.stringify({a:sel.from.k,b:sel.to.k,o:opt,k:an.k,u:an.u,t:an.t,g:an.g,mt:an.mt}))}}else if(T.done&&saved){saved='';store('bkk-trip',null)}}
-  else{const F=flat(),why={wait:'正在找你的位置',deny:'沒有定位權限',fail:'暫時定位不到',frame:'這個畫面不開放定位',http:'這個網址不能定位'}[geo]||(vague?'定位不準，暫時無法判斷在哪一站':'');
-   put(el,!F.length||geo==='far'?'':off&&near?`<div class="live off"><div class="t"><small>${near[0].d<.3?'你現在在':'離你最近'}</small><b>${S[near[0].c][0]} ${tag(near[0].c)}</b><span class="en">${S[near[0].c][1]} 　離車站 ${km(near[0].d)}</span><p class="go">不在這條路線上</p></div><div class="adj" style="grid-template-columns:1fr"><button data-here>改從這一站出發</button></div></div>`:why?`<div class="live q"><div class="t"><small>${why}</small><p class="go">在 ${S[F[0].c][1]} 上車時按一下，就會依行車時間推估到哪一站</p></div><div class="adj b"><button data-board>我上車了</button>${geo==='deny'||geo==='fail'||vague?'<button data-loc>重新定位</button>':''}</div></div>`:'')}}
+  else{const F=flat(),B=bad&&shown&&shown.legs.includes(bad.g)?bad:null;if(B){const g=B.g,n=L[g.l][6].indexOf(B.next),p=pf(g.l,n<0?1:n,g.up),e=S[endOf(g.l,g.up)][1];$('say').textContent='可能搭錯方向了';put(el,`<div class="live al"><div class="t"><small>可能搭錯方向了</small><b>在 ${S[B.next][1]} 下車 ${tag(B.next)}</b><p class="go now">換到${p?` ${p} 號月台`:'另一邊月台'}，往 ${e}${viaOf(g.l,n,g.up)?' '+viaOf(g.l,n,g.up):''}</p><p class="wk">不用出站。</p></div><div class="adj b"><button data-here>改從目前位置重新規劃</button></div></div>`)}else{const why={wait:'正在找你的位置',deny:'沒有定位權限',fail:'暫時定位不到',frame:'這個畫面不開放定位',http:'這個網址不能定位'}[geo]||(vague?'定位不準，暫時無法判斷在哪一站':'');
+   put(el,!F.length||geo==='far'?'':off&&near?`<div class="live off"><div class="t"><small>${near[0].d<.3?'你現在在':'離你最近'}</small><b>${S[near[0].c][0]} ${tag(near[0].c)}</b><span class="en">${S[near[0].c][1]} 　離車站 ${km(near[0].d)}</span><p class="go">不在這條路線上</p></div><div class="adj" style="grid-template-columns:1fr"><button data-here>改從這一站出發</button></div></div>`:why?`<div class="live q"><div class="t"><small>${why}</small><p class="go">在 ${S[F[0].c][1]} 上車時按一下，就會依行車時間推估到哪一站</p></div><div class="adj b"><button data-board>我上車了</button>${geo==='deny'||geo==='fail'||vague?'<button data-loc>重新定位</button>':''}</div></div>`:'')}}}
  const m=$('ml');m.hidden=!(T||near);if(T){const v=say(T);put(m,`<small>${v.top}</small><b>${v.zh} ${show(v.c)}</b><p>${v.go}</p>`)}else if(near)put(m,`<small>${near[0].d<.3?'你現在在':'離你最近'}</small><b>${S[near[0].c][0]} ${show(near[0].c)}</b><p class="en">${S[near[0].c][1]}</p>`);
  if($('nb')&&!$('home').hidden){put($('nb'),nearH());nsUp()}
  if(follow&&me){const u=xy(me);V.x=u[0];V.y=u[1]}map()}
@@ -856,8 +869,8 @@ function draw(){drawn=Date.now();const a=sel.from,el=$('res');if(a&&sel.to&&sel.
  const at=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(Date.now()+r.min*6e4));
  let h=`<div id="live"></div><div class="tot"><b>${r.min}<small>分鐘</small></b><p>${!rides.length?'走路就到':r.x?`轉車 ${r.x} 次`:'不用轉車'}，現在出發<br>約 ${at} 到站</p></div><div class="strip" aria-hidden="true">${r.legs.map(g=>g.ride?`<span style="${css(g.l)};flex:${Math.max(3,g.min)} 1 0">${g.min>r.min*.17?L[g.l][0].replace(/（.*/,''):''}</span>`:`<span class="k">${ic(WALK)}</span>`).join('')}</div>`;
  if(rides.length)h+=lateH(r,G[a.g]);if(R2.length>1)h+=`<div class="seg"><button data-o="0" aria-pressed="${!opt}">較快 ${r1.min} 分</button><button data-o="1" aria-pressed="${!!opt}">少轉車 ${r2.min} 分</button></div>`;
- for(const[gi,g]of r.legs.entries()){if(g.ride){const l=L[g.l],e=l[6][g.up?l[6].length-1:0],s=g.stops,m=s.slice(1,-1);
-   h+=`<div class="ride" style="${css(g.l)}"><div class="dir"><div><small>${l[1]} ${l[0]}，往這個方向<br>約每 ${hw(g.l)} 分一班</small><b>${S[e][1]}</b><small>${g.via?'經 Bang Sue　':''}${S[e][2]}</small></div>${ic('M5 12h14M13 6l6 6-6 6')}</div><div class="stops">${stop(s[0])}<div class="mid">${m.length?`<details><summary>搭 ${s.length-1} 站，下一站 ${S[s[1]][1]}${ic(DOWN)}</summary><ul>${m.map(c=>`<li><span>${S[c][0]} <span class="en">${S[c][1]}</span></span><span class="en">${show(c)}</span></li>`).join('')}</ul></details>`:'<b>搭 1 站就下車</b>'}</div>${stop(s[s.length-1],1)}</div></div>`}
+ for(const[gi,g]of r.legs.entries()){if(g.ride){const l=L[g.l],e=l[6][g.up?l[6].length-1:0],s=g.stops,m=s.slice(1,-1),pn=pf(g.l,g.i0,g.up),opp=g.i0>0&&g.i0<l[6].length-1,po=pf(g.l,g.i0,!g.up);
+   h+=`<div class="ride" style="${css(g.l)}"><div class="dir">${pn?`<span class="pf"><b>${pn}</b><small>號月台</small></span>`:''}<div><small>${l[1]} ${l[0]}，往這個方向</small><b>${S[e][1]}</b><small>${g.via?'經 Bang Sue　':''}${S[e][2]}<br>約每 ${hw(g.l)} 分一班</small></div>${pn?'':ic('M5 12h14M13 6l6 6-6 6')}</div>${opp?`<p class="opp"><b>別搭到反方向</b>${po?`${po} 號月台`:'另一邊月台'}往 ${S[endOf(g.l,!g.up)][1]}${viaOf(g.l,g.i0,!g.up)?'（'+viaOf(g.l,g.i0,!g.up)+'）':''}，不是這班。</p>`:''}<div class="stops">${stop(s[0])}<div class="mid">${m.length?`<p class="chk">上車後第一站應該是 <b>${S[s[1]][0]} ${S[s[1]][1]}</b> ${show(s[1])}</p><details><summary>搭 ${s.length-1} 站，看全部${ic(DOWN)}</summary><ul>${m.map(c=>`<li><span>${S[c][0]} <span class="en">${S[c][1]}</span></span><span class="en">${show(c)}</span></li>`).join('')}</ul></details>`:'<b>搭 1 站就下車</b>'}</div>${stop(s[s.length-1],1)}</div></div>`}
   else{const t=!rides.length?[`走 ${g.m} 分鐘就到 ${S[g.b][1]}`,'不用搭車。']:gi===r.legs.length-1&&!same(g.al,g.bl)?[`出站後走 ${g.m} 分鐘就到 ${S[g.b][1]} ${show(g.b)}`,'不用再買票。']:gi===0&&!same(g.al,g.bl)?[`先走 ${g.m} 分鐘到 ${S[g.b][1]} ${show(g.b)}`,`在那裡進站，搭 ${L[g.bl][1]} ${L[g.bl][0]}。`]:xf(g);h+=`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${t[0]}</b></p><p>${t[1]}</p></div></div>`}}
  const sys=new Set(rides.map(x=>L[x.l][1])),pay=[];
  if(sys.has('MRT'))pay.push('MRT 可直接感應非接觸式信用卡進出站。');if(sys.has('BTS'))pay.push('BTS 請買單程票或用 Rabbit 卡，能否刷信用卡看閘門標示。');
