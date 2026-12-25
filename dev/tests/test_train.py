@@ -6,7 +6,7 @@ body='''
     tr=lambda g:g.evaluate("document.querySelector('#tt').getAttribute('transform')")
     # 沒路線，在站旁
     g=new(color_scheme='dark');fx(g,(P('BL20')[0]-.0015,P('BL20')[1]-.0005));g.tap('nav [data-v=vm]');g.wait_for_timeout(300);ok('no train w/o route',vb(g)=='hidden');g.screenshot(path=SHOTS+'/1.png');ok('theme dark',g.evaluate("document.querySelector('meta[name=theme-color]').content")!='#ff8f5e')
-    g.tap('nav [data-v=vr]');g.wait_for_timeout(100);ok('theme hero',g.evaluate("document.querySelector('meta[name=theme-color]').content")=='#ff8f5e')
+    g.tap('nav [data-v=vr]');g.wait_for_timeout(100);ok('theme hero',g.evaluate("document.querySelector('meta[name=theme-color]').content")==g.evaluate("getComputedStyle(document.querySelector('#hero')).getPropertyValue('--s0').trim()"))
     dest(g,'BL15');fx(g,P('BL20'));g.wait_for_timeout(200);g.evaluate('adv(30)');fx(g,M('BL20','BL19',.4));g.evaluate('adv(10)');fx(g,M('BL20','BL19',.55));g.wait_for_timeout(700)
     p=lambda:float(g.evaluate("document.querySelector('.trk').style.getPropertyValue('--p')"))
     a=p();g.evaluate('adv(8)');g.wait_for_timeout(2500);b_=p();ok('card moves between fixes',b_>a,(a,b_));g.screenshot(path=SHOTS+'/2.png')
