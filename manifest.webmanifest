@@ -1,0 +1,17 @@
+{
+  "id": "/bangkok-mrt/",
+  "name": "曼谷捷運怎麼搭",
+  "short_name": "曼谷捷運",
+  "description": "曼谷捷運路線、轉車與車站附近景點美食",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff8f5e",
+  "theme_color": "#ff8f5e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
