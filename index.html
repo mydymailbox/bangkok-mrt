@@ -104,6 +104,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #ml{position:absolute;left:14px;right:80px;top:calc(14px + env(safe-area-inset-top,0px));background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:12px 16px}#ml small{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--mut)}#ml b{display:block;font-size:20px;font-weight:900;line-height:1.3;margin-top:2px}#ml p{font-size:15px;font-weight:700}#fo[aria-pressed=true]{color:#1a73e8}
 #pick{position:absolute;left:14px;right:14px;bottom:14px;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--sh);cursor:default}#pick b{font-size:21px;font-weight:900}#pick div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#pick .m{background:var(--acc);color:#2a1538}
 #vs{padding:calc(24px + env(safe-area-inset-top,0px)) 0 0}#vs h2{font-size:30px}
+#fv{margin-bottom:26px}.fvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fvs button{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;align-items:center;background:var(--soft);border-radius:18px;padding:11px 12px;min-height:66px}.fic{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}.fvs b{display:block;font-size:17px;font-weight:900;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fvs .en{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fvs .ad{background:none;border:2px dashed var(--line)}.fvs .ad .fic{background:var(--soft);color:var(--ink)}.fvs .one{grid-column:1/3}
+#fs{position:fixed;inset:0;z-index:15;background:#170d2099;display:flex;align-items:flex-end}#fs>div{background:var(--card);width:100%;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}#fs .hd{margin:0 0 8px}#fs .hd h2{font-size:24px}#fs label,#fs .lb{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}#fs input[type=text]{width:100%;height:52px;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:0 16px;font-size:18px;font-weight:700}#fs .ctr{width:100%;margin:0}.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.qk button{min-height:44px;border-radius:22px;background:var(--soft);padding:0 14px 0 10px;font-weight:700;display:flex;align-items:center;gap:6px}.qk .on{background:var(--ink);color:var(--bg)}#fs .ck{display:flex;gap:12px;align-items:center;min-height:48px;font-size:16px;margin:12px 0 0}#fs .ck input{width:24px;height:24px;accent-color:var(--acc);flex:none}#fs .act .m:disabled{opacity:.45}#fs .er{color:light-dark(#b3261e,#ffb4a8);font-weight:700;margin-top:10px}.mg{display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.mg b{display:block;font-weight:900;font-size:18px;overflow-wrap:anywhere;line-height:1.3}.mg button{min-height:44px;padding:0 6px;font-weight:700}
 #sh{position:fixed;inset:0;z-index:15;background:#170d2099;display:flex;align-items:flex-end}#sh>div{background:var(--card);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;position:relative}
 #sh .ph{height:240px;border-radius:0}#sh .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;z-index:2}#sh .bd{padding:18px 18px 0}#sh .bd h2{font-size:26px}#sh .bd>p{margin-top:10px}#sh .wh{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:14px;font-weight:700}#sh .act .pill{min-height:52px}#sh .cr{font-size:13px;color:var(--mut);margin-top:14px}
 .ph{position:relative;display:block;overflow:hidden;border-radius:18px;background:var(--soft)}.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -120,7 +122,7 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 #ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 #ov .b{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}#ov .b button{width:46px;height:46px;display:grid;place-items:center;flex:none}#q{flex:1;height:50px;border:0;border-radius:25px;background:var(--soft);padding:0 20px;font-size:18px;outline-offset:0;width:100%}
 #ls{overflow:auto;flex:1;padding:6px 16px 40px;overscroll-behavior:contain}#ls h3{font-size:14px;color:var(--mut);margin:16px 0 0}
-@media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov,#sh{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
+@media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov,#sh,#fs{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
 </style>
 <div id="vs" hidden><h2 class="pad">車站附近景點</h2><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
 <footer>時間是依站距推算的估計值，不是即時班表。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
@@ -128,6 +130,7 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 <div id="vm" hidden><div id="map"><svg class="g" role="img" aria-label="曼谷軌道路網圖"></svg></div><button id="ml" hidden></button><div class="zm"><button id="zi" aria-label="放大"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="縮小"><svg class="i"><path d="M5 12h14"/></svg></button><button id="fo" aria-label="回到我的位置" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg></button></div><div id="pick" hidden></div></div>
 <nav><button data-v="vr" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.500 5H15a3.500 3.500 0 010 7H9a3.500 3.500 0 000 7h6.500"/></svg>路線</button><button data-v="vm"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>路網圖</button><button data-v="vs"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>景點</button></nav>
 <div id="sh" role="dialog" aria-modal="true" aria-label="景點介紹" hidden><div></div></div>
+<div id="fs" role="dialog" aria-modal="true" aria-label="常用車站" hidden><div></div></div>
 <div id="ov" role="dialog" aria-modal="true" aria-label="搜尋車站或景點" hidden><div class="b"><button id="bk" aria-label="返回"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="站名、代號或景點"><button id="cl" aria-label="清除"><svg class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ls"></div></div>
 <script>
 {
@@ -417,15 +420,47 @@ const show1=v=>{view=v;$('vr').hidden=v!=='vr';$('vs').hidden=v!=='vs';$('vm').h
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='vs'){spotG=null}show1(b.dataset.v)}};
 function set(w,k,by){sel[w]=k?byK[k]:null;if(by){if(w==='from')touched=true;man=null;if(k)store('bkk-rec',[k,...(store('bkk-rec')||'').split(',').filter(x=>x&&x!==k)].slice(0,6).join())}if(w==='to'||by)store('bkk-'+w,k||'');opt=0;draw()}
 
+// 常用車站（只存在這個瀏覽器）
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FI={hotel:'M3 19V6M3 16h18v3M21 16v-3a4 4 0 00-4-4h-6v7M7 12.500h.01',home:'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5',work:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',food:'M7 3v7a2.500 2.500 0 01-5 0V3M4.500 12.500V21M17 21v-7h-3V8c0-3 1.500-5 3-5z',friend:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.500-6 8-6s8 2 8 6',star:'M12 3.500l2.600 5.500 6 .800-4.400 4.200 1.100 6L12 17l-5.300 3 1.100-6L3.400 9.800l6-.800z'};
+const QK=[['酒店','hotel'],['家裡','home'],['公司','work'],['朋友家','friend'],['常去餐廳','food']];
+let FV=[],fd=null;try{const a=JSON.parse(store('bkk-fav')||'[]');if(Array.isArray(a))FV=a.filter(f=>f&&typeof f.n==='string'&&GI[f.c]!==undefined&&/^[a-z0-9]+$/.test(f.id))}catch(e){}
+function favItems(){for(let i=items.length;i--;)if(items[i].fav){delete byK[items[i].k];items.splice(i,1)}
+ for(const f of [...FV].reverse()){const g=GI[f.c],x={k:'f'+f.id,g,fav:f,raw:f.n,zh:esc(f.n),en:G[g].en,codes:G[g].codes,names:[norm(f.n)]};items.unshift(x);byK[x.k]=x}}
+favItems();
+const favSave=()=>{favItems();let ok=true;try{localStorage.setItem('bkk-fav',JSON.stringify(FV))}catch(e){ok=false}
+ for(const w of['from','to'])if(sel[w]&&sel[w].fav){const x=byK[sel[w].k]||byK['s'+sel[w].g];sel[w]=x;store('bkk-'+w,x.k)}
+ draw();favUp();return ok};
+const favH=()=>`<div class="fvs">${FV.map(f=>`<button data-f="f${f.id}"><span class="fic">${ic(FI[f.i]||FI.star)}</span><span><b>${esc(f.n)}</b><span class="en">${show(f.c)} ${S[f.c][1]}</span></span></button>`).join('')}<button class="ad${FV.length?FV.length%2?'':' one':' one'}" data-fadd><span class="fic">${ic('M12 5v14M5 12h14')}</span><span><b>加入常用</b><span class="en">${FV.length?'再存一個車站':'把酒店、家裡附近的車站存起來'}</span></span></button></div>`;
+function favUp(){if($('fv'))$('fv').innerHTML=`<div class="hd"><h2>常用</h2>${FV.length?'<button data-fman>編輯</button>':''}</div>`+favH()}
+const FX=`<button data-fx aria-label="關閉">${ic('M6 6l12 12M18 6 6 18')}</button>`;
+function favEdit(f,c){fd=f?{...f}:{id:'',n:'',i:'star',c:c||(near?near[0].c:sel.to?G[sel.to.g].codes[0]:'')};favForm()}
+function favForm(er){const b=$('fs').firstElementChild,at=me&&fd.c&&dist(me,pos(fd.c))<3;
+ b.innerHTML=`<div class="hd"><h2>${fd.id?'修改常用':'加入常用'}</h2>${FX}</div><label for="fn">名稱</label><input type="text" id="fn" maxlength="20" autocomplete="off" placeholder="例如：Asok 的酒店"><div class="qk">${QK.map(q=>`<button data-q="${q[0]}" data-i="${q[1]}" class="${fd.i===q[1]?'on':''}">${ic(FI[q[1]])}${q[0]}</button>`).join('')}</div><span class="lb">車站</span><button class="ctr" data-fst>${fd.c?`<span><b>${S[fd.c][0]} ${tag(fd.c)}</b><span class="en">${S[fd.c][1]}</span></span><em>更換</em>`:'<span><b>選擇車站</b></span><em>選擇</em>'}</button>${at||fd.la?`<label class="ck"><input type="checkbox" id="fl"${fd.la?' checked':''}><span>${fd.la?'保留記住的位置':'我現在就在這裡，記住這個位置'}<br><span class="en">之後到站會附上走回來的地圖</span></span></label>`:''}<p class="er" role="alert"${er?'':' hidden'}>${er||''}</p><div class="act"><button class="pill m" data-fsave>儲存</button></div>`;
+ $('fn').value=fd.n;$('fs').hidden=false}
+function favMan(){$('fs').firstElementChild.innerHTML=`<div class="hd"><h2>編輯常用</h2>${FX}</div>${FV.map(f=>`<div class="mg"><span class="fic">${ic(FI[f.i]||FI.star)}</span><span><b>${esc(f.n)}</b><span class="en">${show(f.c)} ${S[f.c][1]}</span></span><button data-fe="${f.id}">修改</button><button data-fd="${f.id}">刪除</button></div>`).join('')||'<p class="emp">目前沒有常用車站。</p>'}<div class="act"><button class="pill m" data-fadd>加入常用</button></div>`;$('fs').hidden=false}
+const keepN=()=>{if($('fn'))fd.n=$('fn').value};
+$('fs').onclick=e=>{const b=e.target.closest('button');if(e.target===$('fs')||(b&&'fx'in b.dataset))return void($('fs').hidden=true);if(!b)return;const d=b.dataset;
+ if(d.q){const cur=$('fn').value.trim();if(!cur||QK.some(q=>q[0]===cur))$('fn').value=d.q;fd.i=d.i;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
+ else if('fst'in d){keepN();open1('fav')}
+ else if('fsave'in d){keepN();fd.n=fd.n.trim();if(!fd.n)return favForm('請先取個名稱。');if(!fd.c)return favForm('請先選車站。');
+  const l=$('fl');if(l&&l.checked){if(!fd.la&&me){fd.la=+me.la.toFixed(5);fd.lo=+me.lo.toFixed(5)}}else{delete fd.la;delete fd.lo}
+  if(fd.id)FV=FV.map(f=>f.id===fd.id?fd:f);else{fd.id=Date.now().toString(36);FV.push(fd)}
+  if(!favSave())return favForm('這個瀏覽器不允許儲存，關掉頁面後會消失。');$('fs').hidden=true}
+ else if(d.fe)favEdit(FV.find(f=>f.id===d.fe));
+ else if(d.fd){if(b.dataset.sure){FV=FV.filter(f=>f.id!==d.fd);favSave();favMan()}else{b.dataset.sure=1;b.textContent='確定刪除'}}};
+$('fs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fn'&&!e.isComposing)e.target.blur()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fadd],[data-fman],[data-f]');if(!b)return;const d=b.dataset;if('fman'in d)favMan();else if('fadd'in d){if(!$('ov').hidden)close1();favEdit(null,d.fadd||'')}else if(d.f&&byK[d.f]){set('to',d.f,1);scrollTo(0,0);if(!sel.from)open1('from')}});
+
 // 搜尋頁
-const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span class="en">${x.p?'在 '+G[x.g].en+' 站下車':x.en+'　'+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
-function paint(){const v=$('q').value.trim();hits=find(v);const l=$('ls');
+const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span class="en">${x.fav?'常用，'+x.en:x.p?'在 '+G[x.g].en+' 站下車':x.en+'　'+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
+function paint(){const v=$('q').value.trim();hits=find(v);if(tgt==='fav')hits=hits.filter(x=>!x.fav);const l=$('ls');
  if(v){l.innerHTML=hits.map(row).join('');if(!hits.length){const p=document.createElement('p');p.style.padding='24px 0';p.textContent='找不到「'+v+'」，試試英文站名或車站代號。';l.append(p)}return}
- const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]).map(k=>byK[k]);hits=[];
- l.innerHTML=(near&&tgt!=='to'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
-function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?'從哪一站出發':w==='spot'?'看哪一站附近':'要去哪裡';paint();$('ls').scrollTop=0;$('q').focus()}
+ const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]&&!byK[k].fav&&(tgt!=='fav'||!byK[k].p)).map(k=>byK[k]);hits=[];
+ l.innerHTML=(tgt==='fav'?'':FV.length?'<h3>常用</h3>'+FV.map(f=>row(byK['f'+f.id])).join(''):'')+(near&&tgt!=='to'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
+function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?'從哪一站出發':w==='spot'?'看哪一站附近':w==='fav'?'輸入車站或附近景點':'要去哪裡';paint();$('ls').scrollTop=0;$('q').focus()}
 const close1=()=>{$('ov').hidden=true;$('q').blur()};
-const choose=k=>{close1();if(tgt==='spot'){spotG=byK[k].g;cat='附近';spots();return scrollTo(0,0)}if(view==='vs')show1('vr');set(tgt,k,1);scrollTo(0,0)};
+const choose=k=>{close1();if(tgt==='fav'){const x=byK[k];fd.c=x.p?x.p.code:x.codes[0];delete fd.la;delete fd.lo;return favForm()}if(tgt==='spot'){spotG=byK[k].g;cat='附近';spots();return scrollTo(0,0)}if(view==='vs')show1('vr');set(tgt,k,1);scrollTo(0,0)};
 $('bfrom').onclick=()=>open1('from');$('bto').onclick=()=>open1('to');$('bk').onclick=close1;$('cl').onclick=()=>{if(!$('q').value)return close1();$('q').value='';paint();$('q').focus()};
 $('q').oninput=paint;$('q').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&hits[0])choose(hits[0].k);if(e.key==='Escape')close1()};
 $('ls').onclick=e=>{const b=e.target.closest('[data-x]');if(b)choose(b.dataset.x)};
@@ -496,7 +531,7 @@ function sheet(i,g){const p=P[i],x=far(p,g),b=$('sh').firstElementChild;
  b.innerHTML=`<button class="x" data-x aria-label="關閉">${ic('M6 6l12 12M18 6 6 18')}</button>${pic(p)}<div class="bd"><h2>${p.zh}</h2><span class="en">${p.en}</span><p>${p.info}</p><div class="wh">${tag(x.c)}<span>從 ${S[x.c][1]} 站${x.t.match(/^(出站|與)/)?'':'，'}${x.t}</span></div>${p.note&&p.note!==x.t?`<p>${p.note}</p>`:''}<div class="act"><button class="pill m" data-go="${i}">搭車到這裡</button><a class="pill" target="_blank" rel="noopener" href="${walk(p,x.c).u}">${walk(p,x.c).t}</a></div>${p.img?`<p class="cr"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${enc(p.img.slice(5))}">照片作者與授權（Wikimedia Commons）</a></p>`:''}</div>`;
  $('sh').hidden=false;b.scrollTop=0;b.querySelector('.x').focus()}
 $('sh').onclick=e=>{if(e.target===$('sh')||e.target.closest('[data-x]'))return void($('sh').hidden=true);const b=e.target.closest('[data-go]');if(b){$('sh').hidden=true;show1('vr');set('to','p'+b.dataset.go,1);scrollTo(0,0);if(!sel.from)open1('from')}};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sh').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sh').hidden=$('fs').hidden=true});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-near]');if(a)sheet(+a.dataset.s,+a.dataset.from);else if(b){spotG=+b.dataset.near;cat='附近';show1('vs');spots()}});
 
 // 首頁
@@ -509,18 +544,18 @@ function nearH(){let h='';
  else{const t={frame:'這個檢視畫面不開放定位。先用 Google 地圖找到附近車站，再回來填起點。',http:'用 https 網址開啟才能定位。',deny:'還沒有定位權限，請到瀏覽器設定允許後再試。',fail:'暫時抓不到位置，到空曠處再試一次。',far:'你目前不在曼谷附近，請直接選起點。'}[geo]||'';
   h+=`<div class="tip"><h2>附近有哪些車站</h2><p>${t}</p>${geo==='deny'||geo==='fail'?`<button class="pill" data-loc>${ic(PIN)}重新定位</button>`:`<a class="pill" href="${GM}" target="_blank" rel="noopener">${ic(PIN)}用 Google 地圖看</a>`}</div>`}
  return h}
-function home(){if(!$('nb'))$('home').innerHTML=`<div class="pad"><div id="nb"></div><div id="ns"></div><div class="hd" style="margin:26px 0 8px"><h2>想去哪裡</h2><button data-all>全部景點</button></div></div><div class="hot">${hot}</div>`;$('nb').innerHTML=nearH();nsUp()}
+function home(){if(!$('nb'))$('home').innerHTML=`<div class="pad"><div id="fv"></div><div id="nb"></div><div id="ns"></div><div class="hd" style="margin:26px 0 8px"><h2>想去哪裡</h2><button data-all>全部景點</button></div></div><div class="hot">${hot}</div>`;$('nb').innerHTML=nearH();if(!$('fv').innerHTML)favUp();nsUp()}
 function nsUp(){const g=near?near[0].g:sel.from?sel.from.g:null;if(g===nsG&&$('ns').innerHTML)return;nsG=g;$('ns').innerHTML=g===null?'':strip(g)}
-$('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if('loc'in d)relocate();else if('all'in d){cat='廟宇古蹟';show1('vs')}else if(d.g&&!d.s)set('from','s'+d.g,1);else if(d.p){set('to','p'+d.p,1);scrollTo(0,0);if(!sel.from)open1('from')}};
+$('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if('loc'in d)relocate();else if('all'in d){cat='廟宇古蹟';show1('vs')}else if(d.f)return;else if(d.g&&!d.s)set('from','s'+d.g,1);else if(d.p){set('to','p'+d.p,1);scrollTo(0,0);if(!sel.from)open1('from')}};
 
 // 路線
 const xf=g=>g.al===g.bl?['同站換月台','不用出站。月台 1 往 Lak Song，月台 2 往 Itsaraphap，月台 3、4 往 Charan 13。']:
  [same(g.al,g.bl)?`站內轉乘${L[g.bl][0]}`:`走 ${g.m} 分鐘到 ${S[g.b][1]} ${show(g.b)}`,(same(g.al,g.bl)?'不用出站，':'要先出站，再重新刷卡或買票，')+`改搭 ${L[g.bl][1]} ${L[g.bl][0]}。`];
 const stop=(c,z)=>`<div class="sp${z?' z':''}"><div class="n"><span><b>${S[c][0]}</b><br><span class="en">${S[c][1]}　${S[c][2]}</span></span>${tag(c)}</div></div>`;
 function draw(){const a=sel.from,b=sel.to,el=$('res');shown=null;
- for(const w of['from','to']){const x=sel[w],t=$('b'+w).querySelector('b');t.className=x?'':'no';t.textContent=x?(x.p?x.zh:x.zh+' '+x.en):w==='from'?'選擇車站':'站名、代號或景點';$('b'+w).querySelector('small').textContent=(w==='from'?'起點':'要去')+(x?'　'+(x.p?show(x.codes[0])+' '+G[x.g].en:x.codes.map(show).join(' / ')):'')}
+ for(const w of['from','to']){const x=sel[w],t=$('b'+w).querySelector('b');t.className=x?'':'no';t.textContent=x?(x.fav?x.raw:x.p?x.zh:x.zh+' '+x.en):w==='from'?'選擇車站':'站名、代號或景點';$('b'+w).querySelector('small').textContent=(w==='from'?'起點':'要去')+(x?'　'+(x.fav?show(x.fav.c)+' '+G[x.g].en:x.p?show(x.codes[0])+' '+G[x.g].en:x.codes.map(show).join(' / ')):'')}
  const has=!!(a&&b);document.body.classList.toggle('has',has);el.hidden=!has;$('home').hidden=has;if(!has){home();fit();return upd()}
- const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${far(b.p,b.g).t}${b.p.note&&far(b.p,b.g).t!==b.p.note?'。'+b.p.note:''}</p></div></div>`:''),wl=b.p?`<a class="pill" target="_blank" rel="noopener" href="${walk(b.p,b.p.code).u}">${walk(b.p,b.p.code).t}</a>`:'',back='<button class="pill" data-new>查別的路線</button>';
+ const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${far(b.p,b.g).t}${b.p.note&&far(b.p,b.g).t!==b.p.note?'。'+b.p.note:''}</p></div></div>`:b.fav&&b.fav.la?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>從車站走路約 ${mins(dist(pos(b.fav.c),b.fav))} 分，${km(dist(pos(b.fav.c),b.fav)*1.3)}</p></div></div>`:''),wl=b.fav&&b.fav.la?`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${b.fav.la},${b.fav.lo}&travelmode=walking">走回${b.zh}的地圖</a>`:b.p?`<a class="pill" target="_blank" rel="noopener" href="${walk(b.p,b.p.code).u}">${walk(b.p,b.p.code).t}</a>`:'',back=(b.fav||FV.some(f=>GI[f.c]===b.g)?'':`<button class="pill" data-fadd="${b.p?b.p.code:G[b.g].codes[0]}">把 ${G[b.g].en} 站加入常用</button>`)+'<button class="pill" data-new>查別的路線</button>';
  if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}${strip(b.g,b.p?b.p.i:-1)}<div class="act">${wl}${back}</div>`;return fit()}
  const r1=route(a.g,b.g,0),r2=route(a.g,b.g,25),R2=[r1];if(r2.x<r1.x)R2.push(r2);const r=R2[Math.min(opt,R2.length-1)];shown=r;const rides=r.legs.filter(g=>g.ride);
  const at=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(Date.now()+r.min*6e4));
