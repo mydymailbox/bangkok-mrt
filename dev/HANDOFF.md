@@ -28,6 +28,9 @@
 | `learn()`、`CAL` | 用實際搭乘校正行車時間 |
 | `guide()`、`gdRoute()` | 箭頭指路、路口轉彎 |
 | `drawTrain()`、`cardTrain()` | 路網圖與卡片上的列車 |
+| `sky()`、`#hero[data-t]` | 首頁插畫與問候，依曼谷時間分早、白天、傍晚、夜裡 |
+| `WK`、`walkSheet()` | 散步路線。景點名稱要和 `P` 一致，暫停開放的會自動略過 |
+| `airSheet()`、`lastSheet()` | 「機場進市區」「末班車」捷徑。「回酒店」用圖示是酒店的常用車站 |
 | `layer()`、`hist()` | 視窗與手機返回鍵 |
 
 localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`、`m`、`cal`、`osm`。
@@ -42,6 +45,11 @@ localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`
 - **Google 資料**：網頁只存地點編號、名稱和自己寫的介紹，不存評分和照片。美食照片是 Wikimedia 的菜色示意圖。
 - **藍線月台**：1 號往 Lak Song，2 號往 Tha Phra（經 Bang Sue）。BL1 的 3、4 號往 BL2 方向。
 - **粉紅線**：IMPACT 支線從 PK10 分岔。各來源的月台號碼互相矛盾，所以不顯示。
+
+## 設計
+
+- 標題用霞鶩文楷（LXGW WenKai TC），`<head>` 裡用 `text=` 只下載用到的字。**標題加新字時要一起加進去**，`test_home.py` 會檢查。
+- 卡片圓角 8px，像車票；首頁底色粉紅，深色模式維持深紫。
 
 ## 已知限制與待辦
 
