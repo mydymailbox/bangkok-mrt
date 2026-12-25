@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>曼谷捷運怎麼搭</title>
+<meta name="claude:search" content="手機版曼谷捷運路線查詢。輸入中文、英文、泰文站名、車站代號或景點，就會列出搭哪條線、往哪個方向、在哪裡轉車與下車。首頁有曼谷夕陽與高架列車插畫，底部分頁可切換路線、路網圖、景點，並能定位最近車站。Bangkok MRT BTS route finder, nearest station, transit map.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff8f5e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="曼谷捷運">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170d20);--card:light-dark(#fff,#26172f);--soft:light-dark(#f6f1f8,#20132b);--ink:light-dark(#2a1538,#f7eff9);--mut:light-dark(#6d5c78,#bbaac6);--line:light-dark(#e8dfec,#402d4e);--acc:#ff7a2f;--tab:calc(64px + env(safe-area-inset-bottom,0px));--sh:0 10px 30px light-dark(#2a153826,#0008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Prompt,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}h2{font-size:21px;font-weight:900;line-height:1.3}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px}
+.code{display:inline-grid;place-items:center;min-width:46px;height:26px;border-radius:13px;padding:0 9px;font-weight:700;font-size:14px;white-space:nowrap;background:var(--c);color:var(--t)}
+.en{color:var(--mut);font-size:14px;font-weight:400}
+.pill{min-height:46px;border-radius:23px;padding:0 20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--soft)}
+.pill.on{background:var(--ink);color:var(--bg)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{position:relative;height:calc(250px + env(safe-area-inset-top,0px));overflow:hidden;background:#ffb27a}
+#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hero h1{position:absolute;left:20px;top:calc(20px + env(safe-area-inset-top,0px));font-size:36px;line-height:1.1;font-weight:900;color:#2a1538}
+.has #hero{height:calc(128px + env(safe-area-inset-top,0px))}.has #hero h1{display:none}
+#train{animation:in 1.6s cubic-bezier(.15,.7,.2,1)}@keyframes in{from{transform:translateX(-420px)}}
+.pad{padding-left:16px;padding-right:16px}
+#ask{position:relative;margin:-52px 16px 0;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:6px 6px 6px 18px;display:grid;grid-template-columns:18px minmax(0,1fr) 48px;column-gap:14px;align-items:center}
+.has #ask{margin-top:-34px}
+#ask .r{grid-row:1/3;align-self:stretch;position:relative}
+#ask .r::before{content:"";position:absolute;left:7px;top:34px;bottom:34px;border-left:4px dotted var(--line)}
+#ask .r i{position:absolute;left:0;width:18px;height:18px;border-radius:50%;border:5px solid var(--ink);top:23px}
+#ask .r i+i{top:auto;bottom:23px;border-color:var(--acc);background:var(--acc)}
+.fld{height:64px;display:flex;flex-direction:column;justify-content:center;width:100%;overflow:hidden}
+.fld+*{border:0}#bto{border-top:1px solid var(--line);grid-column:2}
+.fld small{font-size:13px;color:var(--mut);line-height:1.3}.fld b{font-size:18px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.fld b.no{color:var(--mut);font-weight:500}
+#swap{grid-column:3;grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+</style>
+<div id="app">
+<div id="vr">
+<header id="hero">
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f5e"/><stop offset=".75" stop-color="#ffd493"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8688a"/><stop offset="1" stop-color="#7d2f6d"/></linearGradient>
+<g id="pr"><path d="M50 0 52 14C56 22 58 34 60 52H64V60L68 84H74V92L80 116H88V126L96 150H4L12 126V116H20L26 92V84H32L36 60V52H40C42 34 44 22 48 14Z"/><path d="M50 0 52 14C56 22 58 34 60 52H64V60L68 84H74V92L80 116H88V126L96 150H56C58 100 54 40 50 0Z" fill="#2a1538" opacity=".28"/><path d="M36 60H64M32 72H67M26 92H74M23 104H77M12 126H88M8 138H92" stroke="#ffd493" stroke-width="1.6" opacity=".75"/></g></defs>
+<rect width="400" height="250" fill="url(#sky)"/>
+<circle cx="292" cy="96" r="54" fill="#fff0c9"/>
+<path d="M0 66h46c0-11 18-14 25-5 12-7 25 0 25 8h30v5H0zM330 44h26c4-9 18-8 21 0h40v5h-87z" fill="#fff" opacity=".45"/>
+<g fill="#f98f78"><path d="M0 200V142h20v-16h18v30h14v-42h22v52h16v-26h20v60zM176 200v-54h16v-30h5v-14h4v14h5v36h16v-20h22v68zM250 200v-88h9v-8h20v14h5v9h-4v12h5v61zM320 200v-46h18v-22h22v34h12v-50h20v84z"/></g>
+<g fill="#fff0c9" opacity=".55"><path d="M56 122h4v4h-4zM64 130h4v4h-4zM56 140h4v4h-4zM256 122h4v4h-4zM266 134h4v4h-4zM258 146h4v4h-4zM376 126h4v4h-4zM384 138h4v4h-4zM344 142h4v4h-4zM26 136h4v4h-4zM230 142h4v4h-4z"/></g>
+<rect y="190" width="400" height="60" fill="url(#riv)"/>
+<path d="M262 196h62M272 203h42M280 210h26" stroke="#ffd493" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<g fill="#b2487c"><use href="#pr" transform="translate(150 82) scale(.75)"/><use href="#pr" transform="translate(118 140) scale(.36)"/><use href="#pr" transform="translate(222 140) scale(.36)"/></g>
+<path d="M100 190h176v8H100z" fill="#7d2f6d"/>
+<g fill="#2a1538"><path d="M0 186h400v9H0zM28 195h20l-4 10v45H32v-45zM148 195h20l-4 10v45h-12v-45zM268 195h20l-4 10v45h-12v-45zM388 195h20v55h-16v-45z"/></g>
+<g id="train"><path d="M150 186v-30q0-7 7-7h219q18 0 30 20 6 9 6 17z" fill="#fff"/><path d="M150 176h260q2 5 2 10H150z" fill="#1556c9"/><path d="M150 171h257l3 5H150z" fill="#ffb400"/><g fill="#2a1538"><path d="M158 154h22v13h-22zM200 154h22v13h-22zM238 154h22v13h-22zM280 154h22v13h-22zM318 154h22v13h-22z"/><path d="M362 154h16q12 2 20 13h-36z"/></g><path d="M184 153h12v32h-12zM264 153h12v32h-12zM344 153h12v32h-12z" fill="#dfe6f3"/><path d="M230 149v37M310 149v37" stroke="#8d98ad" stroke-width="2"/></g>
+</svg><h1>曼谷捷運<br>怎麼搭</h1></header>
+<div id="ask"><div class="r" aria-hidden="true"><i></i><i></i></div>
+<button class="fld" id="bfrom"><small>起點</small><b class="no">選擇車站</b></button>
+<button id="swap" aria-label="起點終點對調"><svg class="i"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button>
+<button class="fld" id="bto"><small>要去</small><b class="no">站名、代號或景點</b></button></div>
+<style>
+#home{padding:26px 0 0}.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.hd button,.hd a{font-size:15px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+.sign{width:100%;display:block;background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.sign .t{padding:16px 18px 14px;display:flex;gap:12px;align-items:flex-end}.sign .t b{display:block;font-size:28px;font-weight:900;line-height:1.2}.sign .t span span{display:block}
+.sign .w{margin-left:auto;text-align:right;flex:none;font-weight:700;font-size:20px;line-height:1.2}
+.band{background:var(--c);color:var(--t);height:46px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 14px;font-size:14px;font-weight:600;gap:8px}
+.band span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.band span:last-child{text-align:right}
+.band em{font-style:normal;background:#fff;color:#2a1538;border-radius:18px;height:34px;padding:0 14px;display:grid;place-items:center;font-size:18px;font-weight:700}
+.oth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.oth button{background:var(--soft);border-radius:18px;padding:12px 14px}.oth b{display:block;margin-top:6px;font-size:17px;line-height:1.3}
+.tip{background:var(--soft);border-radius:22px;padding:18px}.tip p{margin-bottom:14px}.tip .pill{background:var(--ink);color:var(--bg);width:100%}
+.hot{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:2px 16px 20px;scrollbar-width:none}.hot::-webkit-scrollbar{display:none}
+.hot button{flex:0 0 146px;scroll-snap-align:start}.hot .art{display:block;height:146px;border-radius:22px;overflow:hidden}.hot svg{width:100%;height:100%;display:block}.hot b{display:block;font-size:17px;margin-top:9px;line-height:1.3}
+#res{padding:20px 16px 0}
+.tot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.tot b{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.02em}.tot b small{font-size:20px;font-weight:900;margin-left:4px;letter-spacing:0}.tot p{text-align:right;font-weight:500;line-height:1.4}
+.strip{display:flex;gap:4px;margin:16px 0 18px;height:34px}.strip span{background:var(--c);color:var(--t);border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;min-width:10px}.strip .k{background:none;flex:none;width:20px;color:var(--mut)}.strip svg{width:20px;height:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px;margin-bottom:18px}.seg button{min-height:44px;border-radius:13px;text-align:center;font-weight:700}.seg [aria-pressed=true]{background:var(--card);box-shadow:0 2px 8px #2a15382b}
+.ride{border-radius:22px;background:var(--soft);overflow:hidden}
+.dir{background:var(--c);color:var(--t);padding:14px 18px;display:flex;align-items:center;gap:12px}.dir div{flex:1}.dir small{display:block;font-size:14px;font-weight:600}.dir b{display:block;font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.stops{padding:18px;position:relative}.sp{position:relative;padding-left:34px}.sp::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--c);z-index:1}
+.sp::after{content:"";position:absolute;left:7px;width:6px;top:14px;bottom:-14px;background:var(--c)}.sp.z::after{display:none}
+.sp b{font-size:20px;font-weight:900;line-height:1.35}.sp .n{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mid{position:relative;padding:8px 0 14px 34px}.mid::after{content:"";position:absolute;left:7px;width:6px;top:0;bottom:-14px;background:var(--c)}
+.mid summary{list-style:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}.mid summary::-webkit-details-marker{display:none}.mid summary svg{width:18px;height:18px;transition:transform .2s}.mid [open] summary svg{transform:rotate(180deg)}
+.mid li{padding:5px 0;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.chg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 8px 16px 18px;align-items:center}.chg i{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#2a1538;display:grid;place-items:center}.chg b{font-size:17px}.chg p+p{font-size:15px;color:var(--mut)}
+.pay{font-size:15px;color:var(--mut);padding:18px 2px 0}.act{display:grid;gap:10px;margin-top:16px}.act .pill{min-height:52px;border-radius:26px}
+.act .m{background:var(--acc);color:#2a1538}
+</style>
+<section id="home"></section><section id="res" aria-live="polite" hidden></section>
+</div>
+<style>
+#vm{position:fixed;inset:0 0 var(--tab);background:var(--soft)}#map{position:absolute;inset:0;touch-action:none;overflow:hidden;cursor:grab}
+#map svg.g{display:block;width:100%;height:100%}#map text{font:600 13px Prompt,"Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.zm{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));display:grid;background:var(--card);border-radius:24px;box-shadow:var(--sh)}.zm button{width:48px;height:48px;display:grid;place-items:center}
+#pick{position:absolute;left:14px;right:14px;bottom:14px;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--sh);cursor:default}#pick b{font-size:21px;font-weight:900}#pick div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#pick .m{background:var(--acc);color:#2a1538}
+#vs{padding:calc(24px + env(safe-area-inset-top,0px)) 0 0}#vs h2{font-size:30px}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#cats .pill{flex:none;min-height:44px;padding:0 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.row b{font-size:18px;display:block;line-height:1.35}.row .cs{display:grid;gap:4px;justify-items:end}
+footer{padding:28px 16px calc(var(--tab) + 28px);font-size:13px;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card);box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5}
+nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--mut)}nav [aria-current=true]{color:var(--ink)}nav svg{border-radius:16px;padding:2px 16px;width:56px!important;height:28px!important}nav [aria-current=true] svg{background:var(--acc);color:#2a1538}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#ov .b{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}#ov .b button{width:46px;height:46px;display:grid;place-items:center;flex:none}#q{flex:1;height:50px;border:0;border-radius:25px;background:var(--soft);padding:0 20px;font-size:18px;outline-offset:0;width:100%}
+#ls{overflow:auto;flex:1;padding:6px 16px 40px;overscroll-behavior:contain}#ls h3{font-size:14px;color:var(--mut);margin:16px 0 0}
+@media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
+</style>
+<div id="vs" hidden><h2 class="pad">景點在哪一站</h2><div id="cats"></div><div id="pl" class="pad"></div></div>
+<footer>時間是依站距推算的估計值，不是即時班表。車站位置來自 OpenStreetMap 貢獻者。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
+</div>
+<div id="vm" hidden><div id="map"><svg class="g" role="img" aria-label="曼谷軌道路網圖"></svg></div><div class="zm"><button id="zi" aria-label="放大"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="縮小"><svg class="i"><path d="M5 12h14"/></svg></button></div><div id="pick" hidden></div></div>
+<nav><button data-v="vr" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.500 5H15a3.500 3.500 0 010 7H9a3.500 3.500 0 000 7h6.500"/></svg>路線</button><button data-v="vm"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>路網圖</button><button data-v="vs"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>景點</button></nav>
+<div id="ov" role="dialog" aria-modal="true" aria-label="搜尋車站或景點" hidden><div class="b"><button id="bk" aria-label="返回"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="站名、代號或景點"><button id="cl" aria-label="清除"><svg class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ls"></div></div>
+<script>
+{
+const S={"BL1":["塔趴","Tha Phra","ท่าพระ",13.72965,100.47404,"他帕"],"BL2":["查蘭13","Charan 13","จรัญฯ 13",13.74017,100.47071,"查蘭13"],"BL3":["發財","Fai Chai","ไฟฉาย",13.7558,100.46932,"闊柴 菲柴"],"BL4":["邦坤農","Bang Khun Non","บางขุนนนท์",13.76333,100.4733,"邦坤農"],"BL5":["邦怡崁","Bang Yi Khan","บางยี่ขัน",13.77738,100.48526,"邦易汗"],"BL6":["詩琳通","Sirindhorn","สิรินธร",13.78387,100.49333,"詩琳通"],"BL7":["邦普拉","Bang Phlat","บางพลัด",13.79241,100.50489,"邦普拉"],"BL8":["邦歐","Bang O","บางอ้อ",13.79898,100.50979,"邦澳"],"BL9":["邦坡","Bang Pho","บางโพ",13.80641,100.52103,"邦拍"],"BL10":["島撲","Tao Poon","เตาปูน",13.80617,100.53077,"陶潘 濤盆"],"BL11":["邦賜","Bang Sue","บางซื่อ",13.80239,100.54105,"邦蘇 曼蘇"],"BL12":["甘烹碧","Kamphaeng Phet","กำแพงเพชร",13.79795,100.54788,"甘帕安畢 甘帕安碧"],"BL13":["洽圖洽公園","Chatuchak Park","สวนจตุจักร",13.80296,100.55328,"扎圖扎公園 恰圖恰公園 乍都節公園"],"BL14":["帕魂優汀","Phahon Yothin","พหลโยธิน",13.81288,100.56146,"塔宏猶清 帕宏猶廷"],"BL15":["叻拋","Lat Phrao","ลาดพร้าว",13.8065,100.57287,"樂拋 拉拋"],"BL16":["拉差達皮謝","Ratchadaphisek","รัชดาภิเษก",13.799,100.57456,"拉差當碧沙"],"BL17":["素提三","Sutthisan","สุทธิสาร",13.78949,100.57408,"蘇迪參"],"BL18":["匯權","Huai Khwang","ห้วยขวาง",13.77869,100.57357,"惠恭王 匯權"],"BL19":["泰國文化中心","Thailand Cultural Centre","ศูนย์วัฒนธรรมแห่งประเทศไทย",13.76616,100.57012,"泰國文化中心"],"BL20":["拉瑪九","Phra Ram 9","พระราม 9",13.75786,100.5653,"帕藍九 拉瑪九 拉瑪9 rama 9"],"BL21":["碧武里","Phetchaburi","เพชรบุรี",13.74919,100.56342,"藍差汶里 碧差汶里 petchaburi"],"BL22":["素坤逸","Sukhumvit","สุขุมวิท",13.73747,100.5615,"蘇坤蔚 素坤逸"],"BL23":["詩麗吉王后國家會議中心","Queen Sirikit National Convention Centre","ศูนย์การประชุมแห่งชาติสิริกิติ์",13.72267,100.55991,"詩麗吉 qsncc"],"BL24":["空提","Khlong Toei","คลองเตย",13.72213,100.55437,"克隆托伊 孔堤"],"BL25":["倫批尼","Lumphini","ลุมพินี",13.72561,100.54572,"倫坡尼 藍毗尼 倫披尼 lumpini"],"BL26":["是隆","Si Lom","สีลม",13.7292,100.53707,"席隆 是隆 silom"],"BL27":["山陽","Sam Yan","สามย่าน",13.73206,100.53012,"山燕 三燕 samyan"],"BL28":["華藍浦","Hua Lamphong","หัวลำโพง",13.73757,100.51713,"華藍蓬 華南蓬"],"BL29":["龍蓮寺","Wat Mangkon","วัดมังกร",13.74221,100.50991,"龍蓮寺 唐人街 中國城 chinatown"],"BL30":["山右","Sam Yot","สามยอด",13.747,100.5023,"三峰"],"BL31":["山南猜","Sanam Chai","สนามไชย",13.74433,100.49462,"沙南柴 沙南猜"],"BL32":["伊斯蘭帕","Itsaraphap","อิสรภาพ",13.73836,100.4857,"以色拉發 伊沙拉帕"],"BL33":["邦派","Bang Phai","บางไผ่",13.72462,100.46508,"邦派"],"BL34":["邦瓦","Bang Wa","บางหว้า",13.72028,100.45702,"邦娃"],"BL35":["碧甲盛 48","Phetkasem 48","เพชรเกษม 48",13.71556,100.44545,"碧甲盛48"],"BL36":["帕西洽倫","Phasi Charoen","ภาษีเจริญ",13.71291,100.43433,"帕希洛恩"],"BL37":["邦凱","Bang Khae","บางแค",13.71194,100.42234,"曼凱"],"BL38":["樂宋","Lak Song","หลักสอง",13.71088,100.40948,"叻松"],"PP1":["空邦派","Khlong Bang Phai","คลองบางไผ่",13.89243,100.40822,"空邦拍"],"PP2":["邦艾市場","Talad Bang Yai","ตลาดบางใหญ่",13.88101,100.40929,"塔拉德邦艾 westgate"],"PP3":["邦艾路口","Sam Yaek Bang Yai","สามแยกบางใหญ่",13.87467,100.41936,"三拐冶編外"],"PP4":["邦普魯","Bang Phlu","บางพลู",13.87577,100.4338,"挽普魯"],"PP5":["邦拉崖","Bang Rak Yai","บางรักใหญ่",13.87661,100.44494,"挽叻艾"],"PP6":["邦拉內塔伊","Bang Rak Noi Tha It","บางรักน้อย-ท่าอิฐ",13.87481,100.45597,"挽叻諾塔"],"PP7":["塞馬","Sai Ma","ไทรม้า",13.87051,100.46669,"塞瑪"],"PP8":["帕南克勞橋","Phra Nang Klao Bridge","สะพานพระนั่งเกล้า",13.87029,100.48013,"帕南克勞橋"],"PP9":["暖武里府路口 1","Yaek Nonthaburi 1","แยกนนทบุรี 1",13.86596,100.49408,"耶克農他布里一"],"PP10":["邦卡索","Bang Krasor","บางกระสอ",13.86165,100.50465,"邦克拉索"],"PP11":["暖武里府政府中心","Nonthaburi Civic Center","ศูนย์ราชการนนทบุรี",13.86017,100.51307,"暖武里市民中心"],"PP12":["公共衛生部","Ministry of Public Health","กระทรวงสาธารณสุข",13.84853,100.51472,"公共衛生部"],"PP13":["蒂瓦農路口","Yaek Tiwanon","แยกติวานนท์",13.83953,100.51497,"耶克蒂瓦農"],"PP14":["翁沙旺","Wong Sawang","วงศ์สว่าง",13.82986,100.5265,"望沙碗"],"PP15":["邦宋","Bang Son","บางซ่อน",13.82008,100.53246,"邦桑"],"PP16":["島撲","Tao Poon","เตาปูน",13.80612,100.53077,"陶潘"],"YL1":["叻拋","Lat Phrao","ลาดพร้าว",13.80699,100.5748,"樂拋"],"YL2":["帕瓦納","Phawana","ภาวนา",13.80017,100.58421,"帕瓦那"],"YL3":["沖猜4","Chok Chai 4","โชคชัย 4",13.79443,100.59445,"差洽"],"YL4":["叻拋71","Lat Phrao 71","ลาดพร้าว 71",13.7871,100.60758,"樂拋71"],"YL5":["叻拋83","Lat Phrao 83","ลาดพร้าว 83",13.78373,100.61363,"樂拋83"],"YL6":["泰國內政部","Mahat Thai","มหาดไทย",13.77837,100.62317,"瑪哈泰"],"YL7":["叻拋 101","Lat Phrao 101","ลาดพร้าว 101",13.77466,100.62982,"樂拋101"],"YL8":["邦卡皮","Bang Kapi","บางกะปิ",13.76909,100.63976,"邦卡"],"YL9":["夜蘭莎里","Yaek Lam Sali","แยกลำสาลี",13.76183,100.64556,"藍沙利岔路口"],"YL10":["希里他","Si Kritha","ศรีกรีฑา",13.75042,100.6448,"席基他"],"YL11":["華馬","Hua Mak","หัวหมาก",13.73614,100.64115,"華曼"],"YL12":["吉蘭丹","Kalantan","กลันตัน",13.72527,100.64178,"坎拉坦"],"YL13":["席努","Si Nut","ศรีนุช",13.7111,100.6442,"席努"],"YL14":["席娜卡琳 38","Srinagarindra 38","ศรีนครินทร์ 38",13.70112,100.64648,""],"YL15":["拉瑪九世公園","Suan Luang Rama IX","สวนหลวง ร.9",13.69086,100.64709,"拉瑪九世王御苑 rama 9 park"],"YL16":["席烏東","Si Udom","ศรีอุดม",13.67661,100.64619,"席烏棟"],"YL17":["席琳","Si Iam","ศรีเอี่ยม",13.66767,100.64507,"席任 席艷"],"YL18":["席拉沙","Si La Salle","ศรีลาซาล",13.65497,100.64215,"席拉賽"],"YL19":["席培琳","Si Bearing","ศรีแบริ่ง",13.64348,100.63626,"席背寧"],"YL20":["席檔","Si Dan","ศรีด่าน",13.63311,100.63011,"席丹"],"YL21":["席堤方","Si Thepha","ศรีเทพา",13.62986,100.62268,"席提帕"],"YL22":["提塔萬","Thipphawan","ทิพวัล",13.63673,100.60991,"提帕萬"],"YL23":["三隆","Samrong","สำโรง",13.64503,100.59661,"三榮"],"PK1":["暖武里府政府中心","Nonthaburi Civic Center","ศูนย์ราชการนนทบุรี",13.85971,100.51811,""],"PK2":["凱萊","Khae Rai","แคราย",13.86265,100.52065,""],"PK3":["沙南濱南(水上機場)","Sanambin Nam","สนามบินน้ำ",13.87412,100.51631,"水上機場"],"PK4":["山瑪基","Samakkhi","สามัคคี",13.88927,100.51057,"沙瑪奇"],"PK5":["皇家水利局","Royal Irrigation Department","กรมชลประทาน",13.89855,100.50708,"水利局"],"PK6":["夜北革","Yaek Pak Kret","แยกปากเกร็ด",13.90617,100.5054,"北革"],"PK7":["北革市郊","Pak Kret Bypass","เลี่ยงเมืองปากเกร็ด",13.90649,100.51557,"北革環路"],"PK8":["昌瓦塔納-北革 28","Chaeng Watthana - Pak Kret 28","แจ้งวัฒนะ-ปากเกร็ด 28",13.90415,100.52926,"政瓦他娜"],"PK9":["西蘭","Si Rat","ศรีรัช",13.90057,100.54001,"希樂"],"PK10":["蒙通他尼","Muang Thong Thani","เมืองทองธานี",13.89746,100.54846,"蒙通他尼"],"PK11":["昌瓦塔納 14","Chaeng Watthana 14","แจ้งวัฒนะ 14",13.89329,100.56015,"政瓦他娜14巷"],"PK12":["帕傑行政園區（移民局）","Government Complex","ศูนย์ราชการเฉลิมพระเกียรติ",13.89076,100.56735,"崇聖市民中心 移民局 immigration"],"PK13":["國家電信局","National Telecom","โทรคมนาคมแห่งชาติ",13.88757,100.57571,"泰國電信"],"PK14":["拉席","Lak Si","หลักสี่",13.88406,100.58268,"叻思"],"PK15":["帕那空皇家師範大學","Rajabhat Phranakhon","ราชภัฏพระนคร",13.87993,100.58929,"帕那空皇家大學"],"PK16":["帕西瑪哈泰寺","Wat Phra Sri Mahathat","วัดพระศรีมหาธาตุ",13.87439,100.59718,""],"PK17":["拉因他 3","Ram Inthra 3","รามอินทรา 3",13.87095,100.60261,"蘭映差3巷"],"PK18":["叻巴考","Lat Pla Khao","ลาดปลาเค้า",13.86279,100.61781,"拉巴考"],"PK19":["拉因他4公里","Ram Inthra Kor Mor 4","รามอินทรา ก.ม.4",13.8583,100.62612,"蘭映差路4公里"],"PK20":["瑪拉雅","Maiyalap","มัยลาภ",13.85501,100.63222,"邁雅蘭"],"PK21":["瓦差拉蓬","Vacharaphol","วัชรพล",13.84926,100.64287,"哇差拉蓬"],"PK22":["拉因他6公里","Ram Inthra Kor Mor 6","รามอินทรา ก.ม.6",13.84525,100.65024,"蘭映差路6公里"],"PK23":["庫彭","Khu Bon","คู้บอน",13.84062,100.65878,"丘磅"],"PK24":["拉因他9公里","Ram Inthra Kor Mor 9","รามอินทรา ก.ม.9",13.83378,100.66757,"蘭映差路9公里"],"PK25":["拉因他交流道","Outer Ring Road - Ram Inthra","วงแหวนรามอินทรา",13.82445,100.6772,"蘭映差路外環"],"PK26":["諾帕蘭","Nopparat","นพรัตน์",13.81653,100.68565,"諾帕拉"],"PK27":["邦燦","Bang Chan","บางชัน",13.81271,100.70293,"邦參"],"PK28":["沙塔布邦芬","Setthabutbamphen","เศรษฐบุตรบำเพ็ญ",13.81269,100.71263,"社博邦坪"],"PK29":["民武里市場","Min Buri Market","ตลาดมีนบุรี",13.8125,100.72584,"民武里市場"],"PK30":["民武里","Min Buri","มีนบุรี",13.80841,100.73268,"民武里"],"MT1":["蒙通他尼 Impact 展覽館","Impact Muang Thong Thani","อิมแพ็ค เมืองทองธานี",13.91044,100.54425,""],"MT2":["蒙通他尼湖","Lake Muang Thong Thani","ทะเลสาบเมืองทองธานี",13.91838,100.54565,""],"RN1":["賜新中央車站","Krung Thep Aphiwat","กลางกรุงเทพอภิวัฒน์",13.8044,100.5408,"邦蘇 曼蘇中央車站 阿披瓦 bang sue grand"],"RN2":["洽圖洽","Chatuchak","จตุจักร",13.82662,100.54947,"扎圖扎"],"RN3":["沙勉那黎寺","Wat Samian Nari","วัดเสมียนนารี",13.84159,100.5575,"薩米安娜"],"RN4":["邦肯","Bang Khen","บางเขน",13.84937,100.56167,"邦慶"],"RN5":["童頌宏","Thung Song Hong","ทุ่งสองห้อง",13.86021,100.56753,"童松紅"],"RN6":["拉席","Lak Si","หลักสี่",13.88631,100.58194,"叻思"],"RN7":["干卡哈","Kan Kheha","การเคหะ",13.89866,100.58887,"坤赫哈"],"RN8":["廊曼","Don Mueang","ดอนเมือง",13.91469,100.59787,"廊曼機場 dmk airport"],"RN9":["拉鶴","Lak Hok","หลักหก",13.96572,100.60538,"樂鶴"],"RN10":["蘭實","Rangsit","รังสิต",13.99054,100.60215,"蘭實"],"RW1":["賜新中央車站","Krung Thep Aphiwat","กลางกรุงเทพอภิวัฒน์",13.8044,100.5408,""],"RW2":["邦宋","Bang Son","บางซ่อน",13.82213,100.53421,"邦桑"],"RW5":["邦巴魯","Bang Bamru","บางบำหรุ",13.79219,100.47744,"邦巴魯"],"RW6":["塔林陳","Taling Chan","ตลิ่งชัน",13.78927,100.44008,"達鈴參"],"CEN":["暹羅","Siam","สยาม",13.74562,100.53422,"siam 暹邏"],"N1":["拉差貼威","Ratchathewi","ราชเทวี",13.75188,100.53155,"拉差裡威"],"N2":["帕亞泰","Phaya Thai","พญาไท",13.75697,100.53383,"帕亞泰"],"N3":["勝利紀念碑","Victory Monument","อนุสาวรีย์ชัยสมรภูมิ",13.76276,100.53705,"勝利紀念碑"],"N4":["沙南包","Sanam Pao","สนามเป้า",13.77262,100.54207,"沙那拋"],"N5":["阿離","Ari","อารีย์",13.77971,100.54462,"阿黎"],"N7":["沙潘拐","Saphan Khwai","สะพานควาย",13.79382,100.54971,"山烹卡威"],"N8":["蒙奇","Mo Chit","หมอชิต",13.8026,100.55379,"蒙奇 莫奇 morchit"],"N9":["哈耶叻拋","Ha Yaek Lat Phrao","ห้าแยกลาดพร้าว",13.81668,100.56204,"叻拋五岔路口"],"N10":["帕魂優汀24","Phahon Yothin 24","พหลโยธิน 24",13.82412,100.56643,"帕鴻裕庭24巷"],"N11":["拉差優汀","Ratchayothin","รัชโยธิน",13.82975,100.56972,"拉差裕庭"],"N12":["席娜尼空","Sena Nikhom","เสนานิคม",13.83641,100.57363,"社那尼空"],"N13":["農業大學","Kasetsart University","มหาวิทยาลัยเกษตรศาสตร์",13.84231,100.57711,"農業大學"],"N14":["皇家林務局","Royal Forest Department","กรมป่าไม้",13.85033,100.58182,"林業局"],"N15":["邦博","Bang Bua","บางบัว",13.85605,100.58518,"曼博"],"N16":["陸軍第11軍團","11th Infantry Regiment","กรมทหารราบที่ 11",13.86758,100.59197,"第11步兵團"],"N17":["帕西瑪哈泰寺","Wat Phra Sri Mahathat","วัดพระศรีมหาธาตุ",13.87528,100.59674,"瑪哈泰寺"],"N18":["帕魂優汀 59","Phahon Yothin 59","พหลโยธิน 59",13.88245,100.60073,"帕鴻裕庭59巷"],"N19":["賽裕","Sai Yud","สายหยุด",13.88845,100.60427,"賽育"],"N20":["沙潘邁","Saphan Mai","สะพานใหม่",13.89661,100.60908,"新橋"],"N21":["普密蓬‧阿杜德醫院","Bhumibol Adulyadej Hospital","โรงพยาบาลภูมิพลอดุลยเดช",13.91071,100.6174,"蒲美蓬醫院"],"N22":["皇家空軍博物館","Royal Thai Air Force Museum","พิพิธภัณฑ์กองทัพอากาศ",13.91797,100.62169,"空軍博物館"],"N23":["工職安全委員會路口","Yaek Kor Por Aor","แยก คปอ.",13.92501,100.62584,"安委會岔路口"],"N24":["庫坤","Khu Khot","คูคต",13.93237,100.64652,"窟口"],"E1":["奇隆","Chit Lom","ชิดลม",13.7441,100.54307,"奇隆 chidlom"],"E2":["攀奇","Phloen Chit","เพลินจิต",13.74307,100.54898,"菲隆奇 ploenchit"],"E3":["娜娜","Nana","นานา",13.74054,100.55543,"娜娜 那那"],"E4":["阿索","Asok","อโศก",13.73705,100.56035,"阿索克 阿速 asoke"],"E5":["澎蓬","Phrom Phong","พร้อมพงษ์",13.73043,100.56971,"澎蓬 彭蓬"],"E6":["通羅","Thong Lo","ทองหล่อ",13.72423,100.57851,"東羅 通羅 thonglor"],"E7":["億甲萬","Ekkamai","เอกมัย",13.71954,100.58511,"伊卡邁 億甲邁"],"E8":["帕卡農","Phra Khanong","พระโขนง",13.71517,100.59124,"帕卡儂"],"E9":["安奴","On Nut","อ่อนนุช",13.70563,100.601,"安努 onnut"],"E10":["邦甲","Bang Chak","บางจาก",13.69676,100.60534,"邦差"],"E11":["撲納威提","Punnawithi","ปุณณวิถี",13.68928,100.609,"旁那威提"],"E12":["烏東蘇","Udom Suk","อุดมสุข",13.67988,100.60947,"烏德蘇"],"E13":["邦納","Bang Na","บางนา",13.66814,100.60466,"邦娜"],"E14":["培琳","Bearing","แบริ่ง",13.66119,100.60181,"背寧"],"E15":["三隆","Samrong","สำโรง",13.64649,100.59578,"三榮"],"E16":["普照","Pu Chao","ปู่เจ้า",13.63728,100.59201,"普照"],"E17":["愛侶灣三頭象神","Chang Erawan","ช้างเอราวัณ",13.62156,100.59015,"愛侶灣"],"E18":["皇家海軍學院","Royal Thai Naval Academy","โรงเรียนนายเรือ",13.60843,100.59493,"海軍學院"],"E19":["北欖","Pak Nam","ปากน้ำ",13.6021,100.59711,"北攬 paknam"],"E20":["席娜卡琳","Srinagarindra","ศรีนครินทร์",13.59201,100.60902,"詩納卡琳"],"E21":["帕啥","Phraek Sa","แพรกษา",13.58422,100.60788,"佩沙"],"E22":["賽洛","Sai Luat","สายลวด",13.57784,100.60547,"賽露"],"E23":["給哈","Kheha","เคหะฯ",13.5677,100.6077,"凱哈"],"S1":["拉差丹利","Ratchadamri","ราชดำริ",13.73947,100.53945,"拉差當梅"],"S2":["沙拉丹","Sala Daeng","ศาลาแดง",13.72857,100.53434,"莎拉當 沙拉當"],"S3":["沖暖西","Chong Nonsi","ช่องนนทรี",13.7238,100.52933,"衝農席 鐘那席"],"S4":["聖路易","Saint Louis","เซนต์หลุยส์",13.72082,100.52669,"聖類思 聖路易斯"],"S5":["蘇拉莎","Surasak","สุรศักดิ์",13.71927,100.52146,"蘇叻沙克"],"S6":["沙潘達信","Saphan Taksin","สะพานตากสิน",13.71878,100.51421,"沙潘塔克辛 鄭王橋 中央碼頭 sathorn pier"],"S7":["吞武里","Krung Thon Buri","กรุงธนบุรี",13.72093,100.50272,"恭吞武里城"],"S8":["翁威崖","Wongwian Yai","วงเวียนใหญ่",13.72109,100.49516,"大羅斗圈"],"S9":["波尼迷","Pho Nimit","โพธิ์นิมิตร",13.71925,100.48597,"普尼密"],"S10":["達拉普","Talat Phlu","ตลาดพลู",13.71422,100.47669,"噠叻普"],"S11":["烏塔卡","Wutthakat","วุฒากาศ",13.71303,100.46891,"武他甲"],"S12":["邦瓦","Bang Wa","บางหว้า",13.72079,100.45779,"邦娃"],"W1":["國家體育場","National Stadium","สนามกีฬาแห่งชาติ",13.74651,100.52909,"國立體育館"],"G1":["吞武里","Krung Thon Buri","กรุงธนบุรี",13.72111,100.50371,"恭吞武里城"],"G2":["洽倫那空","Charoen Nakhon","เจริญนคร",13.72646,100.50907,"恰倫那空 iconsiam"],"G3":["空山","Khlong San","คลองสาน",13.73031,100.50772,"空訕"],"A1":["素萬那普機場","Suvarnabhumi","สุวรรณภูมิ",13.69448,100.75134,"蘇汪納蓬 素萬那普國際機場 bkk airport"],"A2":["拉卡邦","Lat Krabang","ลาดกระบัง",13.72768,100.74858,"雷卡拉班"],"A3":["班塔昌","Ban Thap Chang","บ้านทับช้าง",13.73289,100.69081,"班宿昌"],"A4":["華馬","Hua Mak","หัวหมาก",13.73802,100.64523,"華曼"],"A5":["蘭甘亨","Ramkhamhaeng","รามคำแหง",13.74299,100.60017,"藍坎漢"],"A6":["馬卡桑","Makkasan","มักกะสัน",13.75091,100.56105,"馬卡森"],"A7":["拉差巴羅","Ratchaprarop","ราชปรารภ",13.75509,100.54217,"拉差帕拉"],"A8":["帕亞泰","Phaya Thai","พญาไท",13.75669,100.53503,"帕亞泰"]};
+const R=(p,a,b)=>Array.from({length:Math.abs(b-a)+1},(_,i)=>p+(a+(b>a?i:-i)));
+// id: 名稱, 系統, 顏色, 字色, 時速, 候車分, 車站順序
+const L={
+BL:['藍線','MRT','#1556c9','#fff',38,3,[...R('BL',1,32),'BL1',...R('BL',33,38)]],
+PP:['紫線','MRT','#7a2f97','#fff',40,4,R('PP',1,16)],
+YL:['黃線','MRT','#f7c600','#111',36,4,R('YL',1,23)],
+PK:['粉紅線','MRT','#e0569a','#111',36,4,R('PK',1,30)],
+MT:['粉紅線支線','MRT','#e0569a','#111',36,6,['PK10x','MT1','MT2']],
+SK:['素坤逸線（淺綠）','BTS','#6abf3a','#111',38,3,[...R('N',24,7),...R('N',5,1),'CEN',...R('E',1,23)]],
+SL:['席隆線（深綠）','BTS','#0b6b4a','#fff',36,3,['W1','CEN',...R('S',1,12)]],
+GL:['金線','BTS','#a8841c','#111',28,6,['G1','G2','G3']],
+AR:['機場快線','ARL','#9c1c3f','#fff',72,7,R('A',1,8)],
+RN:['深紅線','SRT','#c4161c','#fff',70,8,R('RN',1,10)],
+RW:['淺紅線','SRT','#f0676c','#111',70,12,['RW1','RW2','RW5','RW6']]};
+L.MT[6][0]='PK9';
+const lineOf=c=>c==='CEN'?'SK':({BL:'BL',PP:'PP',YL:'YL',PK:'PK',MT:'MT',N:'SK',E:'SK',W:'SL',S:'SL',G:'GL',A:'AR',RN:'RN',RW:'RW'})[c.match(/^[A-Z]+/)[0]];
+const show=c=>c.replace(/^(BL|PP|YL|PK|MT|RN|RW)(\d)$/,'$10$2');
+const css=l=>`--c:${L[l][2]};--t:${L[l][3]}`;
+const tag=c=>`<span class="code" style="${css(lineOf(c))}">${show(c)}</span>`;
+// 同名車站合併
+const G=[],GI={};
+{const by={};for(const c in S){const[zh,en,th,la,lo,al]=S[c];if(by[en]===undefined){by[en]=G.length;G.push({zh,en,th,la,lo,codes:[],al:''})}const g=G[by[en]];g.codes.push(c);g.al+=' '+al+' '+zh;GI[c]=by[en]}}
+const P=[
+['廟宇古蹟','大皇宮、玉佛寺','Grand Palace','BL31','出站步行約 20 分鐘，天熱可改搭嘟嘟車或計程車'],
+['廟宇古蹟','臥佛寺','Wat Pho','BL31','出站步行可到'],
+['廟宇古蹟','黎明寺（鄭王廟）','Wat Arun','BL31','走到 Tha Tien 碼頭，再搭渡輪過河'],
+['廟宇古蹟','金佛寺','Wat Traimit','BL28','出站步行可到'],
+['廟宇古蹟','龍蓮寺','Wat Mangkon Kamalawat','BL29','出站步行可到'],
+['廟宇古蹟','金山寺','Wat Saket Golden Mount','BL30','距離稍遠，可再搭計程車'],
+['廟宇古蹟','大鞦韆、蘇泰寺','Giant Swing Wat Suthat','BL30','出站步行約 15 分鐘'],
+['廟宇古蹟','水門寺大佛','Wat Paknam','BL33','出站步行約 15 分鐘'],
+['廟宇古蹟','四面佛','Erawan Shrine','E1','走空橋往 Siam 方向'],
+['廟宇古蹟','匯權象神廟','Ganesha Shrine Huai Khwang','BL18','出站步行可到'],
+['廟宇古蹟','華藍蓬寺','Wat Hua Lamphong','BL27','出站即到'],
+['廟宇古蹟','印度廟（瑪里安曼）','Sri Maha Mariamman Wat Khaek','S4','出站步行可到'],
+['廟宇古蹟','三頭象神博物館','Erawan Museum','E17','出站後再步行或搭短程車'],
+['廟宇古蹟','古城 76 府','Ancient City Mueang Boran','E23','出站後轉搭計程車'],
+['廟宇古蹟','金湯普森故居','Jim Thompson House','W1','出站步行可到'],
+['夜市老街','唐人街耀華力路','Yaowarat Chinatown','BL29','出站步行可到'],
+['夜市老街','恰圖恰週末市集','Chatuchak Weekend Market JJ Market','BL12','2 號出口最近；也可到 N8 或 BL13'],
+['夜市老街','紅樓古著市場','Red Building Vintage DD Mall','BL12',''],
+['夜市老街','安多哥市場','Or Tor Kor Market','BL12','出站即到'],
+['夜市老街','喬德夜市','Jodd Fairs Ratchada','BL19','4 號出口，步行約 3 分鐘'],
+['夜市老街','拉差達火車夜市','Train Night Market Ratchada Talad Rot Fai','BL19','3 號出口，步行約 5 分鐘'],
+['夜市老街','考山路','Khao San Road','BL30','附近沒有車站，出站後轉計程車或 Grab'],
+['夜市老街','河濱夜市','Asiatique The Riverfront','S6','到 Sathorn 碼頭轉搭船'],
+['夜市老街','三聘市場','Sampeng Market','BL29','出站步行可到'],
+['夜市老街','花市','Pak Khlong Talat Flower Market','BL31','出站步行可到'],
+['夜市老街','嵩越路','Song Wat Road','BL29','出站步行約 10 多分鐘'],
+['夜市老街','水門市場、成衣批發','Pratunam Market Platinum','E1','也可到 A7 或 N1，都需步行'],
+['夜市老街','帕蓬夜市','Patpong','S2','出站步行可到'],
+['夜市老街','牛仔巷','Soi Cowboy','E4','也可到 BL22'],
+['購物','暹羅百麗宮','Siam Paragon','CEN','與車站相連'],
+['購物','暹羅廣場','Siam Square','CEN','出站即到'],
+['購物','中央世界','CentralWorld','E1','走空橋可到，Siam 站也可以'],
+['購物','MBK','MBK Center','W1','走空橋可到'],
+['購物','曼谷藝術文化中心','BACC Bangkok Art and Culture Centre','W1','走空橋可到'],
+['購物','ICONSIAM 暹羅天地','Iconsiam','G2','出站即到'],
+['購物','Terminal 21 Asok','航站21','E4','走空橋可到，BL22 也可以'],
+['購物','EmQuartier、Emporium、EmSphere','Em District','E5','出站即到'],
+['購物','Big C 水門','Big C Ratchadamri','E1','出站步行可到'],
+['購物','尚泰奇隆百貨','Central Chidlom','E1','走空橋可到'],
+['購物','尚泰領使百貨','Central Embassy','E2','走空橋可到'],
+['購物','One Bangkok','One Bangkok','BL25','出站即到'],
+['購物','Central Park','Dusit Central Park','BL26','S2 也可以'],
+['購物','Samyan Mitrtown','三燕米特鎮','BL27','與車站相連'],
+['購物','尚泰拉瑪九','Central Rama 9','BL20','與車站相連'],
+['購物','尚泰叻拋、Union Mall','Central Ladprao','BL14','N9 也可以'],
+['購物','西康廣場','Seacon Square','YL15',''],
+['購物','The Mall Bangkapi','The Mall Lifestore Bangkapi','YL8',''],
+['購物','時尚島','Fashion Island','PK25','走空橋可到'],
+['購物','Central Westgate','尚泰西門','PP2','走空橋可到'],
+['景觀公園','王權瑪哈納功大廈','King Power Mahanakhon SkyWalk','S3','出站即到'],
+['景觀公園','倫披尼公園','Lumphini Park','BL25','BL26、S2 也可以'],
+['景觀公園','班嘉奇蒂森林公園','Benjakitti Park','BL23','E4 也可步行'],
+['景觀公園','勝利紀念碑','Victory Monument','N3','出站即到'],
+['景觀公園','彩虹雲霄酒店','Baiyoke Sky Tower','A7','出站步行可到'],
+['機場轉運','素萬那普機場 BKK','Suvarnabhumi Airport','A1','與航廈相連'],
+['機場轉運','廊曼機場 DMK','Don Mueang Airport','RN8','走空橋可到航廈'],
+['機場轉運','曼谷中央車站（長途火車）','Krung Thep Aphiwat Bang Sue Grand','RN1','BL11 也可以'],
+['機場轉運','東部巴士站（往芭達雅）','Ekkamai Bus Terminal','E7','出站步行可到'],
+['機場轉運','北部巴士站（蒙奇）','Mo Chit 2 Bus Terminal','N8','出站後轉計程車'],
+['機場轉運','Sathorn 中央碼頭','Sathorn Pier Chao Phraya','S6','出站即到'],
+['機場轉運','移民局（昌瓦塔納）','Immigration Chaeng Watthana','PK12','出站後再轉接駁或短程車'],
+['機場轉運','IMPACT 展覽館','Impact Arena Muang Thong Thani','MT1','走空橋可到'],
+['機場轉運','詩麗吉國際會議中心','QSNCC','BL23','與車站相連']
+].map(([cat,zh,en,code,note],i)=>({i,cat,zh,en,code,note}));
+
+// 路網
+const nodes=[],nid={},adj=[],atG=G.map(()=>[]);
+const dist=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*r*Math.cos((a.la+b.la)/2*r),y=(b.la-a.la)*r;return Math.hypot(x,y)*6371};
+const pos=c=>({la:S[c][3],lo:S[c][4]});
+const link=(a,b,m,k)=>{adj[a].push([b,m,k]);adj[b].push([a,m,k])};
+for(const l in L)L[l][6].forEach((c,i)=>{const n=nodes.length;nodes.push({l,i,c});adj.push([]);nid[l+i]=n;atG[GI[c]].push(n);
+ if(i){const d=dist(pos(L[l][6][i-1]),pos(c));link(n-1,n,d*1.12/L[l][4]*60+.5,'ride')}});
+const inside=['SK|SL','BL|PP','BL|BL','PK|MT','RN|RW'];
+const T={'YL|BL':6,'AR|YL':6,'YL|SK':6,'PP|PK':7,'PP|RW':6,'PK|RN':7,'SK|SL':2,'PK|MT':2,'BL|BL':3,'BL|PP':3};
+const same=(a,b,m)=>{const k=[a+'|'+b,b+'|'+a];return m?k.map(x=>T[x]).find(x=>x)||5:k.some(x=>inside.includes(x))};
+for(const ns of atG)for(const a of ns)for(const b of ns)if(a<b)link(a,b,same(nodes[a].l,nodes[b].l,1),'x');
+for(const[a,b,m]of[['E4','BL22',5],['S2','BL26',6],['N8','BL13',5],['N9','BL14',5],['BL21','A6',9],['BL11','RN1',6],['BL11','RW1',6]])for(const x of atG[GI[a]])for(const y of atG[GI[b]])if(nodes[x].c===a&&nodes[y].c===b)link(x,y,m,'x');
+function route(g1,g2,pen){
+ const D=nodes.map(()=>1/0),F=[],done=[];for(const n of atG[g1])D[n]=L[nodes[n].l][5];
+ for(;;){let u=-1;D.forEach((d,i)=>{if(!done[i]&&d<1/0&&(u<0||d<D[u]))u=i});if(u<0)return null;done[u]=1;
+  if(GI[nodes[u].c]===g2){const p=[u];while(F[p[0]]!==undefined)p.unshift(F[p[0]]);return legs(p)}
+  for(const[v,m,k]of adj[u]){const c=D[u]+m+(k==='x'?L[nodes[v].l][5]+pen:0);if(c<D[v]){D[v]=c;F[v]=u}}}}
+function legs(p){const out=[];let min=0,x=0;
+ for(let i=1;i<p.length;i++){const a=nodes[p[i-1]],b=nodes[p[i]],[,m,k]=adj[p[i-1]].find(e=>e[0]===p[i]);min+=m;
+  const last=out[out.length-1];
+  if(k==='ride'){const up=b.i>a.i;if(last&&last.ride&&last.l===a.l){last.stops.push(b.c);last.min+=m}else out.push({ride:1,min:m,l:a.l,up,via:a.l==='BL'&&(up?a.i<10:a.i>10),stops:[a.c,b.c]})}
+  else{min+=L[b.l][5];x++;out.push({a:a.c,b:b.c,al:a.l,bl:b.l,m})}}
+ if(out[0]&&out[0].ride)min+=L[out[0].l][5];else if(out[0])x--;
+ if(out.length&&!out[out.length-1].ride)x=Math.max(0,x-1);
+ if(!out.some(g=>g.ride))min=out.reduce((n,g)=>n+g.m,0);
+ return{legs:out,min:Math.max(1,Math.round(min)),x:Math.max(0,x)}}
+
+// 搜尋
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[\s\-–.,()（）、‧·'’\/]/g,'').replace(/台/g,'臺').replace(/站$/,'').replace(/station$/,'');
+const cn=s=>s.replace(/^([a-z]+)0+(\d)/,'$1$2');
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const items=[...G.map((g,i)=>({k:'s'+i,g:i,zh:g.zh,en:g.en,codes:g.codes,names:[g.zh,g.en,g.th,...g.al.split(' ')].filter(Boolean).map(norm)})),
+...P.map(p=>({k:'p'+p.i,g:GI[p.code],p,zh:p.zh,en:p.en,codes:[p.code],names:[...p.zh.split(/[、（）]/),p.zh,p.en,...p.en.split(' ').filter(w=>w.length>5)].filter(Boolean).map(norm)}))];
+const byK=Object.fromEntries(items.map(x=>[x.k,x]));
+const ll=s=>{const m=s.match(/(-?\d{1,2}\.\d+)[,\s]+(\d{2,3}\.\d+)/);return m&&{la:+m[1],lo:+m[2]}};
+const nearest=q=>G.map((g,i)=>{let d=1/0,c;for(const x of g.codes){const e=dist(q,pos(x));if(e<d){d=e;c=x}}return{g:i,d,c}}).sort((a,b)=>a.d-b.d);
+function find(s){
+ const co=ll(s);if(co)return nearest(co).slice(0,4).map(n=>byK['s'+n.g]);
+ const q=norm(s);if(!q)return[];const c=cn(q),r=[];
+ for(const x of items){let v=99;
+  if(!x.p)for(const k of x.codes){const z=k.toLowerCase();if(z===c)v=0;else if(z.startsWith(c)&&/\d/.test(c))v=Math.min(v,6)}
+  for(const n of x.names){if(n===q)v=Math.min(v,1);else if(n.startsWith(q))v=Math.min(v,2);else if(n.includes(q))v=Math.min(v,3);
+   else if(q.length>4&&/^[a-z]/.test(q)){const e=lev(q,n.slice(0,q.length+1));if(e<=(q.length>7?2:1)+1)v=Math.min(v,7+e)}}
+  if(x.p&&x.p.en.includes('JJ Market')&&['chatuchak','洽圖洽','恰圖恰','扎圖扎','jj'].includes(q))v=-1;
+  if(v<99)r.push([v+(x.p?.5:0),x])}
+ return r.sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1])}
+
+
+const $=i=>document.getElementById(i),sel={from:null,to:null};let me=null,opt=0,touched=false,shown=null,near=null,geo='',view='vr',tgt='to',hits=[];
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v||'')}catch(e){return null}};
+const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`,WALK='M13 4.500h.01M9 21l2-6-2-3 1-4.500 3 .5 2 3 3 1M11 15l3 2 1 4M7 12l1-3 2-1.500',DOWN='M6 9l6 6 6-6',PIN='M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z';
+const show1=v=>{view=v;$('vr').hidden=v!=='vr';$('vs').hidden=v!=='vs';$('vm').hidden=v!=='vm';document.querySelector('footer').hidden=v==='vm';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));scrollTo(0,0);if(v==='vm')fit()};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show1(b.dataset.v)};
+function set(w,k,by){sel[w]=k?byK[k]:null;if(by){touched=true;if(k)store('bkk-rec',[k,...(store('bkk-rec')||'').split(',').filter(x=>x&&x!==k)].slice(0,6).join())}if(w==='to'||by)store('bkk-'+w,k||'');opt=0;draw()}
+
+// 搜尋頁
+const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span class="en">${x.p?'在 '+G[x.g].en+' 站下車':x.en+'　'+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
+function paint(){const v=$('q').value.trim();hits=find(v);const l=$('ls');
+ if(v){l.innerHTML=hits.map(row).join('');if(!hits.length){const p=document.createElement('p');p.style.padding='24px 0';p.textContent='找不到「'+v+'」，試試英文站名或車站代號。';l.append(p)}return}
+ const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]).map(k=>byK[k]);hits=[];
+ l.innerHTML=(near&&tgt==='from'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
+function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?'從哪一站出發':'要去哪裡';paint();$('ls').scrollTop=0;$('q').focus()}
+const close1=()=>{$('ov').hidden=true;$('q').blur()};
+const choose=k=>{close1();if(view==='vs')show1('vr');set(tgt,k,1);scrollTo(0,0)};
+$('bfrom').onclick=()=>open1('from');$('bto').onclick=()=>open1('to');$('bk').onclick=close1;$('cl').onclick=()=>{if(!$('q').value)return close1();$('q').value='';paint();$('q').focus()};
+$('q').oninput=paint;$('q').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&hits[0])choose(hits[0].k);if(e.key==='Escape')close1()};
+$('ls').onclick=e=>{const b=e.target.closest('[data-x]');if(b)choose(b.dataset.x)};
+$('swap').onclick=()=>{const a=sel.from,b=sel.to;set('from',b&&b.k,1);set('to',a&&a.k,1)};
+
+// 定位
+const km=d=>d<1?Math.round(d*100)*10+' m':d.toFixed(1)+' km',mins=d=>Math.max(1,Math.round(d*1.3/.075));
+function locate(){geo='wait';draw();navigator.geolocation.getCurrentPosition(p=>{me={la:p.coords.latitude,lo:p.coords.longitude};const n=nearest(me);
+  if(n[0].d>60){near=null;geo='far';return draw()}
+  const a=n.slice(0,3),m=n.find(x=>/^(BL|PP|YL|PK|MT)/.test(x.c));if(!a.includes(m))a[2]=m;near=a;geo='ok';
+  if(!touched)set('from','s'+n[0].g);else draw()},e=>{geo=e.code===1?'deny':'fail';draw()},{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
+const relocate=()=>{touched=false;locate()};
+
+// 插畫
+const ART={
+wat:['#ffb400','<circle cx="104" cy="44" r="26" fill="#ffe3a0"/><g fill="#b2487c"><use href="#pr" transform="translate(26 26) scale(.86)"/><use href="#pr" transform="translate(-6 92) scale(.42)"/><use href="#pr" transform="translate(104 92) scale(.42)"/></g>'],
+mkt:['#e0483e','<path d="M20 66h106v80H20z" fill="#8f1f2b"/><path d="M30 92h86v54H30z" fill="#ffd493"/><path d="M12 44h122l8 30H4z" fill="#fff"/><path d="M12 44h20l-4 30H4zM53 44h20v30H50zM94 44h20l4 30H96z" fill="#ffb400"/><path d="M4 74h24a12 12 0 01-24 0zM50 74h23a12 12 0 01-23 0zM96 74h22a12 12 0 01-22 0z" fill="#ffb400"/><path d="M28 74h22a11 11 0 01-22 0zM73 74h23a11 11 0 01-23 0zM118 74h24a12 12 0 01-24 0z" fill="#fff"/><circle cx="50" cy="112" r="11" fill="#e0483e"/><circle cx="73" cy="112" r="11" fill="#6abf3a"/><circle cx="96" cy="112" r="11" fill="#ff7a2f"/><path d="M30 120h86v26H30z" fill="#5a1326"/>'],
+riv:['#1556c9','<path d="M20 26h34v80H20zM60 46h28v60H60zM94 14h34v92H94z" fill="#7fb0ff"/><path d="M37 26h17v80H37zM74 46h14v60H74zM111 14h17v92h-17z" fill="#4f86ea"/><path d="M0 104h146v42H0z" fill="#0b2f86"/><path d="M22 108h100l-14 20H38z" fill="#fff"/><path d="M42 94h58l8 14H36z" fill="#ffb400"/><path d="M10 136h30M60 138h40M112 134h24" stroke="#7fb0ff" stroke-width="4" stroke-linecap="round"/>'],
+nig:['#2a1538','<path d="M0 26q73 36 146 0" stroke="#ffd493" stroke-width="3" fill="none"/><g fill="#ffb400"><circle cx="24" cy="42" r="9"/><circle cx="56" cy="49" r="9"/><circle cx="90" cy="49" r="9"/><circle cx="122" cy="42" r="9"/></g><path d="M8 106l30-32 30 32zM78 106l30-32 30 32z" fill="#ff7a2f"/><path d="M38 74l30 32H38zM108 74l30 32h-30z" fill="#e0483e"/><path d="M14 106h48v40H14zM84 106h48v40H84z" fill="#ffd493"/><path d="M14 126h48v20H14zM84 126h48v20H84z" fill="#b2487c"/>'],
+chi:['#c4161c','<path d="M73 0v30" stroke="#ffd493" stroke-width="4"/><ellipse cx="73" cy="72" rx="48" ry="40" fill="#ff7a2f"/><path d="M73 32a48 40 0 010 80 78 78 0 000-80z" fill="#e0483e"/><path d="M73 32v80M50 37q-18 35 0 70M96 37q18 35 0 70" stroke="#ffd493" stroke-width="3" fill="none"/><path d="M52 28h42v9H52zM52 107h42v9H52z" fill="#ffb400"/><path d="M62 116v22M73 116v30M84 116v22" stroke="#ffb400" stroke-width="5" stroke-linecap="round"/>'],
+air:['#6fc3e8','<path d="M0 112q22-22 44-6 20-22 48 0 26-16 54 6v34H0z" fill="#fff"/><path d="M18 84 116 38q14-5 16 3 0 7-10 12L44 94q-8 4-14 0z" fill="#fff"/><path d="M26 88l96-37q-2 1-78 43-8 4-14 0z" fill="#1556c9"/><path d="M66 62 40 32l12-4 40 22zM74 78l12 34 10-6-4-38zM22 82 12 62l9-2 14 16z" fill="#7a2f97"/>']};
+const HOT=[['大皇宮、玉佛寺','wat','大皇宮'],['恰圖恰週末市集','mkt','恰圖恰市集'],['ICONSIAM 暹羅天地','riv','ICONSIAM'],['喬德夜市','nig','喬德夜市'],['唐人街耀華力路','chi','唐人街'],['素萬那普機場 BKK','air','素萬那普機場']];
+const hot=HOT.map(h=>{const i=P.findIndex(p=>p.zh===h[0]);return`<button data-p="${i}"><span class="art"><svg viewBox="0 0 146 146"><rect width="146" height="146" fill="${ART[h[1]][0]}"/>${ART[h[1]][1]}</svg></span><b>${h[2]}</b><span class="en">${show(P[i].code)} ${G[GI[P[i].code]].en}</span></button>`}).join('');
+
+// 首頁
+function sign(n){const c=n.c,l=lineOf(c),q=L[l][6],i=q.indexOf(c),s=S[c],p=q[i-1],x=q[i+1];
+ return`<button class="sign" data-g="${n.g}" style="${css(l)}"><span class="t"><span><b>${s[0]}</b><span>${s[1]}</span><span class="en">${s[2]}</span></span><span class="w">${mins(n.d)} 分鐘<br><span class="en">走路 ${km(n.d)}</span></span></span><span class="band"><span>${p?'‹ '+S[p][1]:''}</span><em>${show(c)}</em><span>${x?S[x][1]+' ›':''}</span></span></button>`}
+const GM='https://www.google.com/maps/search/?api=1&query=MRT+BTS+station+near+me';
+function home(){let h='<div class="pad">';
+ if(geo==='ok')h+=`<div class="hd"><h2>離你最近的車站</h2><button data-loc>${ic(PIN)}更新</button></div>${sign(near[0])}<div class="oth">${near.slice(1).map(n=>`<button data-g="${n.g}">${tag(n.c)}<b>${S[n.c][0]}</b><span class="en">${S[n.c][1]}，走路 ${mins(n.d)} 分</span></button>`).join('')}</div>`;
+ else if(geo==='wait')h+='<div class="tip"><p style="margin:0" role="status">正在找離你最近的車站…</p></div>';
+ else{const t={frame:'這個檢視畫面不開放定位。先用 Google 地圖找到附近車站，再回來填起點。',http:'用 https 網址開啟才能定位。',deny:'還沒有定位權限，請到瀏覽器設定允許後再試。',fail:'暫時抓不到位置，到空曠處再試一次。',far:'你目前不在曼谷附近，請直接選起點。'}[geo]||'';
+  h+=`<div class="tip"><h2>附近有哪些車站</h2><p>${t}</p>${geo==='deny'||geo==='fail'?`<button class="pill" data-loc>${ic(PIN)}重新定位</button>`:`<a class="pill" href="${GM}" target="_blank" rel="noopener">${ic(PIN)}用 Google 地圖看</a>`}</div>`}
+ $('home').innerHTML=h+`<div class="hd" style="margin:26px 0 8px"><h2>想去哪裡</h2><button data-all>全部景點</button></div></div><div class="hot">${hot}</div>`}
+$('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if('loc'in d)relocate();else if('all'in d)show1('vs');else if(d.g)set('from','s'+d.g,1);else if(d.p){set('to','p'+d.p,1);scrollTo(0,0);if(!sel.from)open1('from')}};
+
+// 路線
+const xf=g=>g.al===g.bl?['同站換月台','不用出站。月台 1 往 Lak Song，月台 2 往 Itsaraphap，月台 3、4 往 Charan 13。']:
+ [same(g.al,g.bl)?`站內轉乘${L[g.bl][0]}`:`走 ${g.m} 分鐘到 ${S[g.b][1]} ${show(g.b)}`,(same(g.al,g.bl)?'不用出站，':'要先出站，再重新刷卡或買票，')+`改搭 ${L[g.bl][1]} ${L[g.bl][0]}。`];
+const stop=(c,z)=>`<div class="sp${z?' z':''}"><div class="n"><span><b>${S[c][0]}</b><br><span class="en">${S[c][1]}　${S[c][2]}</span></span>${tag(c)}</div></div>`;
+function draw(){const a=sel.from,b=sel.to,el=$('res');shown=null;
+ for(const w of['from','to']){const x=sel[w],t=$('b'+w).querySelector('b');t.className=x?'':'no';t.textContent=x?(x.p?x.zh:x.zh+' '+x.en):w==='from'?'選擇車站':'站名、代號或景點';$('b'+w).querySelector('small').textContent=(w==='from'?'起點':'要去')+(x?'　'+(x.p?show(x.codes[0])+' '+G[x.g].en:x.codes.map(show).join(' / ')):'')}
+ const has=!!(a&&b);document.body.classList.toggle('has',has);el.hidden=!has;$('home').hidden=has;if(!has){home();return fit()}
+ const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${b.p.note||'出站後步行前往'}</p></div></div>`:''),wl=b.p?`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${S[b.p.code][3]},${S[b.p.code][4]}&destination=${encodeURIComponent(b.p.en+' Bangkok')}&travelmode=walking">從車站走到景點的地圖</a>`:'',back='<button class="pill" data-new>查別的路線</button>';
+ if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}<div class="act">${wl}${back}</div>`;return fit()}
+ const r1=route(a.g,b.g,0),r2=route(a.g,b.g,25),R2=[r1];if(r2.x<r1.x)R2.push(r2);const r=R2[Math.min(opt,R2.length-1)];shown=r;const rides=r.legs.filter(g=>g.ride);
+ const at=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(Date.now()+r.min*6e4));
+ let h=`<div class="tot"><b>${r.min}<small>分鐘</small></b><p>${!rides.length?'走路就到':r.x?`轉車 ${r.x} 次`:'不用轉車'}，現在出發<br>約 ${at} 到站</p></div><div class="strip" aria-hidden="true">${r.legs.map(g=>g.ride?`<span style="${css(g.l)};flex:${Math.max(3,g.min)} 1 0">${g.min>r.min*.17?L[g.l][0].replace(/（.*/,''):''}</span>`:`<span class="k">${ic(WALK)}</span>`).join('')}</div>`;
+ if(R2.length>1)h+=`<div class="seg"><button data-o="0" aria-pressed="${!opt}">最快 ${r1.min} 分</button><button data-o="1" aria-pressed="${!!opt}">少轉車 ${r2.min} 分</button></div>`;
+ for(const g of r.legs){if(g.ride){const l=L[g.l],e=l[6][g.up?l[6].length-1:0],s=g.stops,m=s.slice(1,-1);
+   h+=`<div class="ride" style="${css(g.l)}"><div class="dir"><div><small>${l[1]} ${l[0]}，往這個方向</small><b>${S[e][1]}</b><small>${g.via?'via Bang Sue　':''}${S[e][2]}</small></div>${ic('M5 12h14M13 6l6 6-6 6')}</div><div class="stops">${stop(s[0])}<div class="mid">${m.length?`<details><summary>搭 ${s.length-1} 站，下一站 ${S[s[1]][1]}${ic(DOWN)}</summary><ul>${m.map(c=>`<li><span>${S[c][0]} <span class="en">${S[c][1]}</span></span><span class="en">${show(c)}</span></li>`).join('')}</ul></details>`:'<b>搭 1 站就下車</b>'}</div>${stop(s[s.length-1],1)}</div></div>`}
+  else{const t=xf(g);h+=`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${t[0]}</b></p><p>${t[1]}</p></div></div>`}}
+ const sys=new Set(rides.map(x=>L[x.l][1])),pay=[];
+ if(sys.has('MRT'))pay.push('MRT 可直接感應非接觸式信用卡進出站。');if(sys.has('BTS'))pay.push('BTS 請買單程票或用 Rabbit 卡，能否刷信用卡看閘門標示。');
+ const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(new Date())%24;
+ if(hr>=23||hr<6)pay.unshift('現在接近或已過收班時間（多數路線約 06:00 到 24:00），請先確認末班車。');
+ el.innerHTML=h+end+(pay.length?`<p class="pay">${pay.join('<br>')}</p>`:'')+`<div class="act"><a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${G[a.g].la},${G[a.g].lo}&destination=${G[b.g].la},${G[b.g].lo}&travelmode=transit">用 Google 地圖看班次</a>${wl}${back}</div>`;fit()}
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){opt=+b.dataset.o;draw()}else if('new'in b.dataset){set('to',null,1);scrollTo(0,0)}};
+const M=$('map'),svg=M.querySelector('svg.g'),xy=q=>[(q.lo-100.5)*971,(13.76-q.la)*1000],V={x:45,y:0,s:3};
+const w2=u=>{const r=M.getBoundingClientRect();return[(u[0]-V.x)*V.s+r.width/2,(u[1]-V.y)*V.s+r.height/2]};
+let raf=0;const map=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paintMap)};
+function paintMap(){const W=M.clientWidth,H=M.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const on=new Set(),pr={};let h='',hl='';
+ if(shown)for(const g of shown.legs)for(const c of g.ride?g.stops:[g.a,g.b])on.add(c);
+ const pts=a=>a.map(c=>w2(xy(pos(c))).map(v=>v.toFixed(1)).join()).join(' ');
+ for(const l in L)h+=`<polyline points="${pts(L[l][6])}" fill="none" stroke="${L[l][2]}" stroke-width="${shown?3:5}" stroke-linejoin="round" opacity="${shown?.3:1}"/>`;
+ if(shown)for(const g of shown.legs)hl+=g.ride?`<polyline points="${pts(g.stops)}" fill="none" stroke="${L[g.l][2]}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`:`<polyline points="${pts([g.a,g.b])}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 4" fill="none"/>`;
+ h+=hl;const lab=[];
+ for(const c in S){const[x,y]=w2(xy(pos(c)));if(x<-20||y<-20||x>W+20||y>H+20)continue;const o=on.has(c),g=GI[c],end=(sel.from&&sel.from.g===g)||(sel.to&&sel.to.g===g);
+  if(shown&&!o&&!end&&V.s<5)continue;
+  h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${end?8:o||!shown?4.5:3}" fill="${end?'#ffb400':'var(--bg)'}" stroke="${end?'var(--ink)':L[lineOf(c)][2]}" stroke-width="${end?3:2.5}"/>`;
+  lab.push([end?0:o?1:G[g].codes.length>1?2:3,x,y,c,g])}
+ if(me){const[x,y]=w2(xy(me));h+=`<circle cx="${x}" cy="${y}" r="16" fill="#1a73e8" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#1a73e8" stroke="#fff" stroke-width="3"/>`}
+ const used=[],seen=new Set();lab.sort((a,b)=>a[0]-b[0]);
+ for(const[p,x,y,c,g]of lab){if(seen.has(g))continue;const t=G[g].zh+' '+show(c),w=[...t].reduce((n,k)=>n+(k>'\u2e80'?13:7.8),0);
+  for(const[tx,ty]of[[x+11,y+5],[x-w-11,y+5],[x-w/2,y-12],[x-w/2,y+23]]){const b=[tx-3,ty-13,tx+w+3,ty+4];if(b[0]<2||b[2]>W-2||b[1]<0||b[3]>H||(b[2]>W-60&&b[1]<112)||used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))continue;used.push(b);seen.add(g);h+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}">${t}</text>`;break}}
+ svg.innerHTML=h}
+function fit(){if(!M.clientWidth)return;const c=[];if(shown)for(const g of shown.legs)(g.ride?g.stops:[g.a,g.b]).forEach(k=>c.push(xy(pos(k))));else if(sel.from||me){const u=xy(sel.from?G[sel.from.g]:me);Object.assign(V,{x:u[0],y:u[1],s:5});return map()}else{Object.assign(V,{x:45,y:0,s:M.clientWidth/150});return map()}
+ const X=c.map(p=>p[0]),Y=c.map(p=>p[1]),a=Math.min(...X),b=Math.max(...X),d=Math.min(...Y),e=Math.max(...Y);
+ V.x=(a+b)/2;V.y=(d+e)/2;V.s=Math.max(.8,Math.min(9,(M.clientWidth-120)/(b-a||1),(M.clientHeight-90)/(e-d||1)));map()}
+const zoom=(k,px,py)=>{const s=Math.max(.6,Math.min(24,V.s*k)),dx=(px??M.clientWidth/2)-M.clientWidth/2,dy=(py??M.clientHeight/2)-M.clientHeight/2;V.x+=dx/V.s-dx/s;V.y+=dy/V.s-dy/s;V.s=s;map()};
+$('zi').onclick=()=>zoom(1.5);$('zo').onclick=()=>zoom(1/1.5);
+const pt=new Map();let mv=0;
+svg.addEventListener('pointerdown',e=>{if(!pt.size)mv=0;pt.set(e.pointerId,[e.clientX,e.clientY]);try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+svg.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+ if(pt.size===2){const q=[...pt].find(p=>p[0]!==e.pointerId)[1],r=M.getBoundingClientRect(),h=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])||1;zoom(h(n,q)/h(o,q),(n[0]+q[0])/2-r.left,(n[1]+q[1])/2-r.top);mv=99}
+ else{V.x-=(n[0]-o[0])/V.s;V.y-=(n[1]-o[1])/V.s;mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);map()}pt.set(e.pointerId,n)});
+svg.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
+svg.addEventListener('pointerup',e=>{pt.delete(e.pointerId);if(mv>8||pt.size)return;const r=M.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];let b=26,c;for(const k in S){const q=w2(xy(pos(k))),d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<b){b=d;c=k}}
+ $('pick').hidden=!c;if(c){const g=G[GI[c]];$('pick').innerHTML=`<b>${g.zh}</b> ${g.codes.map(tag).join(' ')}<br><span class="en">${g.en}　${g.th}</span><div><button class="pill" data-w="from">從這裡出發</button><button class="pill m" data-w="to">到這裡</button></div>`;$('pick').dataset.g=GI[c]}});
+M.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=M.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+
+$('pick').onclick=e=>{const b=e.target.closest('[data-w]');if(b){$('pick').hidden=true;const k='s'+$('pick').dataset.g;set(b.dataset.w,k,1);if(sel.from&&sel.to&&innerWidth<900)show1('vr')}};
+
+// 景點
+const cats=[...new Set(P.map(p=>p.cat))];let cat=cats[0];
+const spots=()=>{$('cats').innerHTML=cats.map(c=>`<button class="pill${c===cat?' on':''}" data-k="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');$('pl').innerHTML=P.filter(p=>p.cat===cat).map(p=>`<button class="row" data-p="${p.i}"><span><b>${p.zh}</b><span class="en">${G[GI[p.code]].en} 站${p.note?'，'+p.note:''}</span></span>${tag(p.code)}</button>`).join('')};
+$('cats').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const x=$('cats').scrollLeft;cat=b.dataset.k;spots();$('cats').scrollLeft=x;scrollTo(0,0)}};
+$('pl').onclick=e=>{const b=e.target.closest('[data-p]');if(b){show1('vr');set('to','p'+b.dataset.p,1);if(!sel.from)open1('from')}};
+spots();
+const a0=store('bkk-from'),b0=store('bkk-to');let framed=true;try{framed=self!==top}catch(e){}
+geo=!navigator.geolocation||framed?'frame':!isSecureContext?'http':'wait';
+if(byK[a0])set('from',a0);if(byK[b0])set('to',b0);draw();if(geo==='wait')locate();
+}
+</script></body></html>
