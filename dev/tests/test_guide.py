@@ -18,12 +18,18 @@ body='''
         spin(g,0,90);print('直立面北',T(g)[0]);spin(g,270,85);print('直立面東',T(g)[0]);spin(g,0,60,10);print('斜拿面北',T(g)[0])
     # 鏡頭
     g.tap('[data-cam]');g.wait_for_timeout(900);ok('camera on',g.evaluate("!!document.querySelector('#gv').srcObject")and 'cam' in g.evaluate("document.querySelector('#gd').className"));spin(g,20,80);g.wait_for_timeout(300);g.screenshot(path=SHOTS+'/2.png')
+    # 指引線：面向目的地才畫，背對或定位不準時不畫
+    GRN="(()=>{const c=document.querySelector('#gl'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>90&&d[i+1]>200&&d[i]<150)n++;return n})()"
+    spin(g,0,75);g.wait_for_timeout(200);n=g.evaluate(GRN);ok('line ahead',n>2000,n);ok('arrow hidden','ar' in g.evaluate("document.querySelector('#gd').className").split());g.screenshot(path=SHOTS+'/ar1.png')
+    spin(g,180,75);g.wait_for_timeout(200);n=g.evaluate(GRN);ok('no line behind',n==0,n);ok('arrow back','ar' not in g.evaluate("document.querySelector('#gd').className").split())
+    spin(g,0,75);fx(g,(st[0]-.003,st[1]),90);g.wait_for_timeout(100);ok('no line when vague',g.evaluate(GRN)==0 and '先不畫' in T(g)[2],T(g));spin(g,0,5);fx(g,(st[0]-.003,st[1]),10);g.wait_for_timeout(100);ok('hold up hint','拿直' in T(g)[2],T(g))
     # 路口轉彎：先徵求同意，之前不得連線
     calls=[];S2=(st[0]-.003,st[1])
     def h(r):
         calls.append(r.request.url);W=lambda la,lo,m,t:{'maneuver':{'location':[lo,la],'modifier':m,'type':t}}
         r.fulfill(json={'code':'Ok','routes':[{'distance':420,'geometry':{'coordinates':[[S2[1],S2[0]],[S2[1]+.001,S2[0]],[S2[1]+.001,st[0]],[st[1],st[0]]]},'legs':[{'steps':[W(S2[0],S2[1],'','depart'),W(S2[0],S2[1]+.001,'left','turn'),W(st[0],st[1]+.001,'left','turn'),W(st[0],st[1],'','arrive')]}]}]},headers={'Access-Control-Allow-Origin':'*'})
     g.route('**/routing.openstreetmap.de/**',h);g.tap('[data-turn]');g.wait_for_timeout(200);ok('ask first',g.is_visible('#gq') and not calls);g.screenshot(path=SHOTS+'/3.png');g.tap('[data-yes]');g.wait_for_timeout(400);spin(g,0,20);print(T(g),len(calls));ok('turn',"後左轉" in T(g)[1],T(g));ok('right side','右' in T(g)[0],T(g));g.wait_for_timeout(300);g.screenshot(path=SHOTS+'/4.png')
+    spin(g,275,75);g.wait_for_timeout(250);n=g.evaluate(GRN);ok('route line',n>1000,n);g.screenshot(path=SHOTS+'/ar2.png');spin(g,0,20)
     fx(g,(S2[0],S2[1]+.00095),10);print('過第一個路口',T(g));ok('advance','直走' in T(g)[0] or '前' in T(g)[0],T(g))
     fx(g,(S2[0]+.001,S2[1]+.004),10);ok('throttle',len(calls)==1);g.evaluate('adv(40)');fx(g,(S2[0]+.001,S2[1]+.004),10);g.wait_for_timeout(200);ok('reroute',len(calls)==2,len(calls))
     fx(g,st,10);print('抵達',T(g));ok('there','到了' in T(g)[0])
@@ -33,6 +39,7 @@ body='''
     # iPhone 權限流程與羅盤
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort());g.add_init_script(MOCK);g.add_init_script("window.asked=0;DeviceOrientationEvent.requestPermission=()=>{asked++;return Promise.resolve('granted')}");g.goto(U);g.wait_for_timeout(200);fx(g,(st[0]-.003,st[1]),15);g.tap('[data-gs]');g.wait_for_timeout(100);ok('ios asked',g.evaluate('asked')==1)
     spin(g,123,20,0,0);print('iOS 平放面北',T(g)[0]);ok('ios north','左' not in T(g)[0] and '右邊' not in T(g)[0],T(g));spin(g,33,20,0,90);print('iOS 平放面東',T(g)[0]);spin(g,123,88,0,180);print('iOS 直立面北（羅盤值翻轉）',T(g)[0]);ok('ios upright','左' not in T(g)[0] and '回' not in T(g)[0],T(g))
+    c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,permissions=['camera']);g=c.new_page();g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort());g.add_init_script(MOCK);g.add_init_script("DeviceOrientationEvent.requestPermission=()=>Promise.resolve('granted')");g.goto(U);g.wait_for_timeout(200);fx(g,(st[0]-.003,st[1]),15);g.tap('[data-gs]');g.tap('[data-cam]');g.wait_for_timeout(700);spin(g,123,80,0,0);ok('ios lay flat first','放平' in T(g)[2] and g.evaluate(GRN)==0,T(g));spin(g,123,20,0,0);spin(g,123,80,0,180);g.wait_for_timeout(150);ok('ios line',g.evaluate(GRN)>2000,T(g))
     # 景點、常用
     g=new({'bkk-fav':json.dumps([{'id':'a1','n':'酒店','i':'hotel','c':'BL28','la':13.7395,'lo':100.514}],ensure_ascii=False)});fx(g,P('BL28'));dest(g,'金佛寺');g.tap('#res [data-gp]');ok('spot',vis(g,'gd') and '金佛寺' in g.inner_text('#gt'));g.tap('[data-gc]');g.wait_for_timeout(200);ok('closed',not vis(g,'gd'));dest(g,'酒店');g.tap('#res [data-gf]');ok('fav','酒店' in g.inner_text('#gt'))
     for w,hh in((320,568),(844,390)):
