@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>曼谷捷運怎麼搭</title>
-<meta name="claude:search" content="手機版曼谷捷運路線查詢。輸入中文、英文、泰文站名、車站代號或景點，就會列出搭哪條線、往哪個方向、在哪裡轉車與下車。首頁有曼谷夕陽與高架列車插畫，可看各站附近景點的照片、簡介與步行距離，並能定位目前車站，搭車時顯示還有幾站下車。Bangkok MRT BTS route finder, nearest station, transit map.">
+<meta name="claude:search" content="手機版曼谷捷運路線查詢。輸入中文、英文、泰文站名、車站代號或景點，就會列出搭哪條線、往哪個方向、在哪裡轉車與下車。首頁有曼谷夕陽與高架列車插畫，可看各站附近景點與高評價美食的簡介和步行距離，並能定位目前車站，搭車時顯示還有幾站下車。Bangkok MRT BTS route finder, nearest station, transit map.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff8f5e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="曼谷捷運">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -111,7 +111,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ph{position:relative;display:block;overflow:hidden;border-radius:18px;background:var(--soft)}.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph img,.hot img{opacity:0;transition:opacity .3s}.ph img[data-ok],.hot img[data-ok]{opacity:1}
 .sc{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.sc .ph{height:108px}.sc b{display:block;font-size:18px;font-weight:900;line-height:1.3}.sc .ds,.nc .ds{display:block;font-size:14px;font-weight:700;margin-top:2px}.sc .if,.nc .if{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.45}
-.ncs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:2px 16px 14px;margin:0 -16px;scrollbar-width:none}.ncs::-webkit-scrollbar{display:none}.nc{flex:0 0 236px;scroll-snap-align:start}.nc .ph{height:150px}.nc b{display:block;font-size:18px;font-weight:900;line-height:1.3;margin-top:10px}
+.ncs{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:2px 16px 14px;margin:0 -16px;scrollbar-width:none}.ncs::-webkit-scrollbar{display:none}.nc{flex:0 0 236px;scroll-snap-align:start}.nc .ph{height:150px}.eat .nc{flex-basis:168px}.eat .ph{height:118px}.nc b{display:block;font-size:18px;font-weight:900;line-height:1.3;margin-top:10px}
 .ctr{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:14px 16px 0;background:var(--soft);border-radius:18px;padding:12px 16px}.ctr span{flex:1}.ctr b{display:block;font-size:19px;font-weight:900;line-height:1.3}.ctr em{font-style:normal;font-weight:700;font-size:15px}
 .emp{padding:22px 0}.emp .pill{margin-top:14px;width:100%}
 #cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#cats button{flex:none}#cats .pill{min-height:44px;padding:0 18px}
@@ -124,12 +124,12 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 #ls{overflow:auto;flex:1;padding:6px 16px 40px;overscroll-behavior:contain}#ls h3{font-size:14px;color:var(--mut);margin:16px 0 0}
 @media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov,#sh,#fs{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
 </style>
-<div id="vs" hidden><h2 class="pad">車站附近景點</h2><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
-<footer>時間是依站距推算的估計值，不是即時班表。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
+<div id="vs" hidden><h2 class="pad">車站附近</h2><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
+<footer>時間是依站距推算的估計值，不是即時班表。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。美食名單於 2026 年 12 月依 Google 地圖評分挑選。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
 </div>
 <div id="vm" hidden><div id="map"><svg class="g" role="img" aria-label="曼谷軌道路網圖"></svg></div><button id="ml" hidden></button><div class="zm"><button id="zi" aria-label="放大"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="縮小"><svg class="i"><path d="M5 12h14"/></svg></button><button id="fo" aria-label="回到我的位置" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg></button></div><div id="pick" hidden></div></div>
-<nav><button data-v="vr" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.500 5H15a3.500 3.500 0 010 7H9a3.500 3.500 0 000 7h6.500"/></svg>路線</button><button data-v="vm"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>路網圖</button><button data-v="vs"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>景點</button></nav>
-<div id="sh" role="dialog" aria-modal="true" aria-label="景點介紹" hidden><div></div></div>
+<nav><button data-v="vr" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.500 5H15a3.500 3.500 0 010 7H9a3.500 3.500 0 000 7h6.500"/></svg>路線</button><button data-v="vm"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>路網圖</button><button data-v="vs"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>景點美食</button></nav>
+<div id="sh" role="dialog" aria-modal="true" aria-label="景點與美食介紹" hidden><div></div></div>
 <div id="fs" role="dialog" aria-modal="true" aria-label="常用車站" hidden><div></div></div>
 <div id="ov" role="dialog" aria-modal="true" aria-label="搜尋車站或景點" hidden><div class="b"><button id="bk" aria-label="返回"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="站名、代號或景點"><button id="cl" aria-label="清除"><svg class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ls"></div></div>
 <script>
@@ -299,6 +299,94 @@ const ND=[["廟宇古蹟","大理石寺","Wat Benchamabophit","N2","",13.76658,1
 ["藝文展館","拉瑪七世博物館","King Prajadhipok Museum","BL30","",13.75604,100.50651,"f/f6/John_Sampson_&_Son_Department_Store,_BKK.jpg","介紹泰國最後一位絕對君主的生平，建築是歐式老洋房。"],
 ["藝文展館","拉達那哥欣展覽館","Rattanakosin Exhibition Hall","BL30","",13.7559,100.5038,"d/d3/Nitas_Rattanakosin.jpg","用多媒體介紹曼谷老城的歷史與生活。"]];
 const DM={'喬德夜市':230,'拉差達火車夜市':400},WEST=/^(Wat Arun|Wat Paknam|Iconsiam|Wat Rakhang|Wat Prayura|Wat Kalaya|Santa Cruz|Phra Samut|Talat Phlu|Wang Lang|Taling Chan|尚泰西門|Seacon Bangkae|King Taksin|National Museum of Royal|Siriraj|Rama VIII)/;
+// 美食：名稱, 地圖名稱, 建議車站, Google 地點編號, 類型, 各站步行分鐘, 簡介。依挑選時的 Google 評分與評論數排序
+const FD=[["Sho Ryu Ramen","Sho Ryu Ramen (Huaikwang)","BL18","ChIJv_V9Rhqd4jARNr2ETxCjLgI","noodle",{"BL18":13,"BL19":22},"開在加油站旁的平價日式拉麵，湯頭選擇多。"],
+["CQK 麻辣火鍋（Banthat Thong）","CQK Mala Hotpot (Samyan - Banthat Thong)","BL28","ChIJ1TKQhxmZ4jAR0wOe8ro3msA","hot",{"BL27":20,"BL28":9,"W1":20},"口味道地的麻辣火鍋，朱拉大學旁的人氣店。"],
+["Absorn Thai Bistro","Absorn Thai Bistro","BL30","ChIJf3TQalWZ4jAR9UaI72JQKI4","thai",{"BL29":21,"BL30":10},"老城區的泰菜小館，綠咖哩是熱門菜，兩層樓有冷氣。"],
+["Padthai（唐人街巷弄）","Padthai","BL29","ChIJFSxuFjKZ4jAR1sD0vlPZ3W4","noodle",{"BL28":13,"BL29":3,"BL30":20},"藏在小巷裡的家常泰菜，泰式炒河粉和椰奶雞湯受歡迎。"],
+["Khao-Sō-i（Silom）","Khao-Sō-i Soi Convent Silom","S2","ChIJVTsWtUWf4jARsH54mJQ6ivU","noodle",{"BL25":22,"BL26":9,"BL27":15,"S2":6,"S3":10,"S4":17},"泰北咖哩麵專賣店，木造裝潢，湯頭香濃。"],
+["CQK 麻辣火鍋（Huai Khwang）","CQK Hotpot Huai Khwang","BL19","ChIJ2160YWCf4jARyKcEEbK_1G4","hot",{"BL18":21,"BL19":8},"華人餐館聚集的匯權一帶，口味道地的麻辣火鍋。"],
+["Khon Boat Noodle","Khon Boat Noodle BKK","E5","ChIJeV7RfQCf4jARY37W1BmoG1k","noodle",{"BL22":17,"BL23":16,"E4":17,"E5":9},"蘇坤蔚 22 巷的船麵，牛肉湯頭濃郁，樓上有座位。"],
+["Baan Prapa","Baan Prapa บ้านประภา พหลโยธิน 17","N9","ChIJh5YyiwSd4jARuSKMXrQgR3M","thai",{"BL14":12,"N9":5,"N10":13},"百年老宅裡的泰南料理，環境典雅，適合聚餐。"],
+["RONGROS","RONGROS","BL31","ChIJjYPUa8GZ4jARi9fgigQOiR8","thai",{"BL30":21,"BL31":5},"正對黎明寺的河景餐廳，傍晚景色最好，一定要先訂位。"],
+["MaeThum Padthai","MaeThum Padthai","BL30","ChIJX0LkNJqZ4jARHOJRM7KBeRc","noodle",{"BL30":13},"可以選酥脆麵條的泰式炒河粉，份量足。"],
+["Khao-Sō-i（Central Rama 9）","ข้าวโซอิ KHAO-SO-i Central Rama 9","BL20","ChIJh60aUACf4jARwZR4kDctz-g","noodle",{"BL19":17,"BL20":1,"BL21":18,"A6":17},"泰北咖哩麵的商場分店，也有清邁香腸和青辣椒醬。"],
+["Baan Ice（ICONSIAM）","Baan Ice Restaurant @ ICONSIAM","G2","ChIJRckOw-6Z4jARV5e4nSlN2uw","thai",{"S7":18,"G1":16,"G2":3,"G3":9},"泰南家常菜的商場店，椰奶海鮮湯受歡迎，吃得辣再點。"],
+["Chu Grill Shabu","Chu Grill Shabu (Banthat Thong)","W1","ChIJn55SMlGZ4jARQ9aHIusSCpc","hot",{"BL28":16,"CEN":21,"N1":22,"W1":12},"烤肉和涮涮鍋可以一起吃的平價自助餐。"],
+["Soikoinae","ซอยข่อยแน Soikoinae ส้มตำ อารีย์-สะพานควาย","N5","ChIJCUASixKd4jARVlbwIyGIplU","isan",{"N5":12,"N7":17},"有院子的東北菜，在阿黎和 Saphan Khwai 之間，口味偏辣。"],
+["EASY! buddy（Samyan Mitrtown）","EASY! buddy Samyan Mitrtown","BL27","ChIJF3xyIO2Z4jARd7wmh703dhg","thai",{"BL26":20,"BL27":6,"BL28":22,"S2":16,"S3":21},"商場內的新派泰式飯食，泰奶也受歡迎，價位略高。"],
+["HAGOW 唐人街","HAGOW Yaowarat","BL29","ChIJg_OawsSZ4jARhar1F01_csQ","asia",{"BL28":16,"BL29":3,"BL30":18},"有冷氣的港式點心，脆皮燒肉、包子和麵食都有。"],
+["WanWaan","วันวาน WanWaan.bkk","BL30","ChIJ4SvFJliZ4jAR7JEgL9WJvwc","thai",{"BL30":14,"BL31":16},"藏在舊街區的泰南家常菜，環境小而溫馨。"],
+["Sookdal 韓式烤肉","Sookdal Premium Korean BBQ - Bangkok","W1","ChIJjcniOPWZ4jARcH3EvgCD-M8","hot",{"CEN":19,"N1":17,"W1":9},"店員幫忙烤的韓式烤豬肉，小菜多。"],
+["Kinnaree by Vanessa Wu","Kinnaree by Vanessa WU","E3","ChIJxQ8pOeGe4jARKEb-XzwWyNs","thai",{"BL22":10,"E2":17,"E3":5,"E4":8},"花園別墅裡的精緻泰菜，適合約會或慶祝。"],
+["Pad Thai Kratong Thong by ama","Pad Thai Kratong Thong by ama","BL31","ChIJpb1t5wWZ4jARRi9vbFYYOTw","noodle",{"BL30":22,"BL31":8},"大皇宮附近的炒河粉小店，泰奶和芒果糯米也受歡迎。"],
+["ZAABNIRAN（One Bangkok）","ZAABNIRAN B1 One Bangkok","BL25","ChIJoT08LVCf4jARRVQBaTROWV8","isan",{"BL24":17,"BL25":2,"BL26":18},"商場地下樓的東北菜，冬蔭麵受歡迎，可以選不辣。"],
+["Baannok Bangkok","Baannok Bangkok","E1","ChIJuT3ek1uf4jARN0abB7juMBQ","isan",{"CEN":19,"E1":5,"E2":11,"S1":8},"主打呵叻一帶的地方菜，和一般觀光泰菜不太一樣。"],
+["Kajohn 泰南料理","Kajohn Authentic Southern Thai Cuisine","BL30","ChIJY3fswo-Z4jARm0mwI29TW1M","thai",{"BL30":22},"道地泰南口味，咖哩濃郁、海鮮湯受歡迎，辣度要先問。"],
+["Mookata Tam Jone 泰式烤肉","Mookata Tam Jone 泰式烤肉","E12","ChIJg_ekex6h4jARNjWq2YSQkK8","hot",{"E11":18,"E12":1},"Udom Suk 站旁的泰式銅盤烤肉，邊烤邊涮。"],
+["THE SIXTH","THE SIXTH 6th","BL31","ChIJfX5VxgWZ4jARunaN7-8daME","thai",{"BL30":21,"BL31":7},"臥佛寺附近巷內的小店，家常泰菜、有冷氣，座位不多。"],
+["Nara Thai Cuisine（Erawan）","Nara Thai Cuisine Erawan","E1","ChIJHaXZyk6f4jARyK7X9Q06Woc","thai",{"CEN":13,"E1":4,"E2":16,"S1":9,"W1":22,"A7":21},"四面佛旁的連鎖泰菜，環境舒適，適合長輩。"],
+["168 Thai Restaurant","168​ Thai​ Restaurant - Chatuchak Market จตุจักร","BL12","ChIJYbm0DROd4jARoQyBuJwrgT0","thai",{"BL11":20,"BL12":5,"BL13":10,"RN1":22,"RW1":22,"N7":9,"N8":10},"恰圖恰市集裡有冷氣的小餐館，逛累了可以坐下來吃。"],
+["BIB: Break in Bangkok","BIB: Break in Bangkok","S3","ChIJs9xmR0qf4jARS8uu9Dx9pSw","thai",{"BL26":14,"BL27":14,"S2":10,"S3":3,"S4":11,"S5":20},"是隆商場裡的現代泰菜小館，蒜香炒飯受推薦。"],
+["Son Charoennakhon","Son Charoennakhon","G2","ChIJgVUcfAGZ4jARCnsyJj2Cs5o","thai",{"S7":16,"G1":14,"G2":3,"G3":10},"老闆娘親自掌廚的家庭式泰菜，座位少，建議先訂位。"],
+["Jasmine Siam Kitchen","Jasmine Siam Kitchen จัสมิน สยาม คิทเช่น","N1","ChIJ1RRK2NSf4jARfIAToxgsxrU","thai",{"CEN":17,"N1":4,"N2":9,"N3":21,"W1":14,"A7":22,"A8":10},"老闆娘掌廚的小館，素食選擇多。"],
+["River Tree House","River Tree House","PP8","ChIJmcU4iymF4jAR28gyjNuic5A","thai",{"PP8":21},"暖武里的河岸花園餐廳，離車站稍遠。"],
+["Cosmo Bazaar 美食街","COSMO BAZAAR FOOD COURT","MT1","ChIJ-TLbUQuD4jAROIMJENMMEiQ","asia",{"MT1":15,"MT2":16},"IMPACT 展館附近的美食街，看演唱會前後用餐方便。"],
+["MITR STREET","MITR STREET มิตรสตรีท","BL31","ChIJ78rJX_2Z4jARhJyqJf3TMUY","thai",{"BL30":20,"BL31":6},"大皇宮、臥佛寺一帶的泰菜，海鮮選擇多。"],
+["珍寶海鮮（ICONSIAM）","Jumbo Seafood Iconsiam","G2","ChIJX9bcWzyZ4jARPyyg4LiwDlA","sea",{"S7":18,"G1":16,"G2":3,"G3":9},"新加坡品牌，招牌是辣椒螃蟹。"],
+["Tamnanthai","Tamnanthai Restaurant Nana-Ploenchit","E3","ChIJX3ZGm92e4jARqsXwPuT5xSs","thai",{"BL22":17,"E1":20,"E2":10,"E3":5,"E4":15},"娜娜站附近的泰菜餐廳，服務親切。"],
+["Mariga","Mariga","E3","ChIJsVHlc0ef4jARH5KLLPC4zdo","thai",{"BL21":17,"BL22":9,"E2":18,"E3":6,"E4":9,"A6":19},"飯店內的泰菜餐廳，擺盤精緻。"],
+["At Isan","At Isan","E5","ChIJW9a2Tjaf4jARYB5p5vh1sFw","isan",{"BL22":16,"E4":17,"E5":4},"EmQuartier 附近巷內的東北菜，當地人也常去。"],
+["Jobteeyum 涼拌海鮮","Jobteeyum 涼拌海鮮","BL14","ChIJj3_yZped4jARkVgrTEbp7VI","sea",{"BL14":2,"N9":7},"叻拋一帶的泰式涼拌專賣，螃蟹和海鮮新鮮，酸辣夠味。"],
+["Lay Lao（Ari）","Lay Lao","N5","ChIJ44AEpx2c4jARZKaM12f1HQI","isan",{"N4":18,"N5":4},"阿黎的東北菜名店，現代裝潢，花枝和柚子沙拉受推薦。"],
+["Baan Daeng by Methavalai Sorndaeng","Baan Daeng by Methavalai Sorndaeng","BL28","ChIJDbpY1i-Z4jARZ33QZIjuNEs","thai",{"BL27":15,"BL28":12},"老字號 Methavalai Sorndaeng 的姊妹店，傳統菜帶點新意。"],
+["Nai Kaew 烤豬頸肉","Nai Kaew 烤豬頸肉","S12","ChIJ9ZvQrBCZ4jARzPpNhbRA-XU","isan",{"BL33":15,"BL34":10,"S12":9},"主打烤豬頸肉與青木瓜沙拉的東北菜餐館。"],
+["Original Pad Kra Pao 1993","Original Pad Kra Pao 1993","S8","ChIJ1zJHpNOZ4jAR4afWv-FT2oU","rice",{"S7":14,"S8":3,"S9":19,"G1":16},"打拋飯專賣小店，口味和辣度可以選。"],
+["Hansa River House","Hansa River House","BL28","ChIJE7ZsAwCZ4jAR4OAUPPaXQ6o","thai",{"BL28":13,"BL29":13},"嵩越路一帶的河岸餐廳，可以邊吃邊看船。"],
+["Khunpa Shabu","Khunpa Shabu","BL15","ChIJaXOp-Uuc4jARli-vgQXUNBg","hot",{"BL14":19,"BL15":6,"BL16":18,"YL1":10},"叻拋 18 巷附近的平價涮涮鍋，肉質新鮮。"],
+["Oranuch Thai Dining","Oranuch Thai Dining","BL22","ChIJ0eGdrOaf4jARsbK1ylUw0wU","thai",{"BL21":15,"BL22":8,"E3":15,"E4":10,"A6":19},"像溫室一樣綠意滿滿的泰菜餐廳，在 Asok 附近巷內。"],
+["Saawaan","Saawaan","BL26","ChIJfxz-xTGf4jARfd4CCZaQsMc","thai",{"BL25":17,"BL26":14,"S2":14,"S3":15,"S4":20},"現代泰菜的精緻套餐，價格高，需要訂位。"],
+["Nai Ek 粿汁（陳億粿條）","Nai Ek Roll Noodle","BL29","ChIJqf3idSGZ4jAR2rKmc655Qmk","noodle",{"BL28":14,"BL29":4,"BL30":20},"唐人街老店，胡椒湯頭配脆皮豬與捲捲的粿條。"],
+["Khua Kling Pak Sod（Thong Lo）","KhuaKling PakSod Thong Lo","E6","ChIJe26gkKuf4jARIiXTKzB4REo","thai",{"E5":18,"E6":9,"E7":21},"泰南家常菜，招牌乾炒咖哩肉末很下飯也很辣。"],
+["Krua Khun Puk","Krua Khun Puk","E3","ChIJL07Xy3qf4jARvpYysWYr6aU","thai",{"BL21":22,"BL22":10,"E2":15,"E3":2,"E4":9},"娜娜站旁的平價泰菜，深夜也常客滿。"],
+["Baan Somtum（Sathorn）","Baan Somtum Sathorn","S5","ChIJKyRwBs-Y4jARYGe3Dw40LoI","isan",{"S3":18,"S4":12,"S5":3,"S6":12},"Surasak 站旁的東北菜，青木瓜沙拉口味很多。"],
+["Somtam Nua","Somtam Nua","CEN","ChIJe5jdmNeZ4jARNzb36wTdDws","isan",{"CEN":2,"N1":15,"E1":16,"S1":14,"W1":11},"暹羅商圈的東北菜，必點炸雞翅和青木瓜沙拉，用餐時間要排隊。"],
+["Nud Nua（素萬那普）","นัดนัว สุวรรณภูมิ Nud Nua Suvarnabhumi (Thai Local Food)","A2","ChIJC-qwLkxnHTERwUGIcFgEB38","isan",{"A2":20},"Lat Krabang 的在地泰菜，離車站稍遠，適合趕飛機前吃。"],
+["K. Panich 芒果糯米","K. Panich Sticky Rice","BL30","ChIJWZU0mRGZ4jARFdWbuetBFRo","sweet",{"BL30":12,"BL31":17},"老字號糯米店，芒果季時的芒果糯米飯很受推崇，外帶為主。"],
+["Baan Kuay Tiew Ruathong 船麵","Baan Kuay Tiew Ruathong","N3","ChIJ46MaYLCe4jARYgKxjbDAMYw","noodle",{"N2":20,"N3":7,"N4":14,"A7":21,"A8":19},"勝利紀念碑的人氣船麵，小碗可以多叫幾種，牛肉湯頭濃。"],
+["POTONG","Restaurant POTONG","BL29","ChIJd7grWxeZ4jAR8KwClMpGmHo","thai",{"BL28":16,"BL29":6,"BL30":19},"百年藥房改建的泰華料理餐廳，只有套餐，價格高，要提早訂位。"],
+["Somtum Der","Somtum Der","BL26","ChIJ6fUwuS6f4jARYytUkc2MT3s","isan",{"BL25":18,"BL26":3,"BL27":15,"S2":4,"S3":15,"S4":22},"是隆的東北菜名店，青木瓜沙拉種類多，炸雞也好吃。"],
+["Jok Samyan 豬肉粥","Jok sam yan","BL27","ChIJwz1qhtWY4jAR5OdAm-4Truo","rice",{"BL27":9,"BL28":18,"S2":19,"S3":22},"三燕的老牌豬肉粥，綿密的粥配大顆肉丸與蛋。"],
+["Lay Lao（Silom）","lay lao - Silom","S2","ChIJrXZ_LqKf4jARZxKF8PiB-Ek","isan",{"BL25":22,"BL26":5,"BL27":10,"S2":1,"S3":13,"S4":21},"環境舒適的東北菜，海鮮沙拉是特色。"],
+["水門雞飯 Go-Ang 二店","Go Ang Pratunam Hainanese Chicken Rice 2","E1","ChIJj_WIE_Kf4jARywEFZ_PhZtE","rice",{"CEN":14,"N1":19,"N2":21,"E1":10,"E2":18,"S1":18,"A7":12,"A8":19},"同一家雞飯的分店，走空橋過去比較方便。"],
+["Supanniga Eating Room","Supanniga Eating Room by Khun Yai","E6","ChIJYSgxk6yf4jAROxN8pCQzqJA","thai",{"E5":22,"E6":13,"E7":22},"奶奶的泰東南部家傳菜，魚露炸鱸魚受推薦。"],
+["Pantaree","Pantaree","E3","ChIJbUl5yuae4jARjQO2iv41p84","thai",{"BL22":10,"E2":15,"E3":3,"E4":9},"蘇坤蔚 8 巷裡的隱密小店，歐姆蛋和青木瓜沙拉受推薦。"],
+["Talat Phlu First One 夜市","First One Night Market Talat Phlu","S10","ChIJAU-m1CCZ4jAR5WBsOvdOQBM","asia",{"S9":16,"S10":8,"S11":19},"在地人逛的夜市，小吃種類多、價格便宜。"],
+["After You（Silom）","After You Dessert Café","S2","ChIJa2em1dGY4jARkD433irtHU8","sweet",{"BL25":21,"BL26":4,"BL27":12,"S2":1,"S3":14,"S4":21},"連鎖甜點店，厚片吐司和刨冰是招牌。"],
+["Toy 船麵","Boat Noodles - Toy Kuay Teow Ruea","N3","ChIJV3n3-rGe4jARrUnDLO8V4gY","noodle",{"N2":22,"N3":11,"N4":14,"A8":22},"在地人氣船麵攤，湯頭濃、價格便宜，位子簡單。"],
+["Sorn","Sorn","E5","ChIJWfYJ3QWf4jAR9erXv7kK7sA","thai",{"BL23":16,"E5":14,"E6":19},"頂級泰南料理，只有套餐，價格很高，位子非常難訂。"],
+["綠燈海鮮（Fikeaw）","ไฟเขียวเยาวราช Fikeaw Yaowarat","BL29","ChIJd5aTUzswEBERxUd4l-c4a4k","sea",{"BL28":18,"BL29":4,"BL30":16},"唐人街宵夜海鮮攤，大火快炒空心菜很有看頭，晚上才開。"],
+["Krua Apsorn","Krua Apsorn @Dinso","BL30","ChIJN8lqeBSZ4jAReT6qXHgmoas","thai",{"BL30":16},"老城區的泰菜名店，招牌是蟹肉歐姆蛋和咖哩蟹肉。"],
+["Mae Varee 芒果糯米","Mae Varee","E6","ChIJbbqO2Kif4jARIZxlpOCwAi4","sweet",{"E5":22,"E6":2,"E7":14},"Thong Lo 站出口旁的外帶水果店，芒果糯米飯很有名。"],
+["Jok Prince 王子戲院豬肉粥","Jok Prince Bangrak","S6","ChIJ-bdNrsWY4jARg21vixZMkKc","rice",{"S4":20,"S5":10,"S6":5},"帶炭燒焦香的豬肉粥，搭船前後吃很方便。"],
+["Samyan Porridge 三燕粥","Samyan Porridge @Banthat Thong","W1","ChIJPeRWbgKZ4jAR_zmmiO27OeI","rice",{"BL28":20,"CEN":20,"N1":19,"W1":10},"Banthat Thong 路上的老派粥攤，配料種類多。"],
+["Chula 50 Kitchen","Chula 50 Kitchen","BL27","ChIJcQ8J1TCZ4jARRBaANjybQI0","thai",{"BL26":21,"BL27":7,"BL28":20,"S2":17,"S3":20},"學區裡的平價熱炒，份量大、口味重。"],
+["Nai Mong 蚵仔煎","Nai Mong Fry Oyster","BL29","ChIJb73JxSOZ4jARHgl4zhyCrLE","sea",{"BL28":15,"BL29":2,"BL30":18},"唐人街巷口的炭火蚵煎，可以選酥脆或軟嫩。"],
+["建興酒家（Somboon Seafood）","Somboon Seafood","YL16","ChIJn4naW-dfHTERb925WfF30v4","sea",{"YL16":8,"YL17":20},"咖哩炒蟹的名店，這是曼谷東區分店。"],
+["Lim Lao Ngow 魚丸麵","Lim Lao Ngow Fishball Noodle","BL29","ChIJz7sn9CCZ4jAR_pLoJJDAUF0","noodle",{"BL28":13,"BL29":9},"嵩越路上的老牌魚丸麵，魚丸彈牙、湯頭清爽。"],
+["Thai Niyom Cuisine","Thai Niyom Cuisine","E2","ChIJO3EJU9ye4jARVO282zwLhpo","thai",{"E1":12,"E2":2,"E3":12,"S1":19},"Phloen Chit 站旁的泰菜，各地菜色都有。"],
+["Pang Cha 泰奶刨冰","Pang Cha Cafe Siam Paragon","CEN","ChIJpcosguSZ4jARk4ksUBZuelo","sweet",{"CEN":4,"N1":10,"N2":18,"E1":17,"S1":18,"W1":11,"A7":20,"A8":17},"招牌是滿滿泰奶與珍珠的大碗刨冰，適合多人分。"],
+["Thipsamai 鬼門炒河粉","Thipsamai","BL30","ChIJxU5YeBaZ4jARvm8EVZYGjGk","noodle",{"BL29":23,"BL30":12},"曼谷最有名的泰式炒河粉，招牌是蛋包河粉配柳橙汁，常要排隊。"],
+["水門雞飯 Go-Ang（粉紅制服）","Go-Ang Kaomunkai Pratunam","E1","ChIJQwyEUYCf4jAR4wvyKj8Bnp4","rice",{"CEN":17,"N1":20,"N2":21,"E1":11,"E2":18,"S1":20,"A7":11,"A8":19},"水門最有名的海南雞飯，雞肉滑嫩，翻桌快。"],
+["After You（CentralWorld）","After You Dessert Cafe - centralwOrld","E1","ChIJaetlgkuf4jARxrBHFvp4UUE","sweet",{"CEN":10,"N1":20,"E1":7,"E2":18,"S1":11,"W1":20,"A7":20},"招牌蜂蜜厚片吐司和芒果糯米刨冰。"],
+["Som Tam Jay So","Som Tam Jay So","S2","ChIJi6rkpi2f4jAR2Bf4L22I7As","isan",{"BL26":12,"BL27":14,"S2":7,"S3":7,"S4":14},"是隆巷內的平價東北菜，炸雞翅和青木瓜沙拉，環境樸實。"],
+["Payak 船麵","Payak Boat Noodle","N3","ChIJ2TBzi7Ce4jARamRDOztBSr4","noodle",{"N2":20,"N3":7,"N4":14,"A7":21,"A8":19},"船麵街上的老店，小碗船麵一次點好幾碗。"],
+["Zabb One（Ratchada）","Zabb One Ratchada","BL19","ChIJ6eACyIee4jARnkPL-Nydnmc","isan",{"BL18":19,"BL19":7},"喬德夜市附近的東北菜，便宜大份，當地人多。"],
+["Luk Kai Thong（機場店）","LukKaiThong Suvarnabhumi Airport","A1","ChIJZwgx7DtnHTERARVuev4jVwU","thai",{"A1":10},"素萬那普機場內的泰菜餐廳，價位較高。"],
+["Phed Phed（Central Ladprao）","Phed Phed cafe","N9","ChIJt2dgjB6c4jARwE5aJT2pRQQ","isan",{"BL14":9,"N9":2,"N10":16},"新派東北菜，口味重、辣度高，要排隊。"],
+["Pad Thai Fai Ta Lu","Pad Thai Fai Ta Lu (Dinso Rd)","BL30","ChIJJy7IpBSZ4jARJOWMygJHVfM","noodle",{"BL30":21},"鍋氣很重的大火炒河粉，可以加炙燒豬肉。"],
+["Rim Khuean 海鮮","Rim Khuean Seafood","E19","ChIJIUyIb4Gh4jAR2jS8fetY3Dg","sea",{"E18":15,"E19":3},"北欖的平價海鮮，鹽烤蝦、清蒸螃蟹受歡迎。"],
+["Jeh O Chula","Jeh O Chula","BL28","ChIJFVMU6y6Z4jARfM273-HwetM","thai",{"BL28":14,"W1":15},"以大鍋冬蔭泡麵聞名的深夜食堂，排隊時間長，建議先預約。"]];
 const P=[
 ['廟宇古蹟','大皇宮、玉佛寺','Grand Palace','BL31','天熱可改搭嘟嘟車或計程車'],
 ['廟宇古蹟','臥佛寺','Wat Pho','BL31','出站步行可到'],
@@ -363,7 +451,7 @@ const P=[
 ['機場轉運','移民局（昌瓦塔納）','Immigration Chaeng Watthana','PK12','出站後再轉接駁或短程車'],
 ['機場轉運','IMPACT 展覽館','Impact Arena Muang Thong Thani','MT1','走空橋可到'],
 ['機場轉運','詩麗吉國際會議中心','QSNCC','BL23','與車站相連']
-].map((x,i)=>[...x,...OD[i]]).concat(ND).map(([cat,zh,en,code,note,la,lo,img,info],i)=>({i,cat,zh,en,code,la,lo,img,info,note:note.replace(/^(出站|都需)?步行(可到|約 ?[\d 多]+分鐘)$/,'').replace(/，步行約 \d+ 分鐘$/,''),m:DM[zh]||0,west:WEST.test(en)}));
+].map((x,i)=>[...x,...OD[i]]).concat(ND,FD.map(f=>['美食',f[0],f[1],f[2],'',0,0,'',f[6],f])).map(([cat,zh,en,code,note,la,lo,img,info,f],i)=>({i,pid:f&&f[3],kind:f&&f[4],near:f&&f[5],cat,zh,en,code,la,lo,img,info,note:note.replace(/^(出站|都需)?步行(可到|約 ?[\d 多]+分鐘)$/,'').replace(/，步行約 \d+ 分鐘$/,''),m:DM[zh]||0,west:WEST.test(en)}));
 
 // 路網
 const nodes=[],nid={},adj=[],atG=G.map(()=>[]);
@@ -453,7 +541,7 @@ $('fs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fn'&&!
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fadd],[data-fman],[data-f]');if(!b)return;const d=b.dataset;if('fman'in d)favMan();else if('fadd'in d){if(!$('ov').hidden)close1();favEdit(null,d.fadd||'')}else if(d.f&&byK[d.f]){set('to',d.f,1);scrollTo(0,0);if(!sel.from)open1('from')}});
 
 // 搜尋頁
-const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span class="en">${x.fav?'常用，'+x.en:x.p?'在 '+G[x.g].en+' 站下車':x.en+'　'+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
+const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span class="en">${x.fav?'常用，'+x.en:x.p?(x.p.near?'美食，':'')+'在 '+G[x.g].en+' 站下車':x.en+'　'+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
 function paint(){const v=$('q').value.trim();hits=find(v);if(tgt==='fav')hits=hits.filter(x=>!x.fav);const l=$('ls');
  if(v){l.innerHTML=hits.map(row).join('');if(!hits.length){const p=document.createElement('p');p.style.padding='24px 0';p.textContent='找不到「'+v+'」，試試英文站名或車站代號。';l.append(p)}return}
  const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]&&!byK[k].fav&&(tgt!=='fav'||!byK[k].p)).map(k=>byK[k]);hits=[];
@@ -514,27 +602,39 @@ ART.prk=['#8fd0a5','<circle cx="112" cy="34" r="18" fill="#fff0c9"/><path d="M0 
 ART.mus=['#7a2f97','<path d="M18 58 73 26l55 32z" fill="#ffd493"/><path d="M22 58h102v9H22z" fill="#ffb400"/><path d="M30 67h13v46H30zM54 67h13v46H54zM79 67h13v46H79zM103 67h13v46h-13z" fill="#fff"/><path d="M18 113h110v12H18zM8 125h130v21H8z" fill="#ffd493"/>'];
 // Google 地圖查詢用的正式名稱（有地點編號的會精準對到該地點）
 const Q={"5":"Wat Saket Ratchawora Mahawihan","6":"Giant Swing","7":"Wat Paknam Phasi Charoen","9":["Ganesha temple","ChIJxyp5oCqc4jARfwqIZf_cLUI"],"11":"Sri Maha Mariamman Temple","13":"The Ancient City","15":"Yaowarat Road","16":"Chatuchak Weekend Market","17":["Red Building Vintage Chatuchak","ChIJ_aUOoDid4jARr9Kx4E8T6bY"],"19":["Jodd Fairs Ratchada","ChIJk31AdLKf4jARXwt8iVGkqwI"],"20":["Train Night Market Ratchada","ChIJ_8JQ86-f4jARXWFAXQwEGlA"],"24":"Pak Khlong Talat","26":"The Platinum Fashion Mall","33":"Bangkok Art and Culture Centre","35":"Terminal 21 Asok","36":["EmQuartier","ChIJcWLOjAGf4jARWrAvcZ1YFDM"],"41":"Central Park Bangkok","42":["Samyan Mitrtown","ChIJtZlgW9WY4jARP9hp9Y7M9OQ"],"43":"Central Rama 9","44":"Central Ladprao","48":"Central WestGate","49":"King Power Mahanakhon","53":"Baiyoke Tower II","56":"Krung Thep Aphiwat Central Terminal","57":"Eastern Bus Terminal Ekkamai","58":["Bangkok Bus Terminal (Chatuchak)","ChIJz9WpiGic4jARYAB6cnsrkx0"],"59":"Sathorn Pier","60":["Immigration Division 1","ChIJU3BPzi-D4jARh9b6Y1JKzOI"],"61":"IMPACT Muang Thong Thani","62":"Queen Sirikit National Convention Center","64":"Wat Ratchanatdaram","73":"Santa Cruz Church","76":"Gurdwara Siri Guru Singh Sabha","80":"Phra Sumen Fort","83":["Wat Mahabut","ChIJobyO3cOf4jARPQkpRZv8O94"],"84":["Wat Phra Sri Mahathat Wora Maha Wiharn","ChIJd9GROlqc4jARCEW9d-8VCxQ"],"89":"Thong Lo BTS Station","90":"Ari BTS Station","92":"JJ Mall","93":"Siam Center","95":"Fortune Town","96":"Paradise Park","100":"Central Ramintra","104":"Wachirabenchathat Park","109":"Chulalongkorn University Centenary Park","112":"King Taksin Monument","115":"Samut Prakan Crocodile Farm and Zoo","122":"MOCA Bangkok","123":"Dib Bangkok","126":"Queen Saovabha Memorial Institute","129":"Grand Postal Building","131":"The Siam Society","132":"SEA LIFE Bangkok Ocean World","134":"Science Centre for Education","135":"Children's Discovery Museum","136":"Thailand Cultural Centre","120":"The National Gallery"};
-const walk=(p,c)=>{const q=Q[p.i]||p.en,[n,id]=Array.isArray(q)?q:[q,''],f=pos(c),here=me&&dist(me,p.la?p:f)<2.5;return{t:here?'從我的位置走過去':'從車站走過去的地圖',u:'https://www.google.com/maps/dir/?api=1'+(here?'':`&origin=${f.la},${f.lo}`)+'&destination='+encodeURIComponent(n+', Bangkok, Thailand')+(id?'&destination_place_id='+id:'')+'&travelmode=walking'}};
+const walk=(p,c)=>{const q=p.pid?[p.en,p.pid]:Q[p.i]||p.en,[n,id]=Array.isArray(q)?q:[q,''],f=pos(c),here=me&&dist(me,p.la?p:f)<2.5;return{t:here?'從我的位置走過去':'從車站走過去的地圖',u:'https://www.google.com/maps/dir/?api=1'+(here?'':`&origin=${f.la},${f.lo}`)+'&destination='+encodeURIComponent(n+', Bangkok, Thailand')+(id?'&destination_place_id='+id:'')+'&travelmode=walking'}};
 const CAP={'喬德夜市':'照片是 2023 年的 DanNeramit 舊分店，不是現在的位置。','JJ Mall':'照片是商場門口的攤位。'};
 const west=c=>/^(BL([1-8]|3[2-8])|S([7-9]|1[0-2])|G\d|PP[1-7]|RW[56])$/.test(c);
 const enc=n=>encodeURIComponent(n).replace(/'/g,'%27');
+const DISH={
+noodle:['#ffb400','<path d="M22 74h102q0 46-34 54v8H56v-8Q22 120 22 74z" fill="#c4161c"/><ellipse cx="73" cy="74" rx="51" ry="15" fill="#fff0c9"/><path d="M34 74q8-9 16 0t16 0 16 0 16 0 14 0" stroke="#e8a33a" stroke-width="5" fill="none"/><circle cx="60" cy="68" r="8" fill="#b2487c"/><circle cx="88" cy="70" r="7" fill="#6abf3a"/><path d="M84 66 118 14M94 68l34-46" stroke="#5a1326" stroke-width="5" stroke-linecap="round"/>'],
+thai:['#0b6b4a','<circle cx="73" cy="78" r="50" fill="#fff"/><circle cx="73" cy="78" r="38" fill="#ffd493"/><path d="M42 80q10-28 34-26 32 2 34 28-8 24-34 26-30-2-34-28z" fill="#6abf3a"/><circle cx="62" cy="74" r="8" fill="#fff"/><circle cx="84" cy="86" r="7" fill="#fff"/><path d="M72 62q12-6 20 2" stroke="#e0483e" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="66" cy="94" r="5" fill="#e0483e"/>'],
+isan:['#ff7a2f','<path d="M34 66h78l-10 56q-29 14-58 0z" fill="#8a4a22"/><ellipse cx="73" cy="66" rx="39" ry="13" fill="#5a2c12"/><path d="M44 64q30-16 58 0M50 68q24-14 46 0" stroke="#d8f0a0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#e0483e"/><circle cx="82" cy="62" r="6" fill="#e0483e"/><path d="M84 58 112 12" stroke="#ffd493" stroke-width="12" stroke-linecap="round"/>'],
+sea:['#1556c9','<path d="M24 78q34-38 76 0-42 38-76 0z" fill="#ff7a2f"/><path d="M94 78l30-24v48z" fill="#e0483e"/><circle cx="44" cy="72" r="5" fill="#2a1538"/><path d="M62 62q8 16 0 32M76 60q9 18 0 36" stroke="#ffd493" stroke-width="4" fill="none"/><path d="M14 122q15-10 30 0t30 0 30 0 30 0" stroke="#7fb0ff" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+hot:['#c4161c','<path d="M20 72h106q-4 44-34 50H54q-30-6-34-50z" fill="#2a1538"/><ellipse cx="73" cy="72" rx="53" ry="17" fill="#ff7a2f"/><path d="M73 55v34" stroke="#2a1538" stroke-width="4"/><circle cx="52" cy="70" r="7" fill="#fff0c9"/><circle cx="96" cy="74" r="8" fill="#6abf3a"/><path d="M50 44q-8-10 0-20M73 42q-8-10 0-22M96 44q-8-10 0-20" stroke="#ffd493" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+rice:['#b2487c','<circle cx="73" cy="80" r="52" fill="#fff"/><path d="M38 86q0-34 32-34t32 34z" fill="#fff0c9" stroke="#e8dfec" stroke-width="2"/><path d="M54 92q20-12 48 0l-6 14H58z" fill="#e8a33a"/><path d="M64 90v14M76 88v17M88 90v14" stroke="#fff0c9" stroke-width="3"/><circle cx="44" cy="100" r="8" fill="#6abf3a"/>'],
+sweet:['#ffd0de','<circle cx="73" cy="84" r="50" fill="#fff"/><path d="M36 92q4-36 34-38 10 20 0 44z" fill="#ffb400"/><path d="M48 62v32M58 57v38" stroke="#ff8f2f" stroke-width="3"/><ellipse cx="90" cy="84" rx="24" ry="19" fill="#fffaf0" stroke="#e8dfec" stroke-width="3"/><path d="M80 78h4M92 74h4M98 86h4M86 90h4" stroke="#b9925a" stroke-width="3" stroke-linecap="round"/>'],
+asia:['#ff8f5e','<path d="M28 76h90v34q0 14-14 14H42q-14 0-14-14z" fill="#c98b4a"/><path d="M28 90h90" stroke="#8a5a28" stroke-width="4"/><circle cx="52" cy="70" r="17" fill="#fff"/><circle cx="92" cy="70" r="17" fill="#fff"/><circle cx="72" cy="62" r="18" fill="#fffaf0"/><path d="M66 56l6 6 6-6M46 64l6 6 6-6M86 64l6 6 6-6" stroke="#e8c9a8" stroke-width="3" fill="none"/>']};
 const pimg=p=>{const n=p.img.slice(5);return n?`<img alt="${p.zh}" loading="${location.hash==='#all'?'eager':'lazy'}" decoding="async" data-n="${enc(n)}" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/${p.img.slice(0,5)}${enc(n)}/500px-${enc(n)}">`:''};
-const pic=p=>{const a=ART[KIND[p.cat]];return`<span class="ph"><svg viewBox="0 0 146 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="146" height="146" fill="${a[0]}"/>${a[1]}</svg>${pimg(p)}</span>`};
+const pic=p=>{const a=p.kind?DISH[p.kind]:ART[KIND[p.cat]];return`<span class="ph"><svg viewBox="0 0 146 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="146" height="146" fill="${a[0]}"/>${a[1]}</svg>${pimg(p)}</span>`};
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset.n)return;if(t.dataset.f)t.remove();else{t.dataset.f=1;t.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+t.dataset.n+'?width=500'}},true);
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.dataset.ok=1},true);
 // 從某站到景點：距離與說明
-function far(p,g){const own=GI[p.code]===g;let c=p.code,d=null;if(p.la){d=1/0;for(const x of G[g].codes){const e=dist(p,pos(x));if(e<d){d=e;c=x}}}else if(own&&p.m)d=p.m/1300;
+function far(p,g){if(p.near){let c=null,m=1/0;for(const x of G[g].codes)if(p.near[x]<m){m=p.near[x];c=x}return{p,c:c||p.code,own:GI[p.code]===g,d:c?m*.075/1.3:1/0,over:false,t:c?`走路約 ${m} 分`:'出站後查看地圖'}}
+ const own=GI[p.code]===g;let c=p.code,d=null;if(p.la){d=1/0;for(const x of G[g].codes){const e=dist(p,pos(x));if(e<d){d=e;c=x}}}else if(own&&p.m)d=p.m/1300;
  const over=p.la&&p.west!==west(c);return{p,c,own,d:d??(own?.15:1/0),over,t:own&&/^(出站即到|與車站相連|與航廈相連)/.test(p.note)?p.note:d===null?(p.note||'出站步行可到'):over?`直線 ${km(d)}，要過河`:d*1.3>2.2?`約 ${km(d*1.3)}，建議轉車`:`走路約 ${mins(d)} 分，${km(d*1.3)}`}}
-const around=g=>P.map(p=>far(p,g)).filter(x=>x.d<1.35||x.own).sort((a,b)=>a.d+(a.over?1:0)-b.d-(b.over?1:0));
+const foods=g=>P.filter(p=>p.near).map(p=>far(p,g)).filter(x=>x.d<16*.076/1.3||x.own&&x.d<1/0);
+const around=g=>P.filter(p=>!p.near).map(p=>far(p,g)).filter(x=>x.d<1.35||x.own).sort((a,b)=>a.d+(a.over?1:0)-b.d-(b.over?1:0));
 const nc=(x,g)=>`<button class="nc" data-s="${x.p.i}" data-from="${g}">${pic(x.p)}<b>${x.p.zh}</b><span class="ds">${x.t}</span><span class="if">${x.p.info}</span></button>`;
 const sc=(x,g,st)=>`<button class="sc" data-s="${x.p.i}" data-from="${g}">${pic(x.p)}<span><b>${x.p.zh}</b><span class="ds">${st?tag(x.p.code)+' ':''}${x.t}</span><span class="if">${x.p.info}</span></span></button>`;
 const strip=(g,skip)=>{const a=around(g).filter(x=>x.p.i!==skip);return a.length?`<div class="hd" style="margin:28px 0 10px"><h2>${G[g].en} 站附近景點</h2><button data-near="${g}">全部 ${a.length} 個</button></div><div class="ncs">${a.slice(0,8).map(x=>nc(x,g)).join('')}</div>`:''};
+const eats=(g,skip)=>{const a=foods(g).filter(x=>x.p.i!==skip);return a.length?`<div class="hd" style="margin:28px 0 10px"><h2>${G[g].en} 站附近美食</h2><button data-eat="${g}">全部 ${a.length} 間</button></div><div class="ncs eat">${a.slice(0,8).map(x=>nc(x,g)).join('')}</div>`:''};
 function sheet(i,g){const p=P[i],x=far(p,g),b=$('sh').firstElementChild;
- b.innerHTML=`<button class="x" data-x aria-label="關閉">${ic('M6 6l12 12M18 6 6 18')}</button>${pic(p)}<div class="bd"><h2>${p.zh}</h2><span class="en">${p.en}</span><p>${p.info}</p><div class="wh">${tag(x.c)}<span>從 ${S[x.c][1]} 站${x.t.match(/^(出站|與)/)?'':'，'}${x.t}</span></div>${p.note&&p.note!==x.t?`<p>${p.note}</p>`:''}<div class="act"><button class="pill m" data-go="${i}">搭車到這裡</button><a class="pill" target="_blank" rel="noopener" href="${walk(p,x.c).u}">${walk(p,x.c).t}</a></div>${p.img?`<p class="cr">${CAP[p.zh]?CAP[p.zh]+'<br>':''}<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${enc(p.img.slice(5))}">照片作者與授權（Wikimedia Commons）</a></p>`:''}</div>`;
+ b.innerHTML=`<button class="x" data-x aria-label="關閉">${ic('M6 6l12 12M18 6 6 18')}</button>${pic(p)}<div class="bd"><h2>${p.zh}</h2>${p.en===p.zh?'':`<span class="en">${p.en}</span>`}<p>${p.info}</p><div class="wh">${tag(x.c)}<span>從 ${S[x.c][1]} 站${x.t.match(/^(出站|與)/)?'':'，'}${x.t}</span></div>${p.note&&p.note!==x.t?`<p>${p.note}</p>`:''}<div class="act">${p.pid?`<a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.en+', Bangkok')}&query_place_id=${p.pid}">看 Google 評分、照片與評論</a>`:''}<button class="pill${p.pid?'':' m'}" data-go="${i}">搭車到這裡</button><a class="pill" target="_blank" rel="noopener" href="${walk(p,x.c).u}">${walk(p,x.c).t}</a></div>${p.img?`<p class="cr">${CAP[p.zh]?CAP[p.zh]+'<br>':''}<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${enc(p.img.slice(5))}">照片作者與授權（Wikimedia Commons）</a></p>`:''}</div>`;
  $('sh').hidden=false;b.scrollTop=0;b.querySelector('.x').focus()}
 $('sh').onclick=e=>{if(e.target===$('sh')||e.target.closest('[data-x]'))return void($('sh').hidden=true);const b=e.target.closest('[data-go]');if(b){$('sh').hidden=true;show1('vr');set('to','p'+b.dataset.go,1);scrollTo(0,0);if(!sel.from)open1('from')}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sh').hidden=$('fs').hidden=true});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-near]');if(a)sheet(+a.dataset.s,+a.dataset.from);else if(b){spotG=+b.dataset.near;cat='附近';show1('vs');spots()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-near]'),c=e.target.closest('[data-eat]');if(c){spotG=+c.dataset.eat;cat='美食';show1('vs');return}if(a)sheet(+a.dataset.s,+a.dataset.from);else if(b){spotG=+b.dataset.near;cat='附近';show1('vs');spots()}});
 
 // 首頁
 function sign(n){const c=n.c,l=lineOf(c),q=L[l][6],i=q.indexOf(c),s=S[c],p=q[i-1],x=q[i+1];
@@ -547,7 +647,7 @@ function nearH(){let h='';
   h+=`<div class="tip"><h2>附近有哪些車站</h2><p>${t}</p>${geo==='deny'||geo==='fail'?`<button class="pill" data-loc>${ic(PIN)}重新定位</button>`:`<a class="pill" href="${GM}" target="_blank" rel="noopener">${ic(PIN)}用 Google 地圖看</a>`}</div>`}
  return h}
 function home(){if(!$('nb'))$('home').innerHTML=`<div class="pad"><div id="fv"></div><div id="nb"></div><div id="ns"></div><div class="hd" style="margin:26px 0 8px"><h2>想去哪裡</h2><button data-all>全部景點</button></div></div><div class="hot">${hot()}</div>`;$('nb').innerHTML=nearH();if(!$('fv').innerHTML)favUp();nsUp()}
-function nsUp(){const g=near?near[0].g:sel.from?sel.from.g:null;if(g===nsG&&$('ns').innerHTML)return;nsG=g;$('ns').innerHTML=g===null?'':strip(g)}
+function nsUp(){const g=near?near[0].g:sel.from?sel.from.g:null;if(g===nsG&&$('ns').innerHTML)return;nsG=g;$('ns').innerHTML=g===null?'':strip(g)+eats(g)}
 $('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if('loc'in d)relocate();else if('all'in d){cat='廟宇古蹟';show1('vs')}else if(d.f)return;else if(d.g&&!d.s)set('from','s'+d.g,1);else if(d.p){set('to','p'+d.p,1);scrollTo(0,0);if(!sel.from)open1('from')}};
 
 // 路線
@@ -558,7 +658,7 @@ function draw(){const a=sel.from,b=sel.to,el=$('res');shown=null;
  for(const w of['from','to']){const x=sel[w],t=$('b'+w).querySelector('b');t.className=x?'':'no';t.textContent=x?(x.fav?x.raw:x.p?x.zh:x.zh+' '+x.en):w==='from'?'選擇車站':'站名、代號或景點';$('b'+w).querySelector('small').textContent=(w==='from'?'起點':'要去')+(x?'　'+(x.fav?show(x.fav.c)+' '+G[x.g].en:x.p?show(x.codes[0])+' '+G[x.g].en:x.codes.map(show).join(' / ')):'')}
  const has=!!(a&&b);document.body.classList.toggle('has',has);el.hidden=!has;$('home').hidden=has;if(!has){home();fit();return upd()}
  const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${far(b.p,b.g).t}${b.p.note&&far(b.p,b.g).t!==b.p.note?'。'+b.p.note:''}</p></div></div>`:b.fav&&b.fav.la?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>從車站走路約 ${mins(dist(pos(b.fav.c),b.fav))} 分，${km(dist(pos(b.fav.c),b.fav)*1.3)}</p></div></div>`:''),wl=b.fav&&b.fav.la?`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${b.fav.la},${b.fav.lo}&travelmode=walking">走回${b.zh}的地圖</a>`:b.p?`<a class="pill" target="_blank" rel="noopener" href="${walk(b.p,b.p.code).u}">${walk(b.p,b.p.code).t}</a>`:'',back=(b.fav||FV.some(f=>GI[f.c]===b.g)?'':`<button class="pill" data-fadd="${b.p?b.p.code:G[b.g].codes[0]}">把 ${G[b.g].en} 站加入常用</button>`)+'<button class="pill" data-new>查別的路線</button>';
- if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}${strip(b.g,b.p?b.p.i:-1)}<div class="act">${wl}${back}</div>`;return fit()}
+ if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}${strip(b.g,b.p?b.p.i:-1)}${eats(b.g,b.p?b.p.i:-1)}<div class="act">${wl}${back}</div>`;return fit()}
  const r1=route(a.g,b.g,0),r2=route(a.g,b.g,25),R2=[r1];if(r2.x<r1.x)R2.push(r2);const r=R2[Math.min(opt,R2.length-1)];shown=r;const rides=r.legs.filter(g=>g.ride);
  const at=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(Date.now()+r.min*6e4));
  let h=`<div id="live"></div><div class="tot"><b>${r.min}<small>分鐘</small></b><p>${!rides.length?'走路就到':r.x?`轉車 ${r.x} 次`:'不用轉車'}，現在出發<br>約 ${at} 到站</p></div><div class="strip" aria-hidden="true">${r.legs.map(g=>g.ride?`<span style="${css(g.l)};flex:${Math.max(3,g.min)} 1 0">${g.min>r.min*.17?L[g.l][0].replace(/（.*/,''):''}</span>`:`<span class="k">${ic(WALK)}</span>`).join('')}</div>`;
@@ -570,7 +670,7 @@ function draw(){const a=sel.from,b=sel.to,el=$('res');shown=null;
  if(sys.has('MRT'))pay.push('MRT 可直接感應非接觸式信用卡進出站。');if(sys.has('BTS'))pay.push('BTS 請買單程票或用 Rabbit 卡，能否刷信用卡看閘門標示。');
  const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(new Date())%24;
  if(hr>=23||hr<6)pay.unshift('現在接近或已過收班時間（多數路線約 06:00 到 24:00），請先確認末班車。');
- el.innerHTML=h+end+strip(b.g,b.p?b.p.i:-1)+(pay.length?`<p class="pay">${pay.join('<br>')}</p>`:'')+`<div class="act"><a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${G[a.g].la},${G[a.g].lo}&destination=${G[b.g].la},${G[b.g].lo}&travelmode=transit">用 Google 地圖看班次</a>${wl}${back}</div>`;fit();upd()}
+ el.innerHTML=h+end+strip(b.g,b.p?b.p.i:-1)+eats(b.g,b.p?b.p.i:-1)+(pay.length?`<p class="pay">${pay.join('<br>')}</p>`:'')+`<div class="act"><a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${G[a.g].la},${G[a.g].lo}&destination=${G[b.g].la},${G[b.g].lo}&travelmode=transit">用 Google 地圖看班次</a>${wl}${back}</div>`;fit();upd()}
 $('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){opt=+b.dataset.o;man=null;draw()}else if(b.dataset.st){const T=trip();if(T){man=Math.max(0,Math.min(T.F.length-1,T.n+ +b.dataset.st));upd()}}else if('here'in b.dataset){relocate()}else if('new'in b.dataset){set('to',null,1);scrollTo(0,0)}};
 const M=$('map'),svg=M.querySelector('svg.g'),xy=q=>[(q.lo-100.5)*971,(13.76-q.la)*1000],V={x:45,y:0,s:3};
 const w2=u=>{const r=M.getBoundingClientRect();return[(u[0]-V.x)*V.s+r.width/2,(u[1]-V.y)*V.s+r.height/2]};
@@ -602,21 +702,26 @@ svg.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;
  else{V.x-=(n[0]-o[0])/V.s;V.y-=(n[1]-o[1])/V.s;mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(mv>8&&follow){follow=false;$('fo').setAttribute('aria-pressed',false)}map()}pt.set(e.pointerId,n)});
 svg.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 svg.addEventListener('pointerup',e=>{pt.delete(e.pointerId);if(mv>8||pt.size)return;const r=M.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];let b=26,c;for(const k in S){const q=w2(xy(pos(k))),d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<b){b=d;c=k}}
- $('pick').hidden=!c;if(c){const g=G[GI[c]];$('pick').innerHTML=`<b>${g.zh}</b> ${g.codes.map(tag).join(' ')}<br><span class="en">${g.en}　${g.th}</span><div><button class="pill" data-w="from">從這裡出發</button><button class="pill m" data-w="to">到這裡</button><button class="pill" style="grid-column:1/3" data-near="${GI[c]}">看附近景點</button></div>`;$('pick').dataset.g=GI[c]}});
+ $('pick').hidden=!c;if(c){const g=G[GI[c]];$('pick').innerHTML=`<b>${g.zh}</b> ${g.codes.map(tag).join(' ')}<br><span class="en">${g.en}　${g.th}</span><div><button class="pill" data-w="from">從這裡出發</button><button class="pill m" data-w="to">到這裡</button><button class="pill" style="grid-column:1/3" data-near="${GI[c]}">看附近景點與美食</button></div>`;$('pick').dataset.g=GI[c]}});
 M.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=M.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 
 $('pick').onclick=e=>{const b=e.target.closest('[data-w]');if(b){$('pick').hidden=true;const k='s'+$('pick').dataset.g;set(b.dataset.w,k,1);if(sel.from&&sel.to&&innerWidth<900)show1('vr')}};
 
 // 景點
-const cats=['附近','廟宇古蹟','夜市老街','購物','景觀公園','藝文展館','機場轉運','全部'];
-function spots(){const auto=sel.to||(near?byK['s'+near[0].g]:sel.from),g=spotG!==null?spotG:auto?auto.g:null,near1=cat==='附近';
+const cats=['附近','美食','廟宇古蹟','夜市老街','購物','景觀公園','藝文展館','機場轉運','全部'];
+function eatList(g){const a=foods(g),near2=P.filter(p=>p.near).map(p=>({p,d:dist(G[g],pos(p.code))})).sort((x,y)=>x.d-y.d).slice(0,6);
+ const link=`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('best restaurants near '+G[g].en+' station Bangkok')}/@${G[g].la},${G[g].lo},16z">${ic(PIN)}用 Google 地圖找更多</a>`;
+ $('pl').innerHTML=(a.length?'<p class="en" style="padding:2px 0 6px">挑選自 Google 地圖評分 4.1 以上、評論 600 則以上的店，高分在前。最新評分請點店家查看。</p>'+a.map(x=>sc(x,g)).join(''):'<div class="emp" style="padding-bottom:4px"><p>這站走路可到的範圍內，還沒有收錄店家。</p></div>')
+ +(a.length<3?'<h2 style="margin:22px 0 4px">再遠一點</h2>'+near2.filter(x=>!a.some(y=>y.p===x.p)).slice(0,4).map(x=>sc({...far(x.p,GI[x.p.code]),t:`在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join(''):'')+`<div class="emp">${link}</div>`}
+function spots(){const auto=sel.to||(near?byK['s'+near[0].g]:sel.from),g=spotG!==null?spotG:auto?auto.g:null,near1=cat==='附近'||cat==='美食';
  $('cats').innerHTML=cats.map(c=>`<button class="pill${c===cat?' on':''}" data-k="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
  $('ctr').innerHTML=g===null?'<span><b>先選一個車站</b></span><em>選擇</em>':`<span><small class="en">${spotG!==null?'目前看的車站':sel.to?'目的地車站':near?'你附近的車站':'起點車站'}</small><b>${G[g].zh} ${G[g].codes.map(tag).join(' ')}</b><span class="en">${G[g].en}</span></span><em>更換</em>`;$('ctr').hidden=!near1;
- if(!near1){$('pl').innerHTML=P.filter(p=>cat==='全部'||p.cat===cat).map(p=>sc(far(p,GI[p.code]),GI[p.code],1)).join('');return}
- if(g===null){$('pl').innerHTML='<div class="emp"><p>選好車站後，會列出走路可到的景點、距離和介紹。</p></div>';return}
+ if(!near1){$('pl').innerHTML=P.filter(p=>!p.near&&(cat==='全部'||p.cat===cat)).map(p=>sc(far(p,GI[p.code]),GI[p.code],1)).join('');return}
+ if(g===null){$('pl').innerHTML='<div class="emp"><p>選好車站後，會列出走路可到的景點、美食、距離和介紹。</p></div>';return}
+ if(cat==='美食')return eatList(g);
  const a=around(g),gmap=`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('attractions near '+G[g].en+' station Bangkok')}/@${G[g].la},${G[g].lo},16z">${ic(PIN)}用 Google 地圖找更多</a>`;
  let h=a.map(x=>sc(x,g)).join('');
- if(a.length<2){const more=P.map(p=>far(p,g)).filter(x=>x.p.la&&x.d>=1.35&&!x.own).sort((x,y)=>x.d-y.d).slice(0,4);h=(a.length?h:'<div class="emp" style="padding-bottom:4px"><p>這站走路可到的範圍內，還沒有收錄景點。</p></div>')+`<h2 style="margin:22px 0 4px">再遠一點</h2>`+more.map(x=>sc({...x,t:`約 ${km(x.d*1.3)}，在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join('')}
+ if(a.length<2){const more=P.filter(p=>!p.near).map(p=>far(p,g)).filter(x=>x.p.la&&x.d>=1.35&&!x.own).sort((x,y)=>x.d-y.d).slice(0,4);h=(a.length?h:'<div class="emp" style="padding-bottom:4px"><p>這站走路可到的範圍內，還沒有收錄景點。</p></div>')+`<h2 style="margin:22px 0 4px">再遠一點</h2>`+more.map(x=>sc({...x,t:`約 ${km(x.d*1.3)}，在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join('')}
  $('pl').innerHTML=h+`<div class="emp">${gmap}</div>`}
 $('cats').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const x=$('cats').scrollLeft;cat=b.dataset.k;spots();$('cats').scrollLeft=x;scrollTo(0,0)}};
 $('ctr').onclick=()=>open1('spot');
