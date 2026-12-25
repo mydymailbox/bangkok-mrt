@@ -10,9 +10,12 @@
 - 各站附近的高評價美食，可直接打開 Google 地圖看最新評分
 - 常用車站可自行命名（例如酒店、家裡），只存在使用者自己的瀏覽器
 - 列出搭哪條線、往哪個方向、在哪裡轉車
+- 顯示月台號碼、末班車提醒、搭車中的列車動畫，出站後可用箭頭指路
 
-乘車時間是依站距推算的估計值，不是即時班表。資料整理於 2026 年 12 月。
+乘車時間是估計值，不是即時班表：行車時間由各站末班車時刻換算，班距參考營運商公告與泰國交通部 Namtang GTFS（CC BY 4.0）。資料整理於 2026 年 12 月。
 
-整個網站就是一個 `index.html`，不需要建置。定位只在瀏覽器裡計算，網頁不會上傳位置。
+整個網站就是一個 `index.html`，不需要建置。定位在瀏覽器裡計算，常用車站與搭乘紀錄只存在使用者的手機。例外有兩個，都要使用者自己按：「顯示路口轉彎」會先徵求同意，再把目前位置與目的地傳給 OpenStreetMap 的步行路線服務（FOSSGIS）；開啟 Google 地圖連結時，會帶上目的地。照片和字型由 Wikimedia 與 Google 提供，載入時對方會看到 IP。
 
-車站與部分景點座標 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 貢獻者，依 ODbL 授權。景點照片來自 Wikimedia Commons，作者與授權見各照片連結。
+要修改這個網站，請先看 [dev/HANDOFF.md](dev/HANDOFF.md)。
+
+車站、出入口與部分景點座標 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 貢獻者，依 ODbL 授權。景點照片來自 Wikimedia Commons，作者與授權見各照片連結。

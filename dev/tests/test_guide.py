@@ -1,0 +1,41 @@
+import os
+ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));SHOTS='/tmp/bkk-shots';os.makedirs(SHOTS,exist_ok=True);os.chdir(ROOT)
+src=open(ROOT+'/dev/tests/test_tracking.py').read();head=src[:src.index('    # 返回鍵')].replace("args=['--no-sandbox']","args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']")
+body='''
+    ORI="window.ori=(al,be=20,ga=0,w)=>{const e=new Event(w===undefined?'deviceorientationabsolute':'deviceorientation');Object.assign(e,{alpha:al,beta:be,gamma:ga,absolute:w===undefined});if(w!==undefined)e.webkitCompassHeading=w;dispatchEvent(e)}"
+    def spin(g,*a):
+        g.evaluate(ORI)
+        for _ in range(30):g.evaluate(f"ori({','.join(map(str,a))})")
+        g.wait_for_timeout(120)
+    T=lambda g:(g.inner_text('#ga'),g.inner_text('#gb'),g.inner_text('#gn'))
+    st=P('N12');ENT=json.load(open(ROOT+'/dev/data/entrances.json'));cc=[e for e in ENT if e[3]=='N12'];st=(cc[0][0],cc[0][1]) if cc else st
+    print('入口',cc)
+    # 目標在正北
+    g=new();fx(g,(st[0]-.003,st[1]),15);g.tap('[data-gs]');g.wait_for_timeout(100);print(T(g))
+    if 1:
+        spin(g,0);a=T(g);ok('north=ahead','往前' in a[0] or '稍微' in a[0],a);print(a);g.wait_for_timeout(300);g.screenshot(path=SHOTS+'/1.png')
+        spin(g,90);print('面向西',T(g)[0]);spin(g,270);print('面向東',T(g)[0]);spin(g,180);print('面向南',T(g)[0])
+        spin(g,0,90);print('直立面北',T(g)[0]);spin(g,270,85);print('直立面東',T(g)[0]);spin(g,0,60,10);print('斜拿面北',T(g)[0])
+    # 鏡頭
+    g.tap('[data-cam]');g.wait_for_timeout(900);ok('camera on',g.evaluate("!!document.querySelector('#gv').srcObject")and 'cam' in g.evaluate("document.querySelector('#gd').className"));spin(g,20,80);g.wait_for_timeout(300);g.screenshot(path=SHOTS+'/2.png')
+    # 路口轉彎：先徵求同意，之前不得連線
+    calls=[];S2=(st[0]-.003,st[1])
+    def h(r):
+        calls.append(r.request.url);W=lambda la,lo,m,t:{'maneuver':{'location':[lo,la],'modifier':m,'type':t}}
+        r.fulfill(json={'code':'Ok','routes':[{'distance':420,'geometry':{'coordinates':[[S2[1],S2[0]],[S2[1]+.001,S2[0]],[S2[1]+.001,st[0]],[st[1],st[0]]]},'legs':[{'steps':[W(S2[0],S2[1],'','depart'),W(S2[0],S2[1]+.001,'left','turn'),W(st[0],st[1]+.001,'left','turn'),W(st[0],st[1],'','arrive')]}]}]},headers={'Access-Control-Allow-Origin':'*'})
+    g.route('**/routing.openstreetmap.de/**',h);g.tap('[data-turn]');g.wait_for_timeout(200);ok('ask first',g.is_visible('#gq') and not calls);g.screenshot(path=SHOTS+'/3.png');g.tap('[data-yes]');g.wait_for_timeout(400);spin(g,0,20);print(T(g),len(calls));ok('turn',"後左轉" in T(g)[1],T(g));ok('right side','右' in T(g)[0],T(g));g.wait_for_timeout(300);g.screenshot(path=SHOTS+'/4.png')
+    fx(g,(S2[0],S2[1]+.00095),10);print('過第一個路口',T(g));ok('advance','直走' in T(g)[0] or '前' in T(g)[0],T(g))
+    fx(g,(S2[0]+.001,S2[1]+.004),10);ok('throttle',len(calls)==1);g.evaluate('adv(40)');fx(g,(S2[0]+.001,S2[1]+.004),10);g.wait_for_timeout(200);ok('reroute',len(calls)==2,len(calls))
+    fx(g,st,10);print('抵達',T(g));ok('there','到了' in T(g)[0])
+    g.go_back();g.wait_for_timeout(250);ok('back closes',not vis(g,'gd'));ok('camera off',g.evaluate("!document.querySelector('#gv').srcObject"))
+    # 服務失敗、沒有羅盤
+    g=new();fx(g,(st[0]-.003,st[1]),15);g.route('**/routing.openstreetmap.de/**',lambda r:r.abort());g.tap('[data-gs]');g.tap('[data-turn]');g.tap('[data-yes]');g.wait_for_timeout(300);print(T(g));ok('fallback','查不到' in T(g)[2]);ok('cardinal','往' in T(g)[0] and '方走' in T(g)[0],T(g))
+    # iPhone 權限流程與羅盤
+    c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort());g.add_init_script(MOCK);g.add_init_script("window.asked=0;DeviceOrientationEvent.requestPermission=()=>{asked++;return Promise.resolve('granted')}");g.goto(U);g.wait_for_timeout(200);fx(g,(st[0]-.003,st[1]),15);g.tap('[data-gs]');g.wait_for_timeout(100);ok('ios asked',g.evaluate('asked')==1)
+    spin(g,123,20,0,0);print('iOS 平放面北',T(g)[0]);ok('ios north','左' not in T(g)[0] and '右邊' not in T(g)[0],T(g));spin(g,33,20,0,90);print('iOS 平放面東',T(g)[0]);spin(g,123,88,0,180);print('iOS 直立面北（羅盤值翻轉）',T(g)[0]);ok('ios upright','左' not in T(g)[0] and '回' not in T(g)[0],T(g))
+    # 景點、常用
+    g=new({'bkk-fav':json.dumps([{'id':'a1','n':'酒店','i':'hotel','c':'BL28','la':13.7395,'lo':100.514}],ensure_ascii=False)});fx(g,P('BL28'));dest(g,'金佛寺');g.tap('#res [data-gp]');ok('spot',vis(g,'gd') and '金佛寺' in g.inner_text('#gt'));g.tap('[data-gc]');g.wait_for_timeout(200);ok('closed',not vis(g,'gd'));dest(g,'酒店');g.tap('#res [data-gf]');ok('fav','酒店' in g.inner_text('#gt'))
+    for w,hh in((320,568),(844,390)):
+        g=new(viewport={'width':w,'height':hh});fx(g,(st[0]-.003,st[1]),15);g.tap('[data-gs]');spin(g,30);g.wait_for_timeout(200);ok(f'{w} fits',g.evaluate("(()=>{const r=document.querySelector('#gx').getBoundingClientRect(),h=document.querySelector('.gh').getBoundingClientRect();return r.bottom<=innerHeight&&h.top>=0&&document.documentElement.scrollWidth<=innerWidth})()"));g.screenshot(path=SHOTS+f'/v{w}.png')
+'''
+exec(compile(head+body,'guide','exec'))
