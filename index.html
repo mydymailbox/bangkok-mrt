@@ -114,6 +114,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sc{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.sc .ph{height:108px}.sc b{display:block;font-size:18px;font-weight:900;line-height:1.3}.sc .ds,.nc .ds{display:block;font-size:14px;font-weight:700;margin-top:2px}.sc .if,.nc .if{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.45}
 .ncs{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:2px 16px 14px;margin:0 -16px;scrollbar-width:none}.ncs::-webkit-scrollbar{display:none}.nc{flex:0 0 236px;scroll-snap-align:start}.nc .ph{height:150px}.eat .nc{flex-basis:168px}.eat .ph{height:118px}.nc b{display:block;font-size:18px;font-weight:900;line-height:1.3;margin-top:10px}
 .ctr{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:14px 16px 0;background:var(--soft);border-radius:18px;padding:12px 16px}.ctr span{flex:1}.ctr b{display:block;font-size:19px;font-weight:900;line-height:1.3}.ctr em{font-style:normal;font-weight:700;font-size:15px}
+#sw{margin:14px 16px 0}#sw button{padding:7px 10px;line-height:1.3}#sw small{display:block;font-weight:500;color:var(--mut);font-size:13px}#sw [aria-pressed=true]{background:var(--ink);color:var(--bg)}#sw [aria-pressed=true] small{color:inherit}#sw b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .emp{padding:22px 0}.emp .pill{margin-top:14px;width:100%}
 #cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#cats button{flex:none}#cats .pill{min-height:44px;padding:0 18px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.row b{font-size:18px;display:block;line-height:1.35}.row .cs{display:grid;gap:4px;justify-items:end}
@@ -125,7 +126,7 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 #ls{overflow:auto;flex:1;padding:6px 16px 40px;overscroll-behavior:contain}#ls h3{font-size:14px;color:var(--mut);margin:16px 0 0}
 @media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov,#sh,#fs{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
 </style>
-<div id="vs" hidden><h2 class="pad">車站附近</h2><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
+<div id="vs" hidden><h2 class="pad">車站附近</h2><div class="seg" id="sw" hidden></div><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
 <footer>時間是依站距推算的估計值，不是即時班表。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。美食名單於 2026 年 12 月依 Google 地圖評分挑選。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
 </div>
 <div id="vm" hidden><div id="map"><svg class="g" role="img" aria-label="曼谷軌道路網圖"></svg></div><button id="ml" hidden></button><div class="zm"><button id="zi" aria-label="放大"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="縮小"><svg class="i"><path d="M5 12h14"/></svg></button><button id="fo" aria-label="回到我的位置" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg></button></div><div id="pick" hidden></div></div>
@@ -557,7 +558,7 @@ const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localSto
 const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`,WALK='M13 4.500h.01M9 21l2-6-2-3 1-4.500 3 .5 2 3 3 1M11 15l3 2 1 4M7 12l1-3 2-1.500',DOWN='M6 9l6 6 6-6',PIN='M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z';
 const show1=v=>{view=v;$('vr').hidden=v!=='vr';$('vs').hidden=v!=='vs';$('vm').hidden=v!=='vm';document.querySelector('footer').hidden=v==='vm';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));scrollTo(0,0);if(v==='vs')spots();if(v==='vm'){fit();upd()}};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='vs'){spotG=null}show1(b.dataset.v)}};
-function set(w,k,by){sel[w]=k?byK[k]:null;if(by){if(w==='from')touched=true;man=null;if(k)store('bkk-rec',[k,...(store('bkk-rec')||'').split(',').filter(x=>x&&x!==k)].slice(0,6).join())}if(w==='to'||by)store('bkk-'+w,k||'');opt=0;draw()}
+function set(w,k,by){sel[w]=k?byK[k]:null;if(by){if(w==='from')touched=true;else spotG=null;man=null;if(k)store('bkk-rec',[k,...(store('bkk-rec')||'').split(',').filter(x=>x&&x!==k)].slice(0,6).join())}if(w==='to'||by)store('bkk-'+w,k||'');opt=0;draw()}
 
 // 常用車站（只存在這個瀏覽器）
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -596,7 +597,7 @@ const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span clas
 function paint(){const v=$('q').value.trim();hits=find(v);if(tgt==='fav')hits=hits.filter(x=>!x.fav);const l=$('ls');
  if(v){l.innerHTML=hits.map(row).join('');if(!hits.length){const p=document.createElement('p');p.style.padding='24px 0';p.textContent='找不到「'+v+'」，試試英文站名或車站代號。';l.append(p)}return}
  const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]&&!byK[k].fav&&(tgt!=='fav'||!byK[k].p)).map(k=>byK[k]);hits=[];
- l.innerHTML=(tgt==='fav'?'':FV.length?'<h3>常用</h3>'+FV.map(f=>row(byK['f'+f.id])).join(''):'')+(near&&tgt!=='to'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
+ l.innerHTML=(tgt==='spot'&&sel.to?'<h3>目的地</h3>'+row(byK['s'+sel.to.g]):'')+(tgt==='fav'?'':FV.length?'<h3>常用</h3>'+FV.map(f=>row(byK['f'+f.id])).join(''):'')+(near&&tgt!=='to'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
 function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?'從哪一站出發':w==='spot'?'看哪一站附近':w==='fav'?'輸入車站或附近景點':'要去哪裡';paint();$('ls').scrollTop=0;$('q').focus()}
 const close1=()=>{$('ov').hidden=true;$('q').blur()};
 const choose=k=>{close1();if(tgt==='fav'){const x=byK[k];fd.c=x.p?x.p.code:x.codes[0];delete fd.la;delete fd.lo;return favForm()}if(tgt==='spot'){spotG=byK[k].g;cat='附近';spots();return scrollTo(0,0)}if(view==='vs')show1('vr');set(tgt,k,1);scrollTo(0,0)};
@@ -686,7 +687,7 @@ function sheet(i,g){const p=P[i],x=far(p,g),b=$('sh').firstElementChild;
  $('sh').hidden=false;b.scrollTop=0;b.querySelector('.x').focus()}
 $('sh').onclick=e=>{if(e.target===$('sh')||e.target.closest('[data-x]'))return void($('sh').hidden=true);const b=e.target.closest('[data-go]');if(b){$('sh').hidden=true;show1('vr');set('to','p'+b.dataset.go,1);scrollTo(0,0);if(!sel.from)open1('from')}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sh').hidden=$('fs').hidden=true});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-near]'),c=e.target.closest('[data-eat]');if(c){spotG=+c.dataset.eat;cat='美食';show1('vs');return}if(a)sheet(+a.dataset.s,+a.dataset.from);else if(b){spotG=+b.dataset.near;cat='附近';show1('vs');spots()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-near]'),c=e.target.closest('[data-eat]');if(c){spotG=+c.dataset.eat;if(sel.to&&sel.to.g===spotG)spotG=null;cat='美食';show1('vs');return}if(a)sheet(+a.dataset.s,+a.dataset.from);else if(b){spotG=+b.dataset.near;cat='附近';show1('vs');spots()}});
 
 // 首頁
 function sign(n){const c=n.c,l=lineOf(c),q=L[l][6],i=q.indexOf(c),s=S[c],p=q[i-1],x=q[i+1];
@@ -767,16 +768,19 @@ function eatList(g){const a=foods(g),near2=P.filter(p=>p.near).map(p=>({p,d:dist
  +(a.length<3?'<h2 style="margin:22px 0 4px">再遠一點</h2>'+near2.filter(x=>!a.some(y=>y.p===x.p)).slice(0,4).map(x=>sc({...far(x.p,GI[x.p.code]),t:`在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join(''):'')+`<div class="emp">${link}</div>`}
 function spots(){const auto=sel.to||(near?byK['s'+near[0].g]:sel.from),g=spotG!==null?spotG:auto?auto.g:null,near1=cat==='附近'||cat==='美食';
  $('cats').innerHTML=cats.map(c=>`<button class="pill${c===cat?' on':''}" data-k="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('ctr').innerHTML=g===null?'<span><b>先選一個車站</b></span><em>選擇</em>':`<span><small class="en">${spotG!==null?'目前看的車站':sel.to?'目的地車站':near?'你附近的車站':'起點車站'}</small><b>${G[g].zh} ${G[g].codes.map(tag).join(' ')}</b><span class="en">${G[g].en}</span></span><em>更換</em>`;$('ctr').hidden=!near1;
+ const two=near1&&sel.to&&near&&sel.to.g!==near[0].g;$('sw').hidden=!two;if(two)$('sw').innerHTML=[['目的地',sel.to.g],['我附近',near[0].g]].map(([t,k])=>`<button data-sw="${k}" aria-pressed="${k===g}"><small>${t}</small><b>${G[k].en}</b></button>`).join('');
+ $('ctr').innerHTML=g===null?'<span><b>先選一個車站</b></span><em>選擇</em>':`<span><small class="en">${sel.to&&g===sel.to.g?'目的地車站':spotG!==null?'目前看的車站':near?'你附近的車站':'起點車站'}</small><b>${G[g].zh} ${G[g].codes.map(tag).join(' ')}</b><span class="en">${G[g].en}</span></span><em>更換</em>`;$('ctr').hidden=!near1;
  if(!near1){$('pl').innerHTML=P.filter(p=>!p.near&&(cat==='全部'||p.cat===cat)).map(p=>sc(far(p,GI[p.code]),GI[p.code],1)).join('');return}
  if(g===null){$('pl').innerHTML='<div class="emp"><p>選好車站後，會列出走路可到的景點、美食、距離和介紹。</p></div>';return}
  if(cat==='美食')return eatList(g);
  const a=around(g),gmap=`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('attractions near '+G[g].en+' station Bangkok')}/@${G[g].la},${G[g].lo},16z">${ic(PIN)}用 Google 地圖找更多</a>`;
  let h=a.map(x=>sc(x,g)).join('');
- if(a.length<2){const more=P.filter(p=>!p.near).map(p=>far(p,g)).filter(x=>x.p.la&&x.d>=1.35&&!x.own).sort((x,y)=>x.d-y.d).slice(0,4);h=(a.length?h:'<div class="emp" style="padding-bottom:4px"><p>這站走路可到的範圍內，還沒有收錄景點。</p></div>')+`<h2 style="margin:22px 0 4px">再遠一點</h2>`+more.map(x=>sc({...x,t:`約 ${km(x.d*1.3)}，在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join('')}
+ const fd2=foods(g);h=(h||(fd2.length?'<div class="emp" style="padding-bottom:0"><p>這站走路可到的範圍內沒有收錄景點，附近可以吃這些。</p></div>':''))+(fd2.length?`<div class="hd" style="margin:22px 0 0"><h2>附近美食</h2><button data-eat="${g}">全部 ${fd2.length} 間</button></div>`+fd2.slice(0,5).map(x=>sc(x,g)).join(''):'');
+ if(a.length<2){const more=P.filter(p=>!p.near).map(p=>far(p,g)).filter(x=>x.p.la&&x.d>=1.35&&!x.own).sort((x,y)=>x.d-y.d).slice(0,4);h=(a.length||fd2.length?h:'<div class="emp" style="padding-bottom:4px"><p>這站走路可到的範圍內，還沒有收錄景點。</p></div>')+`<h2 style="margin:26px 0 4px">再遠一點的景點</h2>`+more.map(x=>sc({...x,t:`約 ${km(x.d*1.3)}，在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join('')}
  $('pl').innerHTML=h+`<div class="emp">${gmap}</div>`}
 $('cats').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const x=$('cats').scrollLeft;cat=b.dataset.k;spots();$('cats').scrollLeft=x;scrollTo(0,0)}};
 $('ctr').onclick=()=>open1('spot');
+$('sw').onclick=e=>{const b=e.target.closest('[data-sw]');if(b){const k=+b.dataset.sw;spotG=sel.to&&k===sel.to.g?null:k;spots()}};
 spots();
 const a0=store('bkk-from'),b0=store('bkk-to');let framed=true;try{framed=self!==top}catch(e){}
 geo=!navigator.geolocation||framed?'frame':!isSecureContext?'http':'wait';
