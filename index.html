@@ -84,7 +84,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .live{border-radius:22px;background:var(--card);box-shadow:var(--sh);overflow:hidden;margin:0 0 20px}
 .live .t{padding:16px 18px 14px}.live small{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mut)}
 .live small::before,#ml small::before{content:"";width:11px;height:11px;border-radius:50%;background:#1a73e8;box-shadow:0 0 0 4px #1a73e840;flex:none;margin-left:4px;animation:pu 1.8s infinite}@keyframes pu{50%{box-shadow:0 0 0 7px #1a73e81a}}
-.live .t b{display:block;font-size:28px;font-weight:900;line-height:1.25;margin-top:4px}.live.off .t{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px}.live.off small,.live.off .en{display:none}.live.off .t b{font-size:19px;margin:0}.live.off .go{font-size:14px;margin:0;align-self:center;color:var(--mut)}
+.live .t b{display:block;font-size:28px;font-weight:900;line-height:1.25;margin-top:4px}#sw [aria-pressed=true] small{color:inherit}.late{background:var(--acc);color:#2a1538;border-radius:18px;padding:13px 16px;margin:14px 0}.late b{font-size:18px}.late p{margin-top:2px}.lt{color:var(--mut);font-size:15px;margin:12px 0 2px}.pay button{font-weight:700;text-decoration:underline;padding:10px 4px;min-height:44px}
+.live.off .t{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px}.live.off small,.live.off .en{display:none}.live.off .t b{font-size:19px;margin:0}.live.off .go{font-size:14px;margin:0;align-self:center;color:var(--mut)}
 .live .go{font-weight:700;font-size:18px;margin-top:8px}.live .go.now{background:var(--acc);color:#2a1538;border-radius:14px;padding:9px 14px}
 .dots{display:flex;gap:3px;margin-top:12px}.dots i{flex:1;height:8px;border-radius:4px;border:1.5px solid var(--mut)}.dots i.d{background:var(--c);border-color:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 45%))}
 .adj{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.adj button{min-height:48px;text-align:center;font-weight:700;font-size:15px}.adj button+button{border-left:1px solid var(--line)}.adj button:disabled{opacity:.35}.adj.b{display:flex}.adj.b button{flex:1}.adj .on{background:var(--ink);color:var(--bg)}.live.al{background:var(--acc);color:#2a1538}.live.al small,.live.al .en,.live.al .wk{color:#2a1538}.live.al .go.now{background:#2a1538;color:#fff}.live.al .adj,.live.al .adj button+button{border-color:#2a153840}.live .wk{font-size:14px;color:var(--mut);margin-top:8px}
@@ -139,7 +140,7 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 @media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov,#sh,#fs{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
 </style>
 <div id="vs" hidden><h2 class="pad">車站附近</h2><div class="seg" id="sw" hidden></div><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
-<footer>時間是依站距推算的估計值，不是即時班表。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。美食名單於 2026 年 12 月依 Google 地圖評分挑選。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
+<footer>時間是估計值，不是即時班表。行車時間與末班車依營運商公布的各站時刻（transit.source.in.th 整理，2026 年 12 月），班距參考營運商公告與泰國交通部 Namtang GTFS（CC BY 4.0）。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。美食名單於 2026 年 12 月依 Google 地圖評分挑選。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
 </div>
 <div id="vm" hidden><div id="map"><svg class="g" role="img" aria-label="曼谷軌道路網圖"></svg></div><button id="ml" hidden></button><div class="zm"><button id="zi" aria-label="放大"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="縮小"><svg class="i"><path d="M5 12h14"/></svg></button><button id="fo" aria-label="回到我的位置" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg></button></div><div id="pick" hidden></div></div>
 <nav><button data-v="vr" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.500 5H15a3.500 3.500 0 010 7H9a3.500 3.500 0 000 7h6.500"/></svg>路線</button><button data-v="vm"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>路網圖</button><button data-v="vs"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>景點美食</button></nav>
@@ -164,6 +165,18 @@ AR:['機場快線','ARL','#9c1c3f','#fff',80,7,R('A',1,8)],
 RN:['深紅線','SRT','#c4161c','#fff',70,8,R('RN',1,10)],
 RW:['淺紅線','SRT','#f0676c','#111',70,12,['RW1','RW2','RW5','RW6']]};
 L.MT[6][0]='PK10';
+// SM：站間行車分鐘（由各站末班車時刻相減得出，含停站）。LT：末班車在各站的時刻 [車站索引, 當日分鐘數]
+const TT={"SM":{"BL":[2.0,2.6,1.8,3.1,2.0,2.6,1.9,2.5,2.0,2.1,1.9,1.9,2.9,2.4,1.9,1.9,2.0,2.2,2.2,1.6,2.1,2.9,1.6,1.7,1.7,1.8,2.4,1.9,2.0,1.9,1.9,2.5,1.7,1.8,2.1,2.0,2.0,2.1],"PP":[2.0,2.2,2.6,2.1,2.1,2.1,2.4,2.6,2.1,1.7,2.8,2.2,3.4,2.7,2.0],"SK":[3.3,1.4,1.5,2.5,1.6,1.3,1.4,1.9,2.6,1.5,1.9,1.5,1.7,1.5,1.8,3.1,1.9,2.8,1.6,2.2,1.7,1.5,1.8,2.1,1.6,1.7,1.6,2.0,1.9,1.5,1.4,2.3,1.9,1.6,1.8,2.3,1.5,2.8,2.0,2.9,2.6,1.5,2.9,1.6,1.5,2.0],"SL":[2.0,2.1,2.9,2.1,1.4,1.8,2.2,2.1,1.5,1.7,1.9,1.5,2.4],"YL":[2.2,2.2,2.7,1.4,2.1,1.6,2.1,1.8,2.2,2.7,2.0,2.5,1.9,1.9,2.5,1.7,2.3,2.3,2.2,1.5,2.5,2.7],"PK":[1.1,2.5,3.2,2.1,1.7,2.1,2.7,2.3,1.9,2.5,1.7,1.9,1.7,1.7,2.0,1.4,3.0,1.8,1.4,2.2,1.7,1.9,2.1,2.4,2.2,3.1,1.9,2.4,1.6],"RN":[2.8,2.0,1.2,1.5,3.4,1.7,2.2,5.7,2.9],"RW":[2.7,8.3,5.0],"AR":[3.6,5.9,4.7,4.7,4.1,2.1,0.9],"GL":[2.5,1.5],"MT":[2.9,2.1]},"LT":{"BL":[[[0,1391],[1,1393],[2,1396],[3,1398],[4,1401],[5,1403],[6,1406],[7,1408],[8,1411],[9,1413],[10,1415],[11,1417],[12,1419],[13,1422],[14,1424],[15,1426],[16,1428],[17,1430],[18,1432],[19,1434],[20,1436],[21,1438],[22,1441],[23,1443],[24,1444],[25,1446],[26,1448],[27,1450],[28,1452],[29,1454],[30,1456],[31,1458],[32,1460],[33,1462],[34,1464],[35,1466],[36,1468],[37,1470],[38,1472]],[[38,1388],[37,1390],[36,1392],[35,1394],[34,1396],[33,1398],[32,1399],[31,1402],[30,1404],[29,1406],[28,1408],[27,1410],[26,1412],[25,1414],[24,1415],[23,1417],[22,1419],[21,1422],[20,1424],[19,1425],[18,1428],[17,1430],[16,1432],[15,1434],[14,1436],[13,1438],[12,1441],[11,1443],[10,1445],[9,1447],[8,1449],[7,1451],[6,1453],[5,1455],[4,1457],[3,1460],[2,1462],[1,1464],[0,1466]]],"PP":[[[0,1376],[1,1378],[5,1387],[10,1398],[14,1409],[15,1411]],[[15,1415],[14,1417],[10,1428],[5,1439],[1,1448],[0,1450]]],"SK":[[[0,1395],[7,1408],[16,1426],[20,1434],[23,1442],[27,1449],[32,1458],[38,1470],[46,1487]],[[0,1410],[7,1423],[16,1440],[20,1448],[23,1455],[27,1461],[32,1471],[38,1483]],[[0,1440],[7,1453],[15,1468]],[[46,1395],[38,1412],[32,1424],[27,1433],[23,1442],[20,1447],[16,1456],[7,1473],[0,1486]],[[46,1410],[38,1427],[32,1438],[27,1448],[23,1455],[20,1461],[16,1469],[15,1472]],[[46,1440],[38,1457]]],"SL":[[[0,1453],[1,1455],[3,1460],[7,1467],[13,1478]],[[13,1430],[7,1441],[3,1449],[1,1454],[0,1457]],[[13,1440],[8,1449]]],"GL":[[[0,1448],[2,1452]],[[2,1454],[0,1458]]],"YL":[[[0,1440],[10,1461],[22,1487]],[[22,1440],[10,1466],[0,1487]]],"PK":[[[0,1440],[9,1459],[15,1471],[29,1500]],[[29,1440],[15,1469],[9,1480],[0,1500]]],"MT":[[[0,1440],[2,1445]],[[2,1440],[0,1445]]],"RN":[[[0,1440],[9,1463]],[[9,1440],[0,1464]]],"RW":[[[0,1440],[3,1456]],[[3,1440],[0,1456]]],"AR":[[[0,1440],[7,1466]],[[7,1440],[0,1466]]]}};
+// HW：班距 [起始時刻, 分鐘]，前一組是平日，後一組是週末假日。依營運商公告與泰國交通部 Namtang GTFS（CC BY 4.0）
+const HW={BL:[[[0,7],[7,4],[9,7],[16.5,4],[19.5,7]],[[0,7]]],PP:[[[0,9],[6.5,6],[8.5,9],[17,6],[19.5,9]],[[0,9]]],
+SK:[[[0,5],[7,3],[9,6],[16.5,3],[20,4],[21,6],[22,8]],[[0,7],[8,6],[11,5],[21,7],[22,8]]],SL:[[[0,6],[7,3.5],[9,6],[17,3.5],[20,6],[22,8]],[[0,7],[9,5.5],[21,7],[22,8]]],
+AR:[[[0,15],[6.5,10],[9.5,12],[16.5,10],[20.5,12],[21.5,15]],[[0,15],[6.5,12],[21.5,15]]],GL:[[[0,8],[7,6],[9,8],[17,6],[20,8],[22,15]],[[0,8],[12,6],[20,8],[22,15]]],
+YL:[[[0,10],[7,5],[9,10],[17,5],[20,10]],[[0,10]]],PK:[[[0,10],[6.5,5],[8.5,10],[16.5,5],[19.5,10]],[[0,10]]],MT:[[[0,10]],[[0,10]]],
+RN:[[[0,15],[7,10],[9.5,15],[17,10],[19.5,15]],[[0,15]]],RW:[[[0,20]],[[0,20]]]};
+// 曼谷時間。凌晨 4 點前算前一個營運日
+const bkk=()=>{const z=new Date(Date.now()+252e5);let m=z.getUTCHours()*60+z.getUTCMinutes();if(m<240){m+=1440;z.setTime(z-864e5)}const k=z.toISOString().slice(0,10),w=z.getUTCDay();return{m,k,we:w===0||w===6||/-(12-31|01-01|12-10|12-05|04-1[345]|05-01)$/.test(k)}};
+const hwAt=(l,m,we)=>{let v=0;for(const[t,x]of HW[l][we?1:0])if(m>=t*60)v=x;return v},hw=l=>{const z=bkk();return hwAt(l,z.m,z.we)};
+const hm=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(Math.floor(m)%60).padStart(2,'0')}`;
 const lineOf=c=>c==='CEN'?'SK':({BL:'BL',PP:'PP',YL:'YL',PK:'PK',MT:'MT',N:'SK',E:'SK',W:'SL',S:'SL',G:'GL',A:'AR',RN:'RN',RW:'RW'})[c.match(/^[A-Z]+/)[0]];
 const show=c=>c.replace(/^(BL|PP|YL|PK|MT|RN|RW)(\d)$/,'$10$2');
 const css=l=>`--c:${L[l][2]};--t:${L[l][3]}`;
@@ -530,25 +543,35 @@ const P=[
 const nodes=[],nid={},adj=[],atG=G.map(()=>[]);
 const dist=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*r*Math.cos((a.la+b.la)/2*r),y=(b.la-a.la)*r;return Math.hypot(x,y)*6371};
 const pos=c=>({la:S[c][3],lo:S[c][4]});
+const SB={},sk=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+// 個人校正：CAL[站間]=[實際÷估計, 次數]，只存在這支手機
+let CAL={};const calR=q=>{const c=CAL[q];return c?1+(c[0]-1)*c[1]/(c[1]+1):1};
+const applyCal=()=>{for(const a of adj)for(const e of a)if(e[3])e[1]=SB[e[3]]*calR(e[3])};
 const link=(a,b,m,k)=>{adj[a].push([b,m,k]);adj[b].push([a,m,k])};
 for(const l in L)L[l][6].forEach((c,i)=>{const n=nodes.length;nodes.push({l,i,c});adj.push([]);nid[l+i]=n;atG[GI[c]].push(n);
- if(i){const d=dist(pos(L[l][6][i-1]),pos(c));link(n-1,n,d*1.12/L[l][4]*60+.5,'ride')}});
+ if(i){const m=TT.SM[l][i-1],q=sk(L[l][6][i-1],c);SB[q]=m;adj[n-1].push([n,m,'ride',q]);adj[n].push([n-1,m,'ride',q])}});
 const inside=['SK|SL','BL|PP','BL|BL','PK|MT','RN|RW'];
 const T={'YL|BL':6,'AR|YL':6,'YL|SK':6,'PP|PK':7,'PP|RW':6,'PK|RN':7,'SK|SL':2,'PK|MT':2,'BL|BL':3,'BL|PP':3};
 const same=(a,b,m)=>{const k=[a+'|'+b,b+'|'+a];return m?k.map(x=>T[x]).find(x=>x)||5:k.some(x=>inside.includes(x))};
 for(const ns of atG)for(const a of ns)for(const b of ns)if(a<b)link(a,b,same(nodes[a].l,nodes[b].l,1),'x');
 for(const[a,b,m]of[['E4','BL22',5],['S2','BL26',6],['N8','BL13',5],['N9','BL14',5],['BL21','A6',9],['BL11','RN1',6],['BL11','RW1',6]])for(const x of atG[GI[a]])for(const y of atG[GI[b]])if(nodes[x].c===a&&nodes[y].c===b)link(x,y,m,'x');
-function route(g1,g2,pen){ // 每個節點分「在月台上走路」與「在車上」兩種狀態，等車時間只在真的上車時計一次
- const N=nodes.length,D=Array(2*N).fill(1/0),F=[],done=[];for(const n of atG[g1])D[n]=0;
+for(let n=0;n<nodes.length;n++)for(const e of adj[n])if(e[2]==='ride')e[4]=lastOf({l:nodes[n].l,i0:nodes[n].i,i1:nodes[e[0]].i,up:nodes[e[0]].i>nodes[n].i});
+function route(g1,g2,pen,at){ // at：給了現在時刻，就只走還有車的路段 // 每個節點分「在月台上走路」與「在車上」兩種狀態，等車時間只在真的上車時計一次
+ const W={};for(const l in L)W[l]=hw(l)/2;const N=nodes.length,D=Array(2*N).fill(1/0),F=[],done=[];for(const n of atG[g1])D[n]=0;
  for(;;){let u=-1;D.forEach((d,i)=>{if(!done[i]&&d<1/0&&(u<0||d<D[u]))u=i});if(u<0)return null;done[u]=1;const n=u%N,on=u>=N;
   if(GI[nodes[n].c]===g2){const p=[u];while(F[p[0]]!==undefined)p.unshift(F[p[0]]);return legs(p.map(x=>x%N))}
-  for(const[v,m,k]of adj[n]){const t=k==='x'?v:v+N,c=D[u]+m+(k==='ride'&&!on?L[nodes[n].l][5]+pen:0);if(c<D[t]){D[t]=c;F[t]=u}}}}
+  for(const[v,m,k,,lt]of adj[n]){if(at&&k==='ride'&&lt!==null&&at+D[u]>lt+(on?W[nodes[n].l]+2:0))continue;const t=k==='x'?v:v+N,c=D[u]+m+(k==='ride'&&!on?W[nodes[n].l]+pen:0);if(c<D[t]){D[t]=c;F[t]=u}}}}
 function legs(p){const out=[];let min=0,x=0;
  for(let i=1;i<p.length;i++){const a=nodes[p[i-1]],b=nodes[p[i]],[,m,k]=adj[p[i-1]].find(e=>e[0]===p[i]);min+=m;
   const last=out[out.length-1];
-  if(k==='ride'){const up=b.i>a.i;if(last&&last.ride&&last.l===a.l){last.stops.push(b.c);last.min+=m}else{min+=L[a.l][5];x++;out.push({ride:1,min:m,l:a.l,up,via:a.l==='BL'&&(up?a.i<10:a.i>10),stops:[a.c,b.c]})}}
+  if(k==='ride'){const up=b.i>a.i;if(last&&last.ride&&last.l===a.l){last.stops.push(b.c);last.min+=m;last.i1=b.i}else{min+=hw(a.l)/2;x++;out.push({ride:1,min:m,l:a.l,up,i0:a.i,i1:b.i,via:a.l==='BL'&&(up?a.i<10:a.i>10),stops:[a.c,b.c]})}}
   else out.push({a:a.c,b:b.c,al:a.l,bl:b.l,m})}
  return{legs:out,min:Math.max(1,Math.round(min)),x:Math.max(0,x-1)}}
+// 這段車的末班時刻（要能一路坐到下車站）
+function lastOf(g){let best=null;for(const t of TT.LT[g.l]){const f=x=>{for(let j=0;j+1<t.length;j++){const[a,p]=t[j],[b,q]=t[j+1];if((x-a)*(x-b)<=0)return p+(q-p)*(b===a?0:(x-a)/(b-a))}return null};
+  if((t[t.length-1][0]>t[0][0])!==g.up)continue;const a=f(g.i0);if(a!==null&&f(g.i1)!==null&&(best===null||a>best))best=a}return best}
+// 最晚幾點要從起點出發，才接得上每一段的末班車（轉車時保守抓一整個班距）
+function latest(r){let e=0,b=null;for(const g of r.legs){if(g.ride){const t=lastOf(g);if(t!==null&&(b===null||t-e-1<b))b=t-e-1;e+=g.min+hwAt(g.l,1410,false)}else e+=g.m}return b===null?null:Math.floor(b)}
 // 景點旁邊有好幾個站時，選總時間（搭車加走路）最短的下車站
 function alt(a,b){const p=b.p,ways=[];if(p.near)for(const c in p.near)ways.push([GI[c],p.near[c]]);
  else if(p.la)G.forEach((g,i)=>{const x=far(p,i);if(x.d<1.35&&!x.over)ways.push([i,mins(x.d)])});
@@ -674,13 +697,19 @@ function locate(){if(wid!==null)navigator.geolocation.clearWatch(wid);if(!near){
   if(q.acc<=200||Date.now()-t0>3e4)first=false},
   e=>{if(e.code===1){geo='deny';near=null;me=null;draw()}else if(!near){geo='fail';draw()}else upd()},{enableHighAccuracy:true,timeout:20000,maximumAge:3000})}
 const relocate=()=>{touched=false;first=true;near=null;man=null;an=null;rest=false;off=false;locate()};
-document.addEventListener('visibilitychange',()=>{if(wid===null)return;if(document.hidden)navigator.geolocation.clearWatch(wid);else{if(geo!=='deny')locate();if(wantLock)keep()}});
+document.addEventListener('visibilitychange',()=>{if(wid===null)return;if(document.hidden)navigator.geolocation.clearWatch(wid);else{if(shown&&Date.now()-drawn>3e5&&!moving())draw();if(geo!=='deny')locate();if(wantLock)keep()}});
 setInterval(()=>{if(!document.hidden&&shown&&an)upd()},5000);
 
 // 搭車中：算出在路線的哪一站
 const flat=()=>shown?shown.legs.filter(g=>g.ride).flatMap((g,k,a)=>g.stops.map((c,i)=>({g,c,i,end:g.stops.length-1,fin:k===a.length-1}))):[];
 const key=()=>flat().map(x=>x.c).join();
-const segK=(F,i)=>dist(pos(F[i].c),pos(F[i+1].c)),segM=(F,i)=>segK(F,i)*1.12/L[F[i].g.l][4]*60+.5;
+const segK=(F,i)=>dist(pos(F[i].c),pos(F[i+1].c)),segM=(F,i)=>{const q=sk(F[i].c,F[i+1].c);return SB[q]*calR(q)};
+let rf=null;
+function learn(F,k,u,t){const i=Math.floor(u+1e-9);if(!rf||rf.k!==k||u<rf.u-.1||F[Math.floor(rf.u+1e-9)].g!==F[i].g){rf={k,u,t};return}
+ if(!rf.go){rf=u-rf.u>.15&&t-rf.t<6e4?{...rf,go:1}:{k,u,t,go:u-rf.u>.15?1:0};if(!rf.go||rf.t===t)return}
+ if(u-rf.u<1)return;let base=0;const a=Math.floor(rf.u+1e-9),b=Math.ceil(u-1e-9);for(let j=a;j<b;j++)base+=SB[sk(F[j].c,F[j+1].c)]*(Math.min(u,j+1)-Math.max(rf.u,j));
+ const x=(t-rf.t)/6e4/base;if(x>.6&&x<1.5){for(let j=a;j<b;j++){const q=sk(F[j].c,F[j+1].c),c=CAL[q]||[1,0],n=Math.min(c[1]+1,8);CAL[q]=[+(c[0]+(x-c[0])/n).toFixed(3),n]}store('bkk-cal',JSON.stringify(CAL));applyCal()}
+ rf={k,u,t,go:1}}
 function proj(F,q){const p=xy(q);let b={d:1/0};
  for(let i=0;i+1<F.length;i++){if(F[i].g!==F[i+1].g)continue;const a=xy(pos(F[i].c)),c=xy(pos(F[i+1].c)),x=c[0]-a[0],y=c[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1))),d=Math.hypot(a[0]+x*t-p[0],a[1]+y*t-p[1])*.111;if(d<b.d)b={d,u:i+t}}
  return b}
@@ -700,7 +729,7 @@ function track(q){const F=flat();if(!F.length)return;const k=key(),t=Date.now();
  if(!an){const c=t-carry<15e3;an={k,u:b.u,t,g:t,mt:c?t:0,r:b.u,d0,pre:c};carry=0;miss=0;return}
  if(an.done&&b.u<F.length-2.5)an.done=0;
  const e=est(F,t).u,df=b.u-e;
- if(good){if((df<-.25||df>3)&&++miss<3)return;an.u=b.u;an.g=t}
+ if(good){if((df<-.25||df>3)&&++miss<3)return;an.u=b.u;an.g=t;learn(F,k,b.u,t)}
  else{const far=Math.abs(df)>1.2;if(far&&++miss<4)return;an.u=far?b.u:Math.max(0,e+.3*df)}
  miss=0;an.t=t;an.d0=d0;if(an.u<an.r)an.r=an.u;if(an.u-an.r>.15){an.mt=t;an.r=an.u}}
 function trip(){const F=flat();if(!F.length)return null;const k=key();if(man!==null&&(manK!==k||man>=F.length))man=null;if(man!==null)return{F,n:man,at:1,man:1};
@@ -811,24 +840,30 @@ $('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.
 const xf=g=>g.al===g.bl?['同站換月台','不用出站。月台 1 往 Lak Song，月台 2 往 Itsaraphap，月台 3、4 往 Charan 13。']:
  [same(g.al,g.bl)?`站內轉乘${L[g.bl][0]}`:`走 ${g.m} 分鐘到 ${S[g.b][1]} ${show(g.b)}`,(same(g.al,g.bl)?'不用出站，':'要先出站，再重新刷卡或買票，')+`改搭 ${L[g.bl][1]} ${L[g.bl][0]}。`];
 const stop=(c,z)=>`<div class="sp${z?' z':''}"><div class="n"><span><b>${S[c][0]}</b><br><span class="en">${S[c][1]}　${S[c][2]}</span></span>${tag(c)}</div></div>`;
-function draw(){const a=sel.from,el=$('res');if(a&&sel.to&&sel.to.p)sel.to=alt(a,byK[sel.to.k]);const b=sel.to;shown=null;
+function lateH(r,g){const z=bkk(),D=latest(r);if(D===null)return'';const left=D-z.m,bad=(b,p)=>`<div class="late" role="note"><b>${b}</b><p>${p}</p></div>`,ok=p=>`<p class="lt">${p}</p>`;
+ if(z.k==='2026-12-31'&&z.m>1080&&!r.legs.some(x=>x.ride&&/^(AR|RN|RW)$/.test(x.l)))return ok('今晚跨年，MRT 藍、紫、黃、粉紅線和 BTS 延長到約 02:00。');
+ if(z.m<330)return bad('還沒開始營運','首班車約 05:30 到 06:00，各站不同。');
+ if(left<0)return bad('末班車可能已經開走',`這條路線最晚要在 ${hm(D)} 從 ${g.en} 出發。`);
+ if(left<=60)return bad(`最晚 ${hm(D)} 要從 ${g.en} 出發`,`還有 ${left} 分鐘，再晚就要改走別的路線或叫車。`);
+ return ok(`末班參考：最晚 ${hm(D)} 從 ${g.en} 出發。`)}
+let drawn=0;
+function draw(){drawn=Date.now();const a=sel.from,el=$('res');if(a&&sel.to&&sel.to.p)sel.to=alt(a,byK[sel.to.k]);const b=sel.to;shown=null;
  for(const w of['from','to']){const x=sel[w],t=$('b'+w).querySelector('b');t.className=x?'':'no';t.textContent=x?(x.fav?x.raw:x.p?x.zh:x.zh+' '+x.en):w==='from'?'選擇車站':'站名、代號或景點';$('b'+w).querySelector('small').textContent=(w==='from'?'起點':'要去')+(x?'　'+(x.fav?show(x.fav.c)+' '+G[x.g].en:x.p?show(x.alt?far(x.p,x.g).c:x.codes[0])+' '+G[x.g].en:x.codes.map(show).join(' / ')):'')}
  const has=!!(a&&b);document.body.classList.toggle('has',has);$('cto').hidden=!b;$('swap').style.gridRow=b?'1':'';el.hidden=!has;$('home').hidden=has;if(!has){home();fit();return upd()}
  const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${far(b.p,b.g).t}${b.alt&&a.g!==b.g?`。從這裡出發，在 ${G[b.g].en} 下車比較快`:b.p.note&&far(b.p,b.g).t!==b.p.note?'。'+b.p.note:''}</p></div></div>`:b.fav&&b.fav.la?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>從車站走路約 ${mins(dist(pos(b.fav.c),b.fav))} 分，${km(dist(pos(b.fav.c),b.fav)*1.3)}</p></div></div>`:''),wl=b.fav&&b.fav.la?`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${b.fav.la},${b.fav.lo}&travelmode=walking">走回${b.zh}的地圖</a>`:b.p?`<a class="pill" target="_blank" rel="noopener" href="${walk(b.p,far(b.p,b.g).c).u}">${walk(b.p,far(b.p,b.g).c).t}</a>`:'',back=(b.fav||FV.some(f=>GI[f.c]===b.g)?'':`<button class="pill" data-fadd="${b.p?b.p.code:G[b.g].codes[0]}">把 ${G[b.g].en} 站加入常用</button>`)+'<button class="pill" data-new>查別的路線</button>';
  if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}${strip(b.g,b.p?b.p.i:-1)}${eats(b.g,b.p?b.p.i:-1)}<div class="act">${wl}${back}</div>`;return fit()}
- const r1=route(a.g,b.g,3),r2=route(a.g,b.g,25),R2=[r1];if(r2.x<r1.x)R2.push(r2);const r=R2[Math.min(opt,R2.length-1)];shown=r;const rides=r.legs.filter(g=>g.ride);
+ const z0=bkk(),at0=z0.m>1290&&z0.k!=='2026-12-31'?z0.m:0,open=at0&&route(a.g,b.g,3,at0),A0=open?at0:0,r1=open||route(a.g,b.g,3),r2=route(a.g,b.g,25,A0)||r1,R2=[r1];if(r2.x<r1.x)R2.push(r2);const r=R2[Math.min(opt,R2.length-1)];shown=r;const rides=r.legs.filter(g=>g.ride);
  const at=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(Date.now()+r.min*6e4));
  let h=`<div id="live"></div><div class="tot"><b>${r.min}<small>分鐘</small></b><p>${!rides.length?'走路就到':r.x?`轉車 ${r.x} 次`:'不用轉車'}，現在出發<br>約 ${at} 到站</p></div><div class="strip" aria-hidden="true">${r.legs.map(g=>g.ride?`<span style="${css(g.l)};flex:${Math.max(3,g.min)} 1 0">${g.min>r.min*.17?L[g.l][0].replace(/（.*/,''):''}</span>`:`<span class="k">${ic(WALK)}</span>`).join('')}</div>`;
- if(R2.length>1)h+=`<div class="seg"><button data-o="0" aria-pressed="${!opt}">較快 ${r1.min} 分</button><button data-o="1" aria-pressed="${!!opt}">少轉車 ${r2.min} 分</button></div>`;
+ if(rides.length)h+=lateH(r,G[a.g]);if(R2.length>1)h+=`<div class="seg"><button data-o="0" aria-pressed="${!opt}">較快 ${r1.min} 分</button><button data-o="1" aria-pressed="${!!opt}">少轉車 ${r2.min} 分</button></div>`;
  for(const[gi,g]of r.legs.entries()){if(g.ride){const l=L[g.l],e=l[6][g.up?l[6].length-1:0],s=g.stops,m=s.slice(1,-1);
-   h+=`<div class="ride" style="${css(g.l)}"><div class="dir"><div><small>${l[1]} ${l[0]}，往這個方向</small><b>${S[e][1]}</b><small>${g.via?'經 Bang Sue　':''}${S[e][2]}</small></div>${ic('M5 12h14M13 6l6 6-6 6')}</div><div class="stops">${stop(s[0])}<div class="mid">${m.length?`<details><summary>搭 ${s.length-1} 站，下一站 ${S[s[1]][1]}${ic(DOWN)}</summary><ul>${m.map(c=>`<li><span>${S[c][0]} <span class="en">${S[c][1]}</span></span><span class="en">${show(c)}</span></li>`).join('')}</ul></details>`:'<b>搭 1 站就下車</b>'}</div>${stop(s[s.length-1],1)}</div></div>`}
+   h+=`<div class="ride" style="${css(g.l)}"><div class="dir"><div><small>${l[1]} ${l[0]}，往這個方向<br>約每 ${hw(g.l)} 分一班</small><b>${S[e][1]}</b><small>${g.via?'經 Bang Sue　':''}${S[e][2]}</small></div>${ic('M5 12h14M13 6l6 6-6 6')}</div><div class="stops">${stop(s[0])}<div class="mid">${m.length?`<details><summary>搭 ${s.length-1} 站，下一站 ${S[s[1]][1]}${ic(DOWN)}</summary><ul>${m.map(c=>`<li><span>${S[c][0]} <span class="en">${S[c][1]}</span></span><span class="en">${show(c)}</span></li>`).join('')}</ul></details>`:'<b>搭 1 站就下車</b>'}</div>${stop(s[s.length-1],1)}</div></div>`}
   else{const t=!rides.length?[`走 ${g.m} 分鐘就到 ${S[g.b][1]}`,'不用搭車。']:gi===r.legs.length-1&&!same(g.al,g.bl)?[`出站後走 ${g.m} 分鐘就到 ${S[g.b][1]} ${show(g.b)}`,'不用再買票。']:gi===0&&!same(g.al,g.bl)?[`先走 ${g.m} 分鐘到 ${S[g.b][1]} ${show(g.b)}`,`在那裡進站，搭 ${L[g.bl][1]} ${L[g.bl][0]}。`]:xf(g);h+=`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${t[0]}</b></p><p>${t[1]}</p></div></div>`}}
  const sys=new Set(rides.map(x=>L[x.l][1])),pay=[];
  if(sys.has('MRT'))pay.push('MRT 可直接感應非接觸式信用卡進出站。');if(sys.has('BTS'))pay.push('BTS 請買單程票或用 Rabbit 卡，能否刷信用卡看閘門標示。');
- const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(new Date())%24;
- if(hr>=23||hr<6)pay.unshift('現在接近或已過收班時間（多數路線約 06:00 到 24:00），請先確認末班車。');
+ const n=Object.keys(CAL).length;pay.push('時間是估算：行車依官方末班車時刻換算，等車抓班距的一半。實際到站請看月台螢幕。');if(n)pay.push(`已用你的搭乘紀錄校正 ${n} 段，只存在這支手機。<button data-cal>清除紀錄</button>`);
  el.innerHTML=h+end+strip(b.g,b.p?b.p.i:-1)+eats(b.g,b.p?b.p.i:-1)+(pay.length?`<p class="pay">${pay.join('<br>')}</p>`:'')+`<div class="act"><a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${G[a.g].la},${G[a.g].lo}&destination=${G[b.g].la},${G[b.g].lo}&travelmode=transit">用 Google 地圖看班次</a>${wl}${back}</div>`;fit();upd()}
-$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){opt=+b.dataset.o;man=null;draw()}else if(b.dataset.st){const T=trip();if(T){man=Math.max(0,Math.min(T.F.length-1,T.n+ +b.dataset.st));manK=key();manAt=me&&{la:me.la,lo:me.lo};upd(1)}}else if('board'in b.dataset)board();else if('wake'in b.dataset)wake();else if('loc'in b.dataset)relocate();else if('here'in b.dataset){relocate()}else if('new'in b.dataset){set('to',null,1);top0()}};
+$('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){opt=+b.dataset.o;man=null;draw()}else if(b.dataset.st){const T=trip();if(T){man=Math.max(0,Math.min(T.F.length-1,T.n+ +b.dataset.st));manK=key();manAt=me&&{la:me.la,lo:me.lo};upd(1)}}else if('board'in b.dataset)board();else if('wake'in b.dataset)wake();else if('loc'in b.dataset)relocate();else if('cal'in b.dataset){CAL={};store('bkk-cal',null);applyCal();draw()}else if('here'in b.dataset){relocate()}else if('new'in b.dataset){set('to',null,1);top0()}};
 const M=$('map'),svg=M.querySelector('svg.g'),xy=q=>[(q.lo-100.5)*971,(13.76-q.la)*1000],V={x:45,y:0,s:3};
 const w2=u=>{const r=M.getBoundingClientRect();return[(u[0]-V.x)*V.s+r.width/2,(u[1]-V.y)*V.s+r.height/2]};
 let raf=0;const map=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paintMap)};
@@ -887,6 +922,7 @@ $('cats').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const x=$('cats
 $('ctr').onclick=()=>open1('spot');
 $('sw').onclick=e=>{const b=e.target.closest('[data-sw]');if(b){const k=+b.dataset.sw;spotG=sel.to&&k===sel.to.g?null:k;spots()}};
 spots();
+try{const c=JSON.parse(store('bkk-cal')||'{}');for(const q in c)if(Object.hasOwn(SB,q)&&Array.isArray(c[q])&&c[q].length===2&&c[q][0]>.5&&c[q][0]<1.6&&c[q][1]>=1&&c[q][1]<=8)CAL[q]=[c[q][0],c[q][1]]}catch(e){}applyCal();
 const a0=store('bkk-from'),b0=store('bkk-to');const framed=inFrame;
 geo=!navigator.geolocation||framed?'frame':!isSecureContext?'http':'wait';
 if(byK[a0])sel.from=byK[a0];if(byK[b0])sel.to=byK[b0];
