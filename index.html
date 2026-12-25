@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>曼谷捷運怎麼搭</title>
-<meta name="claude:search" content="手機版曼谷捷運路線查詢。輸入中文、英文、泰文站名、車站代號或景點，就會列出搭哪條線、往哪個方向、在哪裡轉車與下車。首頁有曼谷夕陽與高架列車插畫，底部分頁可切換路線、路網圖、景點，並能定位目前車站，搭車時顯示還有幾站下車。Bangkok MRT BTS route finder, nearest station, transit map.">
+<meta name="claude:search" content="手機版曼谷捷運路線查詢。輸入中文、英文、泰文站名、車站代號或景點，就會列出搭哪條線、往哪個方向、在哪裡轉車與下車。首頁有曼谷夕陽與高架列車插畫，可看各站附近景點的照片、簡介與步行距離，並能定位目前車站，搭車時顯示還有幾站下車。Bangkok MRT BTS route finder, nearest station, transit map.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff8f5e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="曼谷捷運">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -104,7 +104,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #ml{position:absolute;left:14px;right:80px;top:calc(14px + env(safe-area-inset-top,0px));background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:12px 16px}#ml small{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--mut)}#ml b{display:block;font-size:20px;font-weight:900;line-height:1.3;margin-top:2px}#ml p{font-size:15px;font-weight:700}#fo[aria-pressed=true]{color:#1a73e8}
 #pick{position:absolute;left:14px;right:14px;bottom:14px;background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--sh);cursor:default}#pick b{font-size:21px;font-weight:900}#pick div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#pick .m{background:var(--acc);color:#2a1538}
 #vs{padding:calc(24px + env(safe-area-inset-top,0px)) 0 0}#vs h2{font-size:30px}
-#cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#cats .pill{flex:none;min-height:44px;padding:0 18px}
+#sh{position:fixed;inset:0;z-index:15;background:#170d2099;display:flex;align-items:flex-end}#sh>div{background:var(--card);width:100%;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;position:relative}
+#sh .ph{height:240px;border-radius:0}#sh .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;z-index:2}#sh .bd{padding:18px 18px 0}#sh .bd h2{font-size:26px}#sh .bd>p{margin-top:10px}#sh .wh{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:14px;font-weight:700}#sh .act .pill{min-height:52px}#sh .cr{font-size:13px;color:var(--mut);margin-top:14px}
+.ph{position:relative;display:block;overflow:hidden;border-radius:18px;background:var(--soft)}.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.sc .ph{height:108px}.sc b{display:block;font-size:18px;font-weight:900;line-height:1.3}.sc .ds,.nc .ds{display:block;font-size:14px;font-weight:700;margin-top:2px}.sc .if,.nc .if{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.45}
+.ncs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:2px 16px 14px;margin:0 -16px;scrollbar-width:none}.ncs::-webkit-scrollbar{display:none}.nc{flex:0 0 236px;scroll-snap-align:start}.nc .ph{height:150px}.nc b{display:block;font-size:18px;font-weight:900;line-height:1.3;margin-top:10px}
+.ctr{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:14px 16px 0;background:var(--soft);border-radius:18px;padding:12px 16px}.ctr span{flex:1}.ctr b{display:block;font-size:19px;font-weight:900;line-height:1.3}.ctr em{font-style:normal;font-weight:700;font-size:15px}
+.emp{padding:22px 0}.emp .pill{margin-top:14px;width:100%}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#cats button{flex:none}#cats .pill{min-height:44px;padding:0 18px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.row b{font-size:18px;display:block;line-height:1.35}.row .cs{display:grid;gap:4px;justify-items:end}
 footer{padding:28px 16px calc(var(--tab) + 28px);font-size:13px;color:var(--mut)}
 nav{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card);box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5}
@@ -112,13 +119,14 @@ nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-s
 #ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 #ov .b{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}#ov .b button{width:46px;height:46px;display:grid;place-items:center;flex:none}#q{flex:1;height:50px;border:0;border-radius:25px;background:var(--soft);padding:0 20px;font-size:18px;outline-offset:0;width:100%}
 #ls{overflow:auto;flex:1;padding:6px 16px 40px;overscroll-behavior:contain}#ls h3{font-size:14px;color:var(--mut);margin:16px 0 0}
-@media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
+@media(min-width:900px){#app{width:460px;position:relative;border-right:1px solid var(--line);min-height:100vh}nav,#ov,#sh{right:auto;width:460px}nav{grid-template-columns:1fr 1fr}nav [data-v=vm]{display:none}#vm{display:block!important;left:460px;bottom:0}}
 </style>
-<div id="vs" hidden><h2 class="pad">景點在哪一站</h2><div id="cats"></div><div id="pl" class="pad"></div></div>
-<footer>時間是依站距推算的估計值，不是即時班表。車站位置來自 OpenStreetMap 貢獻者。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
+<div id="vs" hidden><h2 class="pad">車站附近景點</h2><button class="ctr" id="ctr"></button><div id="cats"></div><div id="pl" class="pad"></div></div>
+<footer>時間是依站距推算的估計值，不是即時班表。車站與部分景點位置來自 OpenStreetMap 貢獻者，景點照片來自 Wikimedia Commons，點照片可查作者與授權。資料整理於 2026 年 12 月，橘線尚未通車所以未列入。</footer>
 </div>
 <div id="vm" hidden><div id="map"><svg class="g" role="img" aria-label="曼谷軌道路網圖"></svg></div><button id="ml" hidden></button><div class="zm"><button id="zi" aria-label="放大"><svg class="i"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="縮小"><svg class="i"><path d="M5 12h14"/></svg></button><button id="fo" aria-label="回到我的位置" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg></button></div><div id="pick" hidden></div></div>
 <nav><button data-v="vr" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.500 5H15a3.500 3.500 0 010 7H9a3.500 3.500 0 000 7h6.500"/></svg>路線</button><button data-v="vm"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>路網圖</button><button data-v="vs"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>景點</button></nav>
+<div id="sh" role="dialog" aria-modal="true" aria-label="景點介紹" hidden><div></div></div>
 <div id="ov" role="dialog" aria-modal="true" aria-label="搜尋車站或景點" hidden><div class="b"><button id="bk" aria-label="返回"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="站名、代號或景點"><button id="cl" aria-label="清除"><svg class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="ls"></div></div>
 <script>
 {
@@ -145,8 +153,150 @@ const tag=c=>`<span class="code" style="${css(lineOf(c))}">${show(c)}</span>`;
 // 同名車站合併
 const G=[],GI={};
 {const by={};for(const c in S){const[zh,en,th,la,lo,al]=S[c];if(by[en]===undefined){by[en]=G.length;G.push({zh,en,th,la,lo,codes:[],al:''})}const g=G[by[en]];g.codes.push(c);g.al+=' '+al+' '+zh;GI[c]=by[en]}}
+// 景點：緯度, 經度, 照片（Wikimedia Commons）, 簡介
+const OD=[[13.7517,100.4915,"c/c7/0005574_-_Wat_Phra_Kaew_006.jpg","1782 年起興建的泰國王宮，園內的玉佛寺供奉國寶玉佛。參觀需穿著過肩上衣與長褲或長裙。"],
+[13.74639,100.49361,"5/53/พระพุทธไสยาสวัดพระเชตุพน.jpg","以 46 公尺長的巨大臥佛聞名，也是傳統泰式按摩的重要傳承地。"],
+[13.74361,100.48889,"2/2a/เจดีย์ประธานทรงปรางค์วัดอรุณ2.jpg","昭披耶河畔的高棉式佛塔，塔身貼滿彩瓷，傍晚從對岸看最美。"],
+[13.73806,100.51361,"7/79/0005387_-_Wat_Traimitr_Withayaram_003.jpg","供奉重約 5.5 噸的純金佛像，就在唐人街入口旁。"],
+[13.74361,100.50972,"e/ee/วัดมังกรกมลาวาส_ตุลาคม_2563.jpg","唐人街最重要的華人佛寺，香火鼎盛，農曆新年特別熱鬧。"],
+[13.75389,100.50833,"a/a4/วัดสระเกศ-2.jpg","爬上約 300 多階到金色佛塔，可以環視曼谷老城區。"],
+[13.75194,100.50139,"a/a5/Giant_swing_-_Sao_Chingcha_crop_2013-05-20.jpg","紅色大鞦韆是老城地標，對面蘇泰寺有精緻壁畫與大佛。"],
+[13.7217,100.4703,"6/69/Phra_Buddha_Dhammakāya_Thepmongkhon_image,_front_view.jpg","69 公尺高的金色大佛，寺內佛塔頂樓有夢幻的綠色琉璃塔。"],
+[13.74436,100.54044,"b/bb/Erawan_statue_restored.jpg","曼谷最知名的四面佛，常見信眾獻花還願與傳統舞蹈。"],
+[0,0,"","位在大路口旁的象神廟，許多人來祈求事業與財運，晚上也很多人。"],
+[13.73194,100.52917,"9/9f/Wat_hua_lamphong.jpg","以捐棺行善積德聞名的佛寺，就在 Sam Yan 站旁。"],
+[13.72425,100.52292,"6/63/Sri_Maha_Mariamman_Koyil_Bangkok_(Wat_Khaek_Silom)_2019_03.jpg","色彩繽紛的南印度式廟宇，塔門布滿神像雕刻。寺內禁止拍照。"],
+[13.62833,100.58889,"c/ce/Erawan_museum-001.jpg","巨大的三頭神象造型博物館，象身內部有華麗的彩繪玻璃穹頂。"],
+[13.5465,100.6293,"4/46/Sangphet_Prasat_(I).jpg","占地廣大的戶外博物館，重現泰國各地古蹟，適合租單車或電動車逛。"],
+[13.74917,100.52833,"c/c0/Main_House_of_Jim_Thompson_photo_Don_Ramey_Logan.jpg","泰絲大王的柚木老宅，收藏東南亞藝術品，有導覽。"],
+[13.74114,100.5083,"9/9e/(2022)_ตึกแถวริมถนนเยาวราช_เขตสัมพันธวงศ์_กรุงเทพมหานคร_(4).jpg","曼谷唐人街主街，晚上霓虹招牌亮起，是街頭小吃一級戰區。"],
+[13.8004,100.5504,"3/33/Bangkok_-_Jatujak_Market_02.JPG","上萬個攤位的超大週末市集，衣服、家飾、植物、小吃都有，主要在週六日。"],
+[0,0,"","紅色建築內的古著與復古選物集中地。"],
+[13.7971,100.5476,"","乾淨整齊的高級生鮮市場，水果品質好，也有熟食區。"],
+[0,0,"","曼谷人氣夜市，火山排骨、水果西施奶昔等小吃集中。約傍晚 5 點後開始熱鬧。"],
+[0,0,"","2026 年 3 月在原址重新開張的火車夜市，彩色帳篷夜景很有名。"],
+[13.75889,100.49722,"4/4b/2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg","背包客大街，酒吧、路邊攤、按摩店林立，越晚越熱鬧。"],
+[13.7042,100.5028,"8/8b/Asiatique_(II).jpg","舊碼頭倉庫改建的河濱商場，有摩天輪、餐廳和小店。"],
+[13.74287,100.50425,"0/06/Shopping_along_narrow_Sampeng_Lane_in_Chinatown_(6491931589).jpg","窄巷裡的批發老街，飾品、文具、布料便宜又多。"],
+[13.74221,100.49657,"d/d5/Flowermarket.jpg","曼谷最大的鮮花市場，成堆的玫瑰、蘭花與茉莉花串。"],
+[0,0,"9/99/ถนนทรงวาด.jpg","河邊的老商行街道，近年開滿咖啡店、藝廊與壁畫。"],
+[13.75,100.5397,"4/45/Platinum_Fashion_Mall_(I).jpg","曼谷成衣批發重鎮，Platinum 商場有冷氣，逛起來比較舒服。"],
+[13.72833,100.53333,"5/5d/Bangkok-Bang_Rak_-_Patpong_during_midday_พัฒน์พงศ์_ตอนกลางวัน_(2026_Jul)_-_IMG_02.jpg","是隆區的老牌夜市與酒吧街，屬成人夜生活區。"],
+[13.73681,100.5625,"d/d7/Soi_Cowboy_2023_03.jpg","短短一條霓虹酒吧街，屬成人夜生活區。"],
+[13.74639,100.535,"4/4d/Siam_Paragon_06.23.jpg","曼谷代表性的精品百貨，地下有大型美食街和水族館。"],
+[13.74443,100.53314,"a/ac/Pathumwan_rd_and_Siam_area.jpg","年輕人的購物區，服飾、甜點、咖啡店密集。"],
+[13.74694,100.53972,"d/d1/Central_World_(I).jpg","東南亞最大的百貨之一，廣場前是跨年倒數的熱門地點。"],
+[13.7445,100.5299,"7/70/MBK_CENTER_(8).jpg","手機配件、伴手禮、平價服飾集中的老牌商場。"],
+[13.74667,100.53,"b/b2/BKK_Art_and_Culture_Centre_(II).jpg","白色螺旋走道的當代藝術中心，多數展覽免費。"],
+[13.7268,100.5103,"9/9a/Magnolias_Waterfront_Residences_Iconsiam.jpg","河畔的大型商場，一樓室內水上市場 SookSiam 可以吃遍泰國小吃。"],
+[13.7379,100.5604,"9/96/Terminal_21_Asok_Bangkok_20202021.jpg","每層樓以不同城市為主題，頂樓美食街便宜好吃。"],
+[13.7315,100.5692,"6/6e/EmQuartier_2018.jpg","相連的精品商圈，有空中花園與大量餐廳。"],
+[0,0,"","大型量販店，伴手禮零食、泰式調味料一次買齊。"],
+[13.74444,100.54444,"f/f8/Central_Chidlom.jpg","尚泰百貨旗艦店，美食區選擇多。"],
+[13.74382,100.54641,"7/72/Central_Embassy_Bangkok_20261106.jpg","高端精品百貨，頂樓 Open House 書店很好拍。"],
+[13.7272,100.5473,"6/64/One_Bangkok_from_Witthayu_Junction_(2024-10-26)_03.jpg","倫披尼公園旁的新商圈，結合商場、辦公大樓與公共藝術。"],
+[13.72833,100.53722,"","2025 年開幕的商場，屋頂花園可以俯瞰倫披尼公園。"],
+[13.73417,100.52833,"0/0b/Samyan_Mitrtown_สามย่านมิตรทาวน์.jpg","地鐵站直通的商場，有 24 小時營業區和好拍的隧道。"],
+[13.75836,100.56609,"6/66/CentralPlaza_Grand_Rama_IX_-_Entrance.jpg","拉差達一帶的大型百貨，用餐和購物都方便。"],
+[13.8166,100.5609,"0/00/Front_CentralPlaza_Ladprao.jpg","老牌大型百貨，旁邊的 Union Mall 是平價流行服飾集中地。"],
+[13.69417,100.64806,"4/4f/Seacon_Square_Srinagarindra_(2).jpg","曼谷東區的超大型購物中心，有室內遊樂設施。"],
+[0,0,"","邦卡皮區的大型百貨，頂樓有水上樂園。"],
+[13.8258,100.6791,"d/d9/Fashion_Island,Bangkok_(74).jpg","曼谷東北區的大型商場，與車站以空橋相連。"],
+[13.8768,100.4117,"8/80/Central_Westgate_(55).jpg","暖武里的大型百貨，規模在曼谷近郊數一數二。"],
+[13.72361,100.52833,"d/d9/MahaNakhon_the_tallest_skyscraper_in_Bangkok.jpg","像素造型的 314 公尺高樓，頂樓有戶外玻璃天空步道。"],
+[13.73056,100.54167,"3/3e/Aerial_view_of_Lumphini_Park.jpg","市中心的大公園，湖邊常見巨大的水巨蜥，清晨很多人運動。"],
+[13.7296,100.5546,"9/94/Benjakitti_Forest_Park_(I).jpg","濕地森林上的高架步道，能看城市天際線，傍晚光線最好。"],
+[13.76472,100.53861,"6/69/(2022)_อนุสาวรีย์ชัยสมรภูมิ_เขตราชเทวี_กรุงเทพมหานคร_(5).jpg","圓環中央的紀念碑，周邊小吃密集，船麵街就在附近。"],
+[13.75417,100.54056,"9/9f/Baiyoke_Tower_2_20261106.jpg","高樓層有觀景台與自助餐廳，可以看曼谷全景。"],
+[0,0,"3/32/Suvarnabhumi_Airport_Departures_Hall_Bangkok_Thailand.jpg","曼谷主要國際機場，機場快線可直達市區 Phaya Thai。"],
+[0,0,"","以廉價航空為主的機場，搭深紅線可到曼谷中央車站。"],
+[13.805,100.54167,"1/1f/BangsueGrand_Station_by_WiteePhotography._For_wikipedia.jpg","泰國長途火車的主要車站，前往清邁等地多從這裡出發。"],
+[0,0,"","往芭達雅、羅勇等東部城市的巴士站。"],
+[0,0,"","往泰國北部與東北部的長途巴士站。"],
+[13.7186,100.5127,"6/68/Sathon_Pier_Bangkok_2019_hoponhopoff_boat.jpg","昭披耶河遊船的中央碼頭，去大皇宮、黎明寺、ICONSIAM 都能在這裡搭船。"],
+[0,0,"","辦理簽證延期等手續的移民局，在政府綜合大樓內。"],
+[13.913,100.5478,"1/15/เมืองทองธานี_(4).jpg","大型演唱會與展覽場館，支線開通後可以直接搭車到。"],
+[13.72399,100.55922,"a/ae/ศูนย์การประชุมแห่งชาติสิริกิติ์_Queen_Sirikit_National_Convention_Center_(15).jpg","大型會議與展覽中心，旁邊就是班嘉奇蒂公園。"]];
+const ND=[["廟宇古蹟","大理石寺","Wat Benchamabophit","N2","",13.76658,100.51408,"3/30/Wat_Benjamabophit1.jpg","義大利大理石打造的佛寺，迴廊陳列五十多尊各式佛像。"],
+["廟宇古蹟","鐵寺（王孫寺）","Loha Prasat Wat Ratchanatdaram","BL30","",13.75472,100.50472,"d/d4/03-วัดราชนัดดาราม.jpg","有 37 座金屬尖塔的獨特建築，可以走上頂層。"],
+["廟宇古蹟","拉差波比寺","Wat Ratchabophit","BL30","",13.74917,100.49722,"a/a2/วัดราชบพิธสถิตมหาสีมารามราชวรวิหาร_มุมกว้าง.jpg","外牆貼滿彩瓷，內部卻是歐式風格，遊客不多。"],
+["廟宇古蹟","波旺尼威寺","Wat Bowonniwet Vihara","BL30","",13.76033,100.49986,"a/a0/พระอุโบสถ_วัดบวรนิเวศวิหาร1.jpg","與王室關係深厚的寺院，多位國王曾在此出家。"],
+["廟宇古蹟","巴吞瓦那蘭寺","Wat Pathum Wanaram","CEN","",13.74583,100.53694,"2/27/พระอุโบสถพระเจดีย์เเละพระวิหารวัดปทุมวนาราม.jpg","夾在 Siam Paragon 與 CentralWorld 之間的安靜佛寺。"],
+["廟宇古蹟","因陀羅維漢寺立佛","Wat Intharawihan","BL30","",13.76697,100.50271,"1/1c/Thai_Buddhist_temple.JPG","32 公尺高的金色立佛，站在街區裡非常醒目。"],
+["廟宇古蹟","鍾寺","Wat Rakhang","BL32","",13.7527,100.4854,"3/36/Wat_Rakhang_(II).jpg","大皇宮對岸的河畔寺院，以寺裡的鐘聞名。"],
+["廟宇古蹟","帕育翁寺白塔","Wat Prayurawongsawat","BL32","",13.7372,100.4958,"2/24/Chedi_Wat_Prayur_(II).jpg","巨大的白色鐘型佛塔，可以走進塔內，旁邊有烏龜山。"],
+["廟宇古蹟","甘拉雅尼密寺","Wat Kalayanamit","BL32","",13.74,100.49139,"b/bc/วัดกัลยาณมิตรวรมหาวิหาร2.jpg","供奉大型坐佛，也是河岸華人常來參拜的寺院。"],
+["廟宇古蹟","船寺","Wat Yannawa","S6","",13.7173,100.5136,"7/73/Wat_Yannawa_-_001_Concrete_Chinese_Junk_(12130458466).jpg","寺內有一艘中式帆船造型的佛塔建築。"],
+["廟宇古蹟","聖克魯斯教堂、古迪津社區","Santa Cruz Church Kudi Chin","BL32","",13.73889,100.49389,"0/0e/Santacruise_Church,_BKK_(IV).jpg","粉色圓頂天主教堂，周邊老社區還買得到葡式蛋糕。"],
+["廟宇古蹟","聖母升天主教座堂","Assumption Cathedral","S6","",13.72306,100.51492,"1/1f/Assumption_Cathedral_Bangkok_2023-10_อาสนวิหารอัสสัมชัญ.jpg","紅磚雙塔的羅馬式主教座堂，藏在石龍軍路巷內。"],
+["廟宇古蹟","玫瑰聖母堂","Holy Rosary Church","BL28","",13.73139,100.51361,"b/bd/Wat_Karawah_06.23.jpg","河邊的哥德式教堂，彩繪玻璃相當漂亮。"],
+["廟宇古蹟","錫克廟、小印度","Gurdwara Siri Guru Singh Sabha Phahurat Little India","BL30","",13.74485,100.50062,"e/e1/Gurudwara_Siri_Guru_Singh_Sabha.JPG","金頂白牆的錫克廟，周邊是賣布料與印度小吃的小印度。"],
+["廟宇古蹟","阿南達沙瑪空皇家御會館","Ananta Samakhom Throne Hall","N3","",13.77167,100.51306,"1/1d/Ananta_Samakhom_(I)_(cropped).jpg","文藝復興風格的大理石宮殿，內部不一定開放，外觀就很值得看。"],
+["廟宇古蹟","民主紀念碑","Democracy Monument","BL30","",13.75667,100.50167,"9/9e/010-Democracy_Monument.jpg","拉差當能大道圓環上的地標，紀念 1932 年的憲政改革。"],
+["廟宇古蹟","皇家田廣場","Sanam Luang","BL31","",13.755,100.49306,"8/8a/Sanam_Luang_Bangkok.jpg","大皇宮前的大草坪，王室典禮與節慶活動的場地。"],
+["廟宇古蹟","帕蘇門堡","Phra Sumen Fort Santichaiprakan Park","BL30","",13.764,100.4958,"9/94/0000002_-_(Pom_Phra_Sumen_-_002).jpg","白色的古城堡壘，旁邊的河濱小公園適合看夕陽。"],
+["廟宇古蹟","帕亞泰宮","Phaya Thai Palace","N3","",13.76833,100.53278,"8/8c/Payathai_palace.jpg","拉瑪五世時期的歐式宮殿，內有復古咖啡廳。"],
+["廟宇古蹟","水中佛塔","Phra Samut Chedi","E19","",13.60017,100.58678,"0/0d/0000203-พระสมุทรเจดีย์กลางน้ำ.jpg","昭披耶河口對岸的白色佛塔，從北欖市區搭渡輪過河。"],
+["廟宇古蹟","娜娜廟（瑪哈布寺）","Wat Mahabut Mae Nak Shrine","E9","出站後可搭短程車",0,0,"f/f4/วัดมหาบุศย์_เขตสวนหลวง_กรุงเทพมหานคร_(6).jpg","泰國著名鬼妻娜娜的祠堂，許多人來求姻緣與平安。"],
+["廟宇古蹟","帕希瑪哈泰寺","Wat Phra Sri Mahathat Bang Khen","N17","出站步行可到",0,0,"","車站名稱的由來，1940 年代為紀念民主改革而建。"],
+["廟宇古蹟","克雷島","Ko Kret","PK6","出站後轉車到碼頭，再搭渡輪",13.9127,100.49,"b/b2/Kho-kret-Thailand.JPG","河中小島，以孟族陶藝和週末市集出名，需搭渡輪。"],
+["夜市老街","噠叻仔（老街區）","Talat Noi","BL28","",13.73333,100.51389,"9/96/Rong_Kuak_Shrine_Talat_Noi_ศาลเจ้าโรงเกือก_ตลาดน้อย_2021_June.jpg","老汽車零件行、壁畫和咖啡店混在一起的拍照熱區。"],
+["夜市老街","達叻普老市場","Talat Phlu","S10","",13.71649,100.47386,"9/90/Talat_Phlu_at_morning.jpg","吞武里的老牌小吃街，傍晚攤位最多。"],
+["夜市老街","王朗市場","Wang Lang Market","BL4","",13.7547,100.4852,"","詩里拉醫院旁的平價小吃與服飾市場。"],
+["夜市老街","通羅","Thong Lo","E6","出站就是街口",0,0,"9/97/Soi_Thong_Lor_26_Sep_2012.JPG","日系餐廳、咖啡店與酒吧聚集的時髦街區。"],
+["夜市老街","阿黎文青街區","Ari","N5","出站就是街口",0,0,"7/7c/ซอยอารีย์.jpg","巷弄裡滿是特色咖啡店、早午餐和小店。"],
+["夜市老街","大林江水上市場","Taling Chan Floating Market","RW6","",13.7764,100.4563,"","離市區最近的水上市場之一，以週末為主。"],
+["夜市老街","JJ Mall","JJ Mall Chatuchak","BL13","",13.802,100.5491,"","恰圖恰市集旁的冷氣商場，平日也營業，賣家飾與伴手禮。"],
+["購物","Siam Center、Siam Discovery","Siam Center Siam Discovery","CEN","",13.74639,100.5325,"1/16/Siam_Center_20261105.jpg","主打泰國設計師品牌與選物的潮流商場。"],
+["購物","Gaysorn Village","Gaysorn Village","E1","",13.74589,100.54073,"0/00/Gaysorn_Plaza_(I).jpg","四面佛路口的精緻百貨，以泰國設計與精品為主。"],
+["購物","Fortune Town","Fortune Town IT Mall","BL20","",13.7587,100.5651,"","電腦、手機、相機等 3C 產品的集中地。"],
+["購物","Paradise Park","Paradise Park Bangkok","YL15","",13.6877,100.6476,"","拉瑪九世公園附近的大型百貨。"],
+["購物","Future Park Rangsit、Zpell","Future Park Rangsit","RN10","離車站稍遠，出站後轉車",13.9888,100.6177,"a/a5/ZPELL_at_Future_Park_Rangsit.jpg","曼谷北郊的超大型購物中心。"],
+["購物","Central Bangna","Central Bangna","YL17","",13.6696,100.6346,"","邦納區的老牌大型百貨。"],
+["購物","Seacon Bangkae","Seacon Bangkae","BL36","",13.7116,100.4341,"","帕希洽倫站旁的大型購物中心。"],
+["購物","Central Ramindra","Central Ramintra","PK17","",13.8724,100.602,"","曼谷北區的社區型百貨。"],
+["景觀公園","班嘉希利公園","Benchasiri Park","E5","",13.73034,100.56732,"f/fc/สวนเบญจสิริ_Benchasiri_Park_2020.jpg","EmQuartier 對面的都會公園，有水池與雕塑。"],
+["景觀公園","恰圖恰公園","Chatuchak Park","BL13","",13.80806,100.55556,"2/20/Chatuchak_Park_(I).jpg","逛市集前後休息的好地方，有大草坪和湖。"],
+["景觀公園","詩麗吉王后公園","Queen Sirikit Park","BL13","",13.80667,100.55,"e/e9/Place_ParkQueenSirikit.jpg","以植物收藏聞名，有蓮花池和花園。"],
+["景觀公園","火車公園","Wachirabenchathat Park Rot Fai Park","BL14","",13.812,100.554,"7/79/Wachirabenchatat_park.jpg","由鐵路局高爾夫球場改建的大公園，可以租單車。"],
+["景觀公園","拉瑪九世皇家公園","Suan Luang Rama IX Park","YL15","",13.6851,100.6638,"6/63/Rama_IX_Park.JPG","曼谷最大的公園之一，年底的花展特別受歡迎。"],
+["景觀公園","桑提帕公園","Santiphap Park","N3","",13.7616,100.5407,"","勝利紀念碑附近的小型社區公園。"],
+["景觀公園","薩蘭隆公園","Saranrom Park","BL31","",13.74833,100.495,"3/37/น้ำพุพานโลหะ_สวนสราญรมย์_Bronze_Fountain_of_Saransom_Park.jpg","大皇宮旁的舊王室花園，有噴泉和歐式涼亭。"],
+["景觀公園","昭披耶空中公園","Chao Phraya Sky Park","BL31","",13.739,100.4985,"","舊鐵路橋改成的河上步道公園，可以走到對岸。"],
+["景觀公園","朱拉隆功百年公園","Chulalongkorn University Centenary Park","BL28","",13.7396,100.5238,"","傾斜式綠地設計，兼具滯洪功能的都市公園。"],
+["景觀公園","Chong Nonsi 運河公園","Chong Nonsi Canal Park","S3","",13.7206,100.5309,"","高樓之間的水岸步道，就在車站下方。"],
+["景觀公園","拉瑪八世大橋","Rama VIII Bridge","BL5","",13.7684,100.4948,"6/6c/Bangkok_-_Rama_VIII_Bridge_at_sunrise_Jan_2024.jpg","金色斜張橋，橋下的河濱公園適合看夜景。"],
+["景觀公園","達信大帝紀念碑","King Taksin Monument Wongwian Yai","S8","",13.72631,100.49309,"2/2a/King_Taksin_Monument_(I).jpg","大圓環中央的騎馬雕像，紀念吞武里王朝的創立者。"],
+["景觀公園","Safari World","Safari World","PK26","離車站還有一段路，出站後轉計程車",13.865,100.703,"0/07/Before_the_Show_-_panoramio.jpg","可以搭車看放養動物的野生動物園，另有海洋公園。"],
+["景觀公園","Siam Amazing Park","Siam Amazing Park","PK27","出站後轉計程車",13.80524,100.69723,"f/fd/Original_siam3.jpg","水上樂園加遊樂園，造浪池規模很大。"],
+["景觀公園","北欖鱷魚湖動物園","Samutprakarn Crocodile Farm","E21","出站後轉車",13.57111,100.59639,"7/70/Samutprakarn_CrocodileFarm2.jpg","老牌鱷魚養殖園區。出發前請先確認是否營業。"],
+["景觀公園","拉加曼加拉國家體育場","Rajamangala Stadium","YL7","",13.7554,100.6227,"3/32/Rajamangala_Stadium_in_Bangkok.jpg","泰國最大的體育場，足球賽與大型演唱會常在此舉行。"],
+["藝文展館","曼谷國家博物館","Bangkok National Museum","BL31","",13.7581,100.4915,"e/ec/Siwamok_Phiman_Hall_at_Noon.jpg","泰國最重要的歷史文物收藏，前身是副王宮。"],
+["藝文展館","暹羅博物館","Museum Siam","BL31","",13.744,100.4938,"5/5f/Museum_Siam_20250825.jpg","用互動展覽介紹「什麼是泰國」，就在 Sanam Chai 站出口旁。"],
+["藝文展館","詩麗吉王后織品博物館","Queen Sirikit Museum of Textiles","BL31","",13.752,100.4907,"","展出泰國織品與王后禮服，在大皇宮園區內。"],
+["藝文展館","泰國國立美術館","The National Gallery Bangkok","BL30","",13.7592,100.4941,"","舊造幣廠改建，展出泰國傳統與現代藝術。"],
+["藝文展館","蘇帕甲宮博物館","Suan Pakkad Palace","A8","",13.75667,100.5375,"4/4f/Suan_Pakkad_Palace_(I).jpg","傳統泰式木屋群，收藏古董與精美的漆畫亭。"],
+["藝文展館","MOCA 當代藝術館","Museum of Contemporary Art MOCA","RN4","",13.8519,100.5626,"1/13/Museum_of_Contemporary_Art_(MOCA),_Bangkok,_Thailand_-_20161201-05.jpg","五層樓的泰國現當代藝術收藏，建築本身也很好拍。"],
+["藝文展館","Dib 當代藝術館","Dib International Contemporary Art Museum","E7","",13.7122,100.5797,"","由舊倉庫改建的國際當代藝術館。"],
+["藝文展館","皇家駁船博物館","National Museum of Royal Barges","BL4","",13.762,100.4846,"e/e1/Royal_Barge_National_Museum_-_Bangkok.JPG","展示王室典禮使用的華麗金色長船。"],
+["藝文展館","詩里拉醫學博物館","Siriraj Medical Museum","BL4","",13.75793,100.48585,"a/a7/Siriraj_Bimuksthan_Museum_2023_2.jpg","醫院裡的醫學博物館，部分標本展示較驚悚。"],
+["藝文展館","蛇園","Snake Farm Queen Saovabha Memorial Institute","BL27","",13.73232,100.5327,"2/2e/Queen_Saovabha_Memorial_Institute_main_building.jpg","紅十字會的蛇類研究所，可看毒蛇並有取毒示範。"],
+["藝文展館","曼谷人博物館","Bangkokian Museum","BL28","",13.72833,100.51806,"5/52/Bangkokian_museum.JPG","保留老曼谷中產家庭生活樣貌的木造宅院。"],
+["藝文展館","尼爾森海斯圖書館","Neilson Hays Library","S3","",13.72722,100.52306,"9/97/Bangkok_-_Si_Phraya_-_surawong_street_IMG_7401_neilson_hays_library.jpg","百年新古典風格的英文圖書館，附設咖啡廳。"],
+["藝文展館","郵政總局、TCDC 創意設計中心","Grand Postal Building TCDC","S6","",13.72694,100.51556,"e/e7/Postal_Heritage_Hall,_The_Grand_Postal_Building_(North_Half).jpg","1940 年代的郵政大樓，現在是設計展覽與創作空間。"],
+["藝文展館","庫克立故居","M.R. Kukrit Heritage Home","S3","",13.7198,100.5337,"","前總理的傳統泰式高腳屋，花園很清幽。"],
+["藝文展館","暹羅學會、坎庭之家","Siam Society Kamthieng House","BL22","",13.7392,100.5613,"1/13/Kamthieng_House_Museum,_Siam_Society,_Bangkok.jpg","從清邁遷來的百年蘭納式木屋。"],
+["藝文展館","曼谷海洋世界","Sea Life Bangkok Ocean World","CEN","",13.7458,100.5353,"b/bd/Siam_Ocean_World_Enterance_2011.jpg","Siam Paragon 地下的大型水族館，有海底隧道。"],
+["藝文展館","朱拉隆功大學","Chulalongkorn University","BL27","",13.73836,100.5321,"4/4b/Chulalongkorn_University_Auditorium.jpg","泰國第一所大學，泰式屋頂的大禮堂是校園地標。"],
+["藝文展館","科學教育中心、天文館","Science Centre for Education Bangkok Planetarium","E7","",13.72111,100.58222,"b/b7/Bangkok_planetarium_(cropped).jpg","有天文館與科學展示，適合帶小孩。"],
+["藝文展館","兒童探索博物館","Children Discovery Museum Bangkok","BL13","",13.8034,100.5507,"","可以動手玩的親子博物館，在詩麗吉王后公園旁。"],
+["藝文展館","泰國文化中心","Thailand Cultural Centre Hall","BL19","",13.76667,100.57389,"7/7e/Thailand_Cultural_Centre_1.JPG","大型表演廳，常有音樂會與舞台劇。"],
+["藝文展館","皇家空軍博物館","Royal Thai Air Force Museum","N22","",13.9198,100.6218,"f/f3/ROYAL_THAI_AIR_FORCE_MUSEUM_Photographs_by_Peak_Hora_01.jpg","展出各年代的軍機，部分可以近距離看。"],
+["藝文展館","拉瑪七世博物館","King Prajadhipok Museum","BL30","",13.75604,100.50651,"f/f6/John_Sampson_&_Son_Department_Store,_BKK.jpg","介紹泰國最後一位絕對君主的生平，建築是歐式老洋房。"],
+["藝文展館","拉達那哥欣展覽館","Rattanakosin Exhibition Hall","BL30","",13.7559,100.5038,"","用多媒體介紹曼谷老城的歷史與生活。"]];
+const DM={'喬德夜市':230,'拉差達火車夜市':400},WEST=/^(Wat Arun|Wat Paknam|Iconsiam|Wat Rakhang|Wat Prayura|Wat Kalaya|Santa Cruz|Phra Samut|Talat Phlu|Wang Lang|Taling Chan|尚泰西門|Seacon Bangkae|King Taksin|National Museum of Royal|Siriraj|Rama VIII)/;
 const P=[
-['廟宇古蹟','大皇宮、玉佛寺','Grand Palace','BL31','出站步行約 20 分鐘，天熱可改搭嘟嘟車或計程車'],
+['廟宇古蹟','大皇宮、玉佛寺','Grand Palace','BL31','天熱可改搭嘟嘟車或計程車'],
 ['廟宇古蹟','臥佛寺','Wat Pho','BL31','出站步行可到'],
 ['廟宇古蹟','黎明寺（鄭王廟）','Wat Arun','BL31','走到 Tha Tien 碼頭，再搭渡輪過河'],
 ['廟宇古蹟','金佛寺','Wat Traimit','BL28','出站步行可到'],
@@ -179,7 +329,7 @@ const P=[
 ['購物','暹羅廣場','Siam Square','CEN','出站即到'],
 ['購物','中央世界','CentralWorld','E1','走空橋可到，Siam 站也可以'],
 ['購物','MBK','MBK Center','W1','走空橋可到'],
-['購物','曼谷藝術文化中心','BACC Bangkok Art and Culture Centre','W1','走空橋可到'],
+['藝文展館','曼谷藝術文化中心','BACC Bangkok Art and Culture Centre','W1','走空橋可到'],
 ['購物','ICONSIAM 暹羅天地','Iconsiam','G2','出站即到'],
 ['購物','Terminal 21 Asok','航站21','E4','走空橋可到，BL22 也可以'],
 ['購物','EmQuartier、Emporium、EmSphere','Em District','E5','出站即到'],
@@ -209,7 +359,7 @@ const P=[
 ['機場轉運','移民局（昌瓦塔納）','Immigration Chaeng Watthana','PK12','出站後再轉接駁或短程車'],
 ['機場轉運','IMPACT 展覽館','Impact Arena Muang Thong Thani','MT1','走空橋可到'],
 ['機場轉運','詩麗吉國際會議中心','QSNCC','BL23','與車站相連']
-].map(([cat,zh,en,code,note],i)=>({i,cat,zh,en,code,note}));
+].map((x,i)=>[...x,...OD[i]]).concat(ND).map(([cat,zh,en,code,note,la,lo,img,info],i)=>({i,cat,zh,en,code,la,lo,img,info,note:note.replace(/^(出站|都需)?步行(可到|約 ?[\d 多]+分鐘)$/,'').replace(/，步行約 \d+ 分鐘$/,''),m:DM[zh]||0,west:WEST.test(en)}));
 
 // 路網
 const nodes=[],nid={},adj=[],atG=G.map(()=>[]);
@@ -259,11 +409,11 @@ function find(s){
  return r.sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1])}
 
 
-const $=i=>document.getElementById(i),sel={from:null,to:null};let me=null,opt=0,touched=false,shown=null,near=null,geo='',view='vr',tgt='to',hits=[],wid=null,first=true,man=null,follow=false;
+const $=i=>document.getElementById(i),sel={from:null,to:null};let spotG=null,cat='附近',nsG=null;let me=null,opt=0,touched=false,shown=null,near=null,geo='',view='vr',tgt='to',hits=[],wid=null,first=true,man=null,follow=false;
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v||'')}catch(e){return null}};
 const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`,WALK='M13 4.500h.01M9 21l2-6-2-3 1-4.500 3 .5 2 3 3 1M11 15l3 2 1 4M7 12l1-3 2-1.500',DOWN='M6 9l6 6 6-6',PIN='M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 100 10 5 5 0 000-10z';
-const show1=v=>{view=v;$('vr').hidden=v!=='vr';$('vs').hidden=v!=='vs';$('vm').hidden=v!=='vm';document.querySelector('footer').hidden=v==='vm';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));scrollTo(0,0);if(v==='vm'){fit();upd()}};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show1(b.dataset.v)};
+const show1=v=>{view=v;$('vr').hidden=v!=='vr';$('vs').hidden=v!=='vs';$('vm').hidden=v!=='vm';document.querySelector('footer').hidden=v==='vm';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));scrollTo(0,0);if(v==='vs')spots();if(v==='vm'){fit();upd()}};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='vs'){spotG=null}show1(b.dataset.v)}};
 function set(w,k,by){sel[w]=k?byK[k]:null;if(by){if(w==='from')touched=true;man=null;if(k)store('bkk-rec',[k,...(store('bkk-rec')||'').split(',').filter(x=>x&&x!==k)].slice(0,6).join())}if(w==='to'||by)store('bkk-'+w,k||'');opt=0;draw()}
 
 // 搜尋頁
@@ -271,10 +421,10 @@ const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span clas
 function paint(){const v=$('q').value.trim();hits=find(v);const l=$('ls');
  if(v){l.innerHTML=hits.map(row).join('');if(!hits.length){const p=document.createElement('p');p.style.padding='24px 0';p.textContent='找不到「'+v+'」，試試英文站名或車站代號。';l.append(p)}return}
  const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]).map(k=>byK[k]);hits=[];
- l.innerHTML=(near&&tgt==='from'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
-function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?'從哪一站出發':'要去哪裡';paint();$('ls').scrollTop=0;$('q').focus()}
+ l.innerHTML=(near&&tgt!=='to'?'<h3>離你最近</h3>'+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?'<h3>最近找過</h3>'+rec.map(row).join(''):'')+'<h3>熱門</h3>'+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
+function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?'從哪一站出發':w==='spot'?'看哪一站附近':'要去哪裡';paint();$('ls').scrollTop=0;$('q').focus()}
 const close1=()=>{$('ov').hidden=true;$('q').blur()};
-const choose=k=>{close1();if(view==='vs')show1('vr');set(tgt,k,1);scrollTo(0,0)};
+const choose=k=>{close1();if(tgt==='spot'){spotG=byK[k].g;cat='附近';spots();return scrollTo(0,0)}if(view==='vs')show1('vr');set(tgt,k,1);scrollTo(0,0)};
 $('bfrom').onclick=()=>open1('from');$('bto').onclick=()=>open1('to');$('bk').onclick=close1;$('cl').onclick=()=>{if(!$('q').value)return close1();$('q').value='';paint();$('q').focus()};
 $('q').oninput=paint;$('q').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&hits[0])choose(hits[0].k);if(e.key==='Escape')close1()};
 $('ls').onclick=e=>{const b=e.target.closest('[data-x]');if(b)choose(b.dataset.x)};
@@ -306,7 +456,7 @@ function upd(){const T=trip(),el=$('live');
  if(el){if(T){const v=say(T),l=v.x.g.l;el.innerHTML=`<div class="live" style="${css(l)}"><div class="t"><small>${v.top}</small><b>${v.zh} ${tag(v.c)}</b><span class="en">${v.en}　${S[v.c][2]}</span><p class="go${v.now?' now':''}">${v.go}</p><div class="dots" aria-hidden="true">${v.x.g.stops.map((_,i)=>`<i class="${i<=v.x.i?'d':''}"></i>`).join('')}</div>${weak()}</div><div class="adj"><button data-st="-1"${T.n<1?' disabled':''}>‹ 上一站</button><button data-st="1"${T.n>=T.F.length-1?' disabled':''}>下一站 ›</button></div></div>`}
   else el.innerHTML=near?`<div class="live"><div class="t"><small>${near[0].d<.3?'你現在在':'離你最近'}</small><b>${S[near[0].c][0]} ${tag(near[0].c)}</b><span class="en">${S[near[0].c][1]} 　離車站 ${km(near[0].d)}</span><p class="go">不在這條路線上</p></div><div class="adj" style="grid-template-columns:1fr"><button data-here>改從這一站出發</button></div></div>`:''}
  const m=$('ml');m.hidden=!(T||near);if(T){const v=say(T);m.innerHTML=`<small>${v.top}</small><b>${v.zh} ${show(v.c)}</b><p>${v.go}</p>`}else if(near)m.innerHTML=`<small>${near[0].d<.3?'你現在在':'離你最近'}</small><b>${S[near[0].c][0]} ${show(near[0].c)}</b><p class="en">${S[near[0].c][1]}</p>`;
- if($('nb')&&!$('home').hidden)$('nb').innerHTML=nearH();
+ if($('nb')&&!$('home').hidden){$('nb').innerHTML=nearH();nsUp()}
  if(follow&&me){const u=xy(me);V.x=u[0];V.y=u[1]}map()}
 $('ml').onclick=()=>show1('vr');
 $('fo').onclick=()=>{if(!me)return;follow=true;V.s=Math.max(V.s,7);$('fo').setAttribute('aria-pressed',true);upd()};
@@ -322,6 +472,28 @@ air:['#6fc3e8','<path d="M0 112q22-22 44-6 20-22 48 0 26-16 54 6v34H0z" fill="#f
 const HOT=[['大皇宮、玉佛寺','wat','大皇宮'],['恰圖恰週末市集','mkt','恰圖恰市集'],['ICONSIAM 暹羅天地','riv','ICONSIAM'],['喬德夜市','nig','喬德夜市'],['唐人街耀華力路','chi','唐人街'],['素萬那普機場 BKK','air','素萬那普機場']];
 const hot=HOT.map(h=>{const i=P.findIndex(p=>p.zh===h[0]);return`<button data-p="${i}"><span class="art"><svg viewBox="0 0 146 146"><rect width="146" height="146" fill="${ART[h[1]][0]}"/>${ART[h[1]][1]}</svg></span><b>${h[2]}</b><span class="en">${show(P[i].code)} ${G[GI[P[i].code]].en}</span></button>`}).join('');
 
+// 附近景點
+const KIND={'廟宇古蹟':'wat','夜市老街':'mkt','購物':'riv','景觀公園':'prk','藝文展館':'mus','機場轉運':'air'};
+ART.prk=['#8fd0a5','<circle cx="112" cy="34" r="18" fill="#fff0c9"/><path d="M0 104q40-26 80-8t66-4v54H0z" fill="#3f9a63"/><path d="M40 70h8v44h-8zM98 62h9v52h-9z" fill="#5a3a2a"/><circle cx="44" cy="58" r="27" fill="#2c7a4b"/><circle cx="102" cy="52" r="24" fill="#2c7a4b"/><path d="M0 124q36-12 73 0t73 0v22H0z" fill="#6fc3e8"/>'];
+ART.mus=['#7a2f97','<path d="M18 58 73 26l55 32z" fill="#ffd493"/><path d="M22 58h102v9H22z" fill="#ffb400"/><path d="M30 67h13v46H30zM54 67h13v46H54zM79 67h13v46H79zM103 67h13v46h-13z" fill="#fff"/><path d="M18 113h110v12H18zM8 125h130v21H8z" fill="#ffd493"/>'];
+const west=c=>/^(BL([1-8]|3[2-8])|S([7-9]|1[0-2])|G\d|PP[1-7]|RW[56])$/.test(c);
+const enc=n=>encodeURIComponent(n).replace(/'/g,'%27');
+const pic=p=>{const a=ART[KIND[p.cat]],n=p.img.slice(5);return`<span class="ph"><svg viewBox="0 0 146 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="146" height="146" fill="${a[0]}"/>${a[1]}</svg>${n?`<img alt="${p.zh}" loading="${location.hash==='#all'?'eager':'lazy'}" decoding="async" data-n="${enc(n)}" src="https://upload.wikimedia.org/wikipedia/commons/thumb/${p.img.slice(0,5)}${enc(n)}/500px-${enc(n)}">`:''}</span>`};
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset.n)return;if(t.dataset.f)t.remove();else{t.dataset.f=1;t.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+t.dataset.n+'?width=500'}},true);
+// 從某站到景點：距離與說明
+function far(p,g){const own=GI[p.code]===g;let c=p.code,d=null;if(p.la){d=1/0;for(const x of G[g].codes){const e=dist(p,pos(x));if(e<d){d=e;c=x}}}else if(own&&p.m)d=p.m/1300;
+ const over=p.la&&p.west!==west(c);return{p,c,own,d:d??(own?.15:1/0),over,t:d===null?(p.note||'出站步行可到'):over?`直線 ${km(d)}，要過河`:d*1.3>2.2?`約 ${km(d*1.3)}，建議轉車`:`走路約 ${mins(d)} 分，${km(d*1.3)}`}}
+const around=g=>P.map(p=>far(p,g)).filter(x=>x.d<1.35||x.own).sort((a,b)=>a.d+(a.over?1:0)-b.d-(b.over?1:0));
+const nc=(x,g)=>`<button class="nc" data-s="${x.p.i}" data-from="${g}">${pic(x.p)}<b>${x.p.zh}</b><span class="ds">${x.t}</span><span class="if">${x.p.info}</span></button>`;
+const sc=(x,g,st)=>`<button class="sc" data-s="${x.p.i}" data-from="${g}">${pic(x.p)}<span><b>${x.p.zh}</b><span class="ds">${st?tag(x.p.code)+' ':''}${x.t}</span><span class="if">${x.p.info}</span></span></button>`;
+const strip=(g,skip)=>{const a=around(g).filter(x=>x.p.i!==skip);return a.length?`<div class="hd" style="margin:28px 0 10px"><h2>${G[g].en} 站附近景點</h2><button data-near="${g}">全部 ${a.length} 個</button></div><div class="ncs">${a.slice(0,8).map(x=>nc(x,g)).join('')}</div>`:''};
+function sheet(i,g){const p=P[i],x=far(p,g),f=pos(x.c),b=$('sh').firstElementChild;
+ b.innerHTML=`<button class="x" data-x aria-label="關閉">${ic('M6 6l12 12M18 6 6 18')}</button>${pic(p)}<div class="bd"><h2>${p.zh}</h2><span class="en">${p.en}</span><p>${p.info}</p><div class="wh">${tag(x.c)}<span>從 ${S[x.c][1]} 站${x.t.startsWith('出站')?'':'，'}${x.t}</span></div>${p.note&&p.note!==x.t?`<p>${p.note}</p>`:''}<div class="act"><button class="pill m" data-go="${i}">搭車到這裡</button><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${f.la},${f.lo}&destination=${encodeURIComponent(p.en+' Bangkok')}&travelmode=walking">從車站走過去的地圖</a></div>${p.img?`<p class="cr"><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${enc(p.img.slice(5))}">照片作者與授權（Wikimedia Commons）</a></p>`:''}</div>`;
+ $('sh').hidden=false;b.scrollTop=0;b.querySelector('.x').focus()}
+$('sh').onclick=e=>{if(e.target===$('sh')||e.target.closest('[data-x]'))return void($('sh').hidden=true);const b=e.target.closest('[data-go]');if(b){$('sh').hidden=true;show1('vr');set('to','p'+b.dataset.go,1);scrollTo(0,0);if(!sel.from)open1('from')}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sh').hidden=true});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.target.closest('[data-near]');if(a)sheet(+a.dataset.s,+a.dataset.from);else if(b){spotG=+b.dataset.near;cat='附近';show1('vs');spots()}});
+
 // 首頁
 function sign(n){const c=n.c,l=lineOf(c),q=L[l][6],i=q.indexOf(c),s=S[c],p=q[i-1],x=q[i+1];
  return`<button class="sign" data-g="${n.g}" style="${css(l)}"><span class="t"><span><b>${s[0]}</b><span>${s[1]}</span><span class="en">${s[2]}</span></span><span class="w">${n.d<.15?'就在這':mins(n.d)+' 分鐘<br><span class="en">走路 '+km(n.d)+'</span>'}</span></span><span class="band"><span>${p?'‹ '+S[p][1]:''}</span><em>${show(c)}</em><span>${x?S[x][1]+' ›':''}</span></span></button>`}
@@ -332,8 +504,9 @@ function nearH(){let h='';
  else{const t={frame:'這個檢視畫面不開放定位。先用 Google 地圖找到附近車站，再回來填起點。',http:'用 https 網址開啟才能定位。',deny:'還沒有定位權限，請到瀏覽器設定允許後再試。',fail:'暫時抓不到位置，到空曠處再試一次。',far:'你目前不在曼谷附近，請直接選起點。'}[geo]||'';
   h+=`<div class="tip"><h2>附近有哪些車站</h2><p>${t}</p>${geo==='deny'||geo==='fail'?`<button class="pill" data-loc>${ic(PIN)}重新定位</button>`:`<a class="pill" href="${GM}" target="_blank" rel="noopener">${ic(PIN)}用 Google 地圖看</a>`}</div>`}
  return h}
-function home(){if(!$('nb'))$('home').innerHTML=`<div class="pad"><div id="nb"></div><div class="hd" style="margin:26px 0 8px"><h2>想去哪裡</h2><button data-all>全部景點</button></div></div><div class="hot">${hot}</div>`;$('nb').innerHTML=nearH()}
-$('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if('loc'in d)relocate();else if('all'in d)show1('vs');else if(d.g)set('from','s'+d.g,1);else if(d.p){set('to','p'+d.p,1);scrollTo(0,0);if(!sel.from)open1('from')}};
+function home(){if(!$('nb'))$('home').innerHTML=`<div class="pad"><div id="nb"></div><div id="ns"></div><div class="hd" style="margin:26px 0 8px"><h2>想去哪裡</h2><button data-all>全部景點</button></div></div><div class="hot">${hot}</div>`;$('nb').innerHTML=nearH();nsUp()}
+function nsUp(){const g=near?near[0].g:sel.from?sel.from.g:null;if(g===nsG&&$('ns').innerHTML)return;nsG=g;$('ns').innerHTML=g===null?'':strip(g)}
+$('home').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;if('loc'in d)relocate();else if('all'in d){cat='廟宇古蹟';show1('vs')}else if(d.g&&!d.s)set('from','s'+d.g,1);else if(d.p){set('to','p'+d.p,1);scrollTo(0,0);if(!sel.from)open1('from')}};
 
 // 路線
 const xf=g=>g.al===g.bl?['同站換月台','不用出站。月台 1 往 Lak Song，月台 2 往 Itsaraphap，月台 3、4 往 Charan 13。']:
@@ -342,8 +515,8 @@ const stop=(c,z)=>`<div class="sp${z?' z':''}"><div class="n"><span><b>${S[c][0]
 function draw(){const a=sel.from,b=sel.to,el=$('res');shown=null;
  for(const w of['from','to']){const x=sel[w],t=$('b'+w).querySelector('b');t.className=x?'':'no';t.textContent=x?(x.p?x.zh:x.zh+' '+x.en):w==='from'?'選擇車站':'站名、代號或景點';$('b'+w).querySelector('small').textContent=(w==='from'?'起點':'要去')+(x?'　'+(x.p?show(x.codes[0])+' '+G[x.g].en:x.codes.map(show).join(' / ')):'')}
  const has=!!(a&&b);document.body.classList.toggle('has',has);el.hidden=!has;$('home').hidden=has;if(!has){home();fit();return upd()}
- const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${b.p.note||'出站後步行前往'}</p></div></div>`:''),wl=b.p?`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${S[b.p.code][3]},${S[b.p.code][4]}&destination=${encodeURIComponent(b.p.en+' Bangkok')}&travelmode=walking">從車站走到景點的地圖</a>`:'',back='<button class="pill" data-new>查別的路線</button>';
- if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}<div class="act">${wl}${back}</div>`;return fit()}
+ const end=(b.p?`<div class="chg"><i>${ic(WALK)}</i><div><p><b>${b.zh}</b></p><p>${far(b.p,b.g).t}${b.p.note&&far(b.p,b.g).t!==b.p.note?'。'+b.p.note:''}</p></div></div>`:''),wl=b.p?`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${S[b.p.code][3]},${S[b.p.code][4]}&destination=${encodeURIComponent(b.p.en+' Bangkok')}&travelmode=walking">從車站走到景點的地圖</a>`:'',back='<button class="pill" data-new>查別的路線</button>';
+ if(a.g===b.g){el.innerHTML=`<h2>就在這一站，不用搭車</h2>${end}${strip(b.g,b.p?b.p.i:-1)}<div class="act">${wl}${back}</div>`;return fit()}
  const r1=route(a.g,b.g,0),r2=route(a.g,b.g,25),R2=[r1];if(r2.x<r1.x)R2.push(r2);const r=R2[Math.min(opt,R2.length-1)];shown=r;const rides=r.legs.filter(g=>g.ride);
  const at=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(Date.now()+r.min*6e4));
  let h=`<div id="live"></div><div class="tot"><b>${r.min}<small>分鐘</small></b><p>${!rides.length?'走路就到':r.x?`轉車 ${r.x} 次`:'不用轉車'}，現在出發<br>約 ${at} 到站</p></div><div class="strip" aria-hidden="true">${r.legs.map(g=>g.ride?`<span style="${css(g.l)};flex:${Math.max(3,g.min)} 1 0">${g.min>r.min*.17?L[g.l][0].replace(/（.*/,''):''}</span>`:`<span class="k">${ic(WALK)}</span>`).join('')}</div>`;
@@ -355,7 +528,7 @@ function draw(){const a=sel.from,b=sel.to,el=$('res');shown=null;
  if(sys.has('MRT'))pay.push('MRT 可直接感應非接觸式信用卡進出站。');if(sys.has('BTS'))pay.push('BTS 請買單程票或用 Rabbit 卡，能否刷信用卡看閘門標示。');
  const hr=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(new Date())%24;
  if(hr>=23||hr<6)pay.unshift('現在接近或已過收班時間（多數路線約 06:00 到 24:00），請先確認末班車。');
- el.innerHTML=h+end+(pay.length?`<p class="pay">${pay.join('<br>')}</p>`:'')+`<div class="act"><a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${G[a.g].la},${G[a.g].lo}&destination=${G[b.g].la},${G[b.g].lo}&travelmode=transit">用 Google 地圖看班次</a>${wl}${back}</div>`;fit();upd()}
+ el.innerHTML=h+end+strip(b.g,b.p?b.p.i:-1)+(pay.length?`<p class="pay">${pay.join('<br>')}</p>`:'')+`<div class="act"><a class="pill m" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${G[a.g].la},${G[a.g].lo}&destination=${G[b.g].la},${G[b.g].lo}&travelmode=transit">用 Google 地圖看班次</a>${wl}${back}</div>`;fit();upd()}
 $('res').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){opt=+b.dataset.o;man=null;draw()}else if(b.dataset.st){const T=trip();if(T){man=Math.max(0,Math.min(T.F.length-1,T.n+ +b.dataset.st));upd()}}else if('here'in b.dataset){relocate()}else if('new'in b.dataset){set('to',null,1);scrollTo(0,0)}};
 const M=$('map'),svg=M.querySelector('svg.g'),xy=q=>[(q.lo-100.5)*971,(13.76-q.la)*1000],V={x:45,y:0,s:3};
 const w2=u=>{const r=M.getBoundingClientRect();return[(u[0]-V.x)*V.s+r.width/2,(u[1]-V.y)*V.s+r.height/2]};
@@ -387,19 +560,28 @@ svg.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;
  else{V.x-=(n[0]-o[0])/V.s;V.y-=(n[1]-o[1])/V.s;mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(mv>8&&follow){follow=false;$('fo').setAttribute('aria-pressed',false)}map()}pt.set(e.pointerId,n)});
 svg.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 svg.addEventListener('pointerup',e=>{pt.delete(e.pointerId);if(mv>8||pt.size)return;const r=M.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];let b=26,c;for(const k in S){const q=w2(xy(pos(k))),d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<b){b=d;c=k}}
- $('pick').hidden=!c;if(c){const g=G[GI[c]];$('pick').innerHTML=`<b>${g.zh}</b> ${g.codes.map(tag).join(' ')}<br><span class="en">${g.en}　${g.th}</span><div><button class="pill" data-w="from">從這裡出發</button><button class="pill m" data-w="to">到這裡</button></div>`;$('pick').dataset.g=GI[c]}});
+ $('pick').hidden=!c;if(c){const g=G[GI[c]];$('pick').innerHTML=`<b>${g.zh}</b> ${g.codes.map(tag).join(' ')}<br><span class="en">${g.en}　${g.th}</span><div><button class="pill" data-w="from">從這裡出發</button><button class="pill m" data-w="to">到這裡</button><button class="pill" style="grid-column:1/3" data-near="${GI[c]}">看附近景點</button></div>`;$('pick').dataset.g=GI[c]}});
 M.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=M.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 
 $('pick').onclick=e=>{const b=e.target.closest('[data-w]');if(b){$('pick').hidden=true;const k='s'+$('pick').dataset.g;set(b.dataset.w,k,1);if(sel.from&&sel.to&&innerWidth<900)show1('vr')}};
 
 // 景點
-const cats=[...new Set(P.map(p=>p.cat))];let cat=cats[0];
-const spots=()=>{$('cats').innerHTML=cats.map(c=>`<button class="pill${c===cat?' on':''}" data-k="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');$('pl').innerHTML=P.filter(p=>p.cat===cat).map(p=>`<button class="row" data-p="${p.i}"><span><b>${p.zh}</b><span class="en">${G[GI[p.code]].en} 站${p.note?'，'+p.note:''}</span></span>${tag(p.code)}</button>`).join('')};
+const cats=['附近','廟宇古蹟','夜市老街','購物','景觀公園','藝文展館','機場轉運','全部'];
+function spots(){const auto=sel.to||(near?byK['s'+near[0].g]:sel.from),g=spotG!==null?spotG:auto?auto.g:null,near1=cat==='附近';
+ $('cats').innerHTML=cats.map(c=>`<button class="pill${c===cat?' on':''}" data-k="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+ $('ctr').innerHTML=g===null?'<span><b>先選一個車站</b></span><em>選擇</em>':`<span><small class="en">${spotG!==null?'目前看的車站':sel.to?'目的地車站':near?'你附近的車站':'起點車站'}</small><b>${G[g].zh} ${G[g].codes.map(tag).join(' ')}</b><span class="en">${G[g].en}</span></span><em>更換</em>`;$('ctr').hidden=!near1;
+ if(!near1){$('pl').innerHTML=P.filter(p=>cat==='全部'||p.cat===cat).map(p=>sc(far(p,GI[p.code]),GI[p.code],1)).join('');return}
+ if(g===null){$('pl').innerHTML='<div class="emp"><p>選好車站後，會列出走路可到的景點、距離和介紹。</p></div>';return}
+ const a=around(g),gmap=`<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('attractions near '+G[g].en+' station Bangkok')}/@${G[g].la},${G[g].lo},16z">${ic(PIN)}用 Google 地圖找更多</a>`;
+ let h=a.map(x=>sc(x,g)).join('');
+ if(a.length<2){const more=P.map(p=>far(p,g)).filter(x=>x.p.la&&x.d>=1.35&&!x.own).sort((x,y)=>x.d-y.d).slice(0,4);h=(a.length?h:'<div class="emp" style="padding-bottom:4px"><p>這站走路可到的範圍內，還沒有收錄景點。</p></div>')+`<h2 style="margin:22px 0 4px">再遠一點</h2>`+more.map(x=>sc({...x,t:`約 ${km(x.d*1.3)}，在 ${G[GI[x.p.code]].en} 站下車`},GI[x.p.code])).join('')}
+ $('pl').innerHTML=h+`<div class="emp">${gmap}</div>`}
 $('cats').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const x=$('cats').scrollLeft;cat=b.dataset.k;spots();$('cats').scrollLeft=x;scrollTo(0,0)}};
-$('pl').onclick=e=>{const b=e.target.closest('[data-p]');if(b){show1('vr');set('to','p'+b.dataset.p,1);if(!sel.from)open1('from')}};
+$('ctr').onclick=()=>open1('spot');
 spots();
 const a0=store('bkk-from'),b0=store('bkk-to');let framed=true;try{framed=self!==top}catch(e){}
 geo=!navigator.geolocation||framed?'frame':!isSecureContext?'http':'wait';
 if(byK[a0])set('from',a0);if(byK[b0])set('to',b0);draw();if(geo==='wait')locate();
+if(location.hash==='#all'){cat='全部';show1('vs')}
 }
 </script></body></html>
