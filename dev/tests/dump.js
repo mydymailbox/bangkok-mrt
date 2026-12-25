@@ -1,0 +1,2 @@
+const fs=require('fs');const h=fs.readFileSync(process.argv[2],'utf8');const js=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
+const cut=js.slice(js.indexOf('{')+1,js.indexOf("const $=i=>"));module.exports=new Function(cut+';return{G,GI,L,S,P,nodes,adj,route,latest:typeof latest==="undefined"?0:latest,lastOf:typeof lastOf==="undefined"?0:lastOf,hm:typeof hm==="undefined"?0:hm,applyCal:typeof applyCal==="undefined"?0:applyCal,CAL:typeof CAL==="undefined"?0:CAL,find,items,byK,norm,pos,dist}')();
