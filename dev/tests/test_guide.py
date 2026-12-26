@@ -55,6 +55,8 @@ body='''
     # 不給用鏡頭：說明原因，箭頭照樣能用；問權限時關掉，鏡頭不能留著開
     g=new();fx(g,(q[0]-.0015,q[1]),10);dest(g,'RN2');g.evaluate("void(navigator.mediaDevices.getUserMedia=()=>Promise.reject(new Error('no')))");g.tap('[data-ar]');g.wait_for_timeout(200);ok('denied',vis(g,'gd') and '箭頭一樣可以用' in T(g)[2],T(g))
     g=new();fx(g,(q[0]-.0015,q[1]),10);dest(g,'RN2');g.evaluate("(()=>{const m=navigator.mediaDevices,f=m.getUserMedia.bind(m);m.getUserMedia=async c=>{await new Promise(r=>setTimeout(r,300));return window.st=await f(c)}})()");g.tap('[data-ar]');g.wait_for_timeout(50);g.tap('[data-gc]');g.wait_for_timeout(900);ok('closed early',g.evaluate("!!window.st&&st.getTracks().every(t=>t.readyState==='ended')"))
+    # 鏡頭剛開、畫面還沒播出來就關掉，不能出錯，鏡頭也要關（頁面錯誤會印 ERR）
+    g=new();fx(g,(q[0]-.0015,q[1]),10);dest(g,'RN2');g.evaluate("(()=>{const m=navigator.mediaDevices,f=m.getUserMedia.bind(m);m.getUserMedia=async c=>window.st=await f(c);HTMLMediaElement.prototype.play=()=>new Promise(r=>setTimeout(r,600))})()");g.tap('[data-ar]');g.wait_for_function('window.st');g.evaluate("document.querySelector('[data-gc]').click()");g.wait_for_timeout(900);ok('closed while starting',g.evaluate("st.getTracks().every(t=>t.readyState==='ended')&&!document.querySelector('#gd').classList.contains('cam')"))
     # 景點、常用
     g=new({'bkk-fav':json.dumps([{'id':'a1','n':'酒店','i':'hotel','c':'BL28','la':13.7395,'lo':100.514}],ensure_ascii=False)});fx(g,P('BL28'));dest(g,'金佛寺');g.tap('#res [data-gp]');ok('spot',vis(g,'gd') and '金佛寺' in g.inner_text('#gt'));g.tap('[data-gc]');g.wait_for_timeout(200);ok('closed',not vis(g,'gd'));dest(g,'酒店');g.tap('#res [data-gf]');ok('fav','酒店' in g.inner_text('#gt'))
     for w,hh in((320,568),(844,390)):
