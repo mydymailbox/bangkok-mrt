@@ -32,7 +32,7 @@ body='''
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.set_default_timeout(4000);g.route('**/*googleapis*',lambda r:r.abort());g.on('pageerror',lambda e:print('ERR',e));g.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('no')}})");g.goto(U);g.wait_for_timeout(200)
     g.tap('nav [data-v=vs]');g.tap('#cats [data-k="全部"]');g.locator('#pl [data-wt]').nth(0).tap();ok('no storage','不允許儲存' in g.inner_text('#tst'))
     # 全部都加進去也不會慢，最窄的螢幕放得下
-    for lang in('zh','en'):
+    for lang in('zh','en','th'):
         n=g.evaluate("document.querySelectorAll('#pl .sc').length");g=new({'bkk-want':json.dumps([f'p{i}' for i in range(n)]),'bkk-lang':lang},viewport={'width':320,'height':568});fx(g,P('BL22'));g.tap('nav [data-v=vs]');g.tap('#cats [data-k="想去"]');t=g.evaluate("(()=>{const t=performance.now();document.querySelector('#cats [data-k=\\"想去\\"]').click();return performance.now()-t})()");print('ms',round(t));ok('fast',t<1500,t);ok('fits 320 '+lang,g.evaluate('document.documentElement.scrollWidth')<=320 and g.evaluate("[...document.querySelectorAll('.wgo')].every(e=>e.scrollWidth<=e.clientWidth+1)"));g.screenshot(path=SHOTS+f'/want-320{lang}.png')
 '''
 exec(compile(head+body,'want','exec'))

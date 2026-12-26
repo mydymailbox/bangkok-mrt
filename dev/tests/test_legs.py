@@ -4,7 +4,7 @@ ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));SHOTS='/tm
 src=open(ROOT+'/dev/tests/test_tracking.py').read();head=src[:src.index('    # 返回鍵')]
 body='''
     BAD="""()=>[...document.querySelectorAll('.strip span,.strip b')].filter(e=>{const r=e.getBoundingClientRect();return !e.innerText.trim()||r.left<0||r.right>innerWidth||e.scrollWidth>e.clientWidth+1}).map(e=>e.innerText)"""
-    for lang in('zh','en'):
+    for lang in('zh','en','th'):
         for W in(320,390):
             for a,c in(('N12','RN02'),('BL22','BL23'),('PP1','YL15'),('MT2','G3'),('A1','RW6'),('MT2','A1'),('W1','RN10'),('BL33','BL5')):
                 g=new({'bkk-lang':lang},viewport={'width':W,'height':844});fx(g,P(a));dest(g,c);n=f'{lang} {W} {a}-{c}'

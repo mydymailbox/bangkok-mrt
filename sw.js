@@ -1,7 +1,7 @@
 // 曼谷捷運怎麼搭：離線支援。改了這個檔案才需要換 V；只改 index.html 不用動。
-const V='2',PRE='bkk-mrt-',PAGE=PRE+'page-v'+V,FONT=PRE+'font-v1',IMG=PRE+'img-v1',KEEP=[PAGE,FONT,IMG];
+const V='3',PRE='bkk-mrt-',PAGE=PRE+'page-v'+V,FONT=PRE+'font-v1',IMG=PRE+'img-v1',KEEP=[PAGE,FONT,IMG];
 const HOME=new URL('./',self.registration.scope).href,WAIT=2500,MAX_IMG=80,MAX_OPAQUE=15,MAX_FONT=80;
-const EXTRA=['manifest.webmanifest','manifest.en.webmanifest','icon-192.png','apple-touch-icon.png'];
+const EXTRA=['manifest.webmanifest','manifest.en.webmanifest','manifest.th.webmanifest','icon-192.png','apple-touch-icon.png'];
 const good=r=>r&&r.ok&&/text\/html/.test(r.headers.get('content-type')||'');
 const getPage=async()=>{const r=await fetch(HOME,{cache:'no-cache',credentials:'same-origin'});if(good(r))await(await caches.open(PAGE)).put(HOME,r.clone());return r};
 

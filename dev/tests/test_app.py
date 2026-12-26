@@ -23,14 +23,14 @@ body='''
     g=new(is_mobile=False,has_touch=False,viewport={'width':1200,'height':800});ok('not on desktop',not g.query_selector('.ins') and g.locator('.insl').count()==0)
     # 從桌面打開時不再出現；英文版裝好後仍是英文
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.set_default_timeout(4000);g.add_init_script(MOCK+";Object.defineProperty(navigator,'standalone',{value:true})");g.goto(U);g.wait_for_timeout(200);ok('hidden when installed',not g.query_selector('.ins') and g.locator('.insl').count()==0)
-    m=json.load(open('manifest.webmanifest'));e=json.load(open('manifest.en.webmanifest'));ok('manifests',m['id']==e['id'] and m['icons']==e['icons'] and e['start_url']=='./?lang=en')
+    m=json.load(open('manifest.webmanifest'));e=json.load(open('manifest.en.webmanifest'));ok('manifests',m['id']==e['id'] and m['icons']==e['icons'] and e['start_url']=='./?lang=en');e=json.load(open('manifest.th.webmanifest'));ok('th manifest file',m['id']==e['id'] and m['icons']==e['icons'] and e['start_url']=='./?lang=th')
     g=new();ok('zh manifest',g.evaluate("document.querySelector('link[rel=manifest]').href").endswith('/manifest.webmanifest'));g=new(EN,user_agent=IP);ok('en manifest',g.evaluate("document.querySelector('link[rel=manifest]').href").endswith('/manifest.en.webmanifest'))
     for v,k in((390,'390'),(320,'320')):
         for t in('i','a'):
-            for st in(None,EN):
-                g=new(st,user_agent=IP,viewport={'width':v,'height':700});g.tap('[data-ins]');g.tap(f'[data-inst={t}]');g.wait_for_timeout(350);n=f'{k} {t} '+('en' if st else 'zh');ok('fits '+n,g.evaluate("(()=>{const d=document.querySelector('#sh>div');return d.scrollWidth<=d.clientWidth&&[...d.querySelectorAll('.mk')].every(m=>m.scrollWidth<=m.clientWidth+1)})()"))
+            for st in(None,EN,{'bkk-lang':'th'}):
+                g=new(st,user_agent=IP,viewport={'width':v,'height':700});g.tap('[data-ins]');g.tap(f'[data-inst={t}]');g.wait_for_timeout(350);n=f'{k} {t} '+(st['bkk-lang'] if st else 'zh');ok('fits '+n,g.evaluate("(()=>{const d=document.querySelector('#sh>div');return d.scrollWidth<=d.clientWidth&&[...d.querySelectorAll('.mk')].every(m=>m.scrollWidth<=m.clientWidth+1)})()"))
                 x=g.inner_text('#sh');ok('english '+n,not st or not any('\\u3000'<=q<='\\u9fff' for q in x),x)
-                if st:g.screenshot(path=SHOTS+f'/ins-en{k}{t}.png')
+                if st:g.screenshot(path=SHOTS+f'/ins-{st['bkk-lang']}{k}{t}.png')
     # 往下滑關閉
     g=new();fx(g,P('BL15'));g.tap('[data-qk=last]');g.wait_for_timeout(400);y=top(g,'sh')
     drag(g,y+30,y+80,hold=150);ok('short drag stays',vis(g,'sh') and abs(top(g,'sh')-y)<2,top(g,'sh'))
