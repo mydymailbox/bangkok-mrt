@@ -5,4 +5,4 @@ python3 - <<'P'
 h=open('index.html').read();i=h.rindex('<script>');open('/tmp/bkk.js','w').write(h[i+8:h.index('</script>',i)])
 P
 node --check /tmp/bkk.js || exit 1
-for t in dev/tests/test_*.py; do echo "== $t"; python3 "$t" 2>&1 | grep -E "^ERR|^FAIL|^[A-Za-z.]*Error|bad \[\(|offline:"; done
+for t in dev/tests/test_*.py; do echo "== $t"; python3 "$t" 2>&1 | grep -E "^ERR|^FAIL|^[A-Za-z._]*Error|bad \[\(|offline:"; done

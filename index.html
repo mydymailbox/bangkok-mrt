@@ -166,7 +166,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #sw{margin:14px 16px 0}#sw button{padding:7px 10px;line-height:1.3}#sw small{display:block;font-weight:500;color:var(--mut);font-size:13px}#sw b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .emp{padding:22px 0}.emp .pill{margin-top:14px;width:100%}
 #cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}#cats button{flex:none}#cats .pill{min-height:44px;padding:0 18px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.row b{font-size:18px;display:block;line-height:1.35}.row .cs{display:grid;gap:4px;justify-items:end}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;width:100%;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.row b{font-size:18px;display:block;line-height:1.35}.row .aw{display:inline-block;margin-left:6px;font-size:14px;font-weight:500;color:var(--mut)}.row .cs{display:grid;gap:4px;justify-items:end}
 footer{padding:28px 16px calc(var(--tab) + 28px);font-size:13px;color:var(--mut)}
 nav{position:fixed;left:0;right:0;bottom:0;height:var(--tab);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card);box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5}
 nav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--mut)}nav [aria-current=true]{color:var(--ink)}nav svg{border-radius:16px;padding:2px 16px;width:56px!important;height:28px!important}nav [aria-current=true] svg{background:var(--acc);color:#2a1538}
@@ -1005,11 +1005,15 @@ $('fs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fn'&&!
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fadd],[data-fman],[data-f]');if(!b)return;const d=b.dataset;if('fman'in d)favMan();else if('fadd'in d){if(!$('ov').hidden)close1();favEdit(null,d.fadd||'')}else if(d.f&&byK[d.f]){set('to',d.f,1);top0();if(!sel.from)open1('from')}});
 
 // 搜尋頁
-const row=x=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}</b><span class="en">${x.fav?_('常用，','Saved, ')+x.en:x.p?(x.p.near?_('美食，','Food, '):'')+_(`在 ${G[x.g].en} 站下車`,`get off at ${G[x.g].en}`):_(x.en+'　','')+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
+// 「離你最近」站名後面的距離。和首頁一樣用步行距離（直線乘 1.3），太遠就不寫走路時間
+const away=d=>d<.15?_('就在這','Right here'):_('約 ','About ')+km(d*1.3)+(d*1.3>2.2?'':_(`，走路 ${mins(d)} 分`,`, ${mins(d)} min walk`));
+// 選車站時人還在走，只換距離的字，不重排清單，免得按錯
+const awayUp=()=>document.querySelectorAll('#ls [data-aw]').forEach(e=>{const t=away(Math.min(...G[e.dataset.aw].codes.map(c=>dist(me,pos(c)))));if(e.textContent!==t)e.textContent=t});
+const row=(x,d)=>`<button class="row" data-x="${x.k}"><span><b>${x.zh}${typeof d==='string'?` <span class="aw" data-aw="${x.g}">${d}</span>`:''}</b><span class="en">${x.fav?_('常用，','Saved, ')+x.en:x.p?(x.p.near?_('美食，','Food, '):'')+_(`在 ${G[x.g].en} 站下車`,`get off at ${G[x.g].en}`):_(x.en+'　','')+G[x.g].th}</span></span><span class="cs">${x.codes.map(tag).join('')}</span></button>`;
 function paint(){const v=$('q').value.trim();hits=find(v);if(tgt==='fav')hits=hits.filter(x=>!x.fav);const l=$('ls');
  if(v){l.innerHTML=hits.map(row).join('');if(!hits.length){const p=document.createElement('p');p.style.padding='24px 0';p.textContent=_(`找不到「${v}」，試試英文站名或車站代號。`,`No match for “${v}”. Try an English name or a station code.`);l.append(p)}return}
  const rec=(store('bkk-rec')||'').split(',').filter(k=>byK[k]&&!byK[k].fav&&(tgt!=='fav'||!byK[k].p)).map(k=>byK[k]);hits=[];
- l.innerHTML=(tgt==='spot'&&sel.to?`<h3>${_('目的地','Destination')}</h3>`+row(byK['s'+sel.to.g]):'')+(tgt==='fav'?'':FV.length?`<h3>${_('常用','Saved places')}</h3>`+FV.map(f=>row(byK['f'+f.id])).join(''):'')+(near&&tgt!=='to'?`<h3>${_('離你最近','Nearest to you')}</h3>`+near.map(n=>row(byK['s'+n.g])).join(''):'')+(rec.length?`<h3>${_('最近找過','Recent')}</h3>`+rec.map(row).join(''):'')+`<h3>${_('熱門','Popular')}</h3>`+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
+ l.innerHTML=(tgt==='spot'&&sel.to?`<h3>${_('目的地','Destination')}</h3>`+row(byK['s'+sel.to.g]):'')+(tgt==='fav'?'':FV.length?`<h3>${_('常用','Saved places')}</h3>`+FV.map(f=>row(byK['f'+f.id])).join(''):'')+(near&&tgt!=='to'?`<h3>${_('離你最近','Nearest to you')}</h3>`+near.map(n=>row(byK['s'+n.g],away(n.d))).join(''):'')+(rec.length?`<h3>${_('最近找過','Recent')}</h3>`+rec.map(row).join(''):'')+`<h3>${_('熱門','Popular')}</h3>`+HOT.map(i=>row(byK['p'+P.findIndex(p=>p.zh===i[0])])).join('')}
 function open1(w){tgt=w;$('ov').hidden=false;$('q').value='';$('q').placeholder=w==='from'?_('從哪一站出發','Starting station'):w==='spot'?_('看哪一站附近','Station to look around'):w==='fav'?_('輸入車站或附近景點','Station or place nearby'):w==='last'?_('看哪一站的末班車','Station for last trains'):_('要去哪裡','Where to?');paint();$('ls').scrollTop=0;$('q').focus()}
 const close1=()=>{$('ov').hidden=true;$('q').blur()};
 const choose=k=>{close1();if(tgt==='fav'){const x=byK[k];fd.c=x.p?x.p.code:x.codes[0];delete fd.la;delete fd.lo;return favForm()}if(tgt==='last')return lastSheet(byK[k].g);if(tgt==='spot'){spotG=byK[k].g;spots();return top0()}if(view==='vs')show1('vr');set(tgt,k,1);top0()};
@@ -1028,7 +1032,7 @@ function locate(){if(wid!==null)navigator.geolocation.clearWatch(wid);if(!near){
   const q={la:p.coords.latitude,lo:p.coords.longitude,acc:p.coords.accuracy||0,hd:p.coords.speed>.7&&Number.isFinite(p.coords.heading)?p.coords.heading:null},n=nearest(q);
   if(n[0].d>60){if(++farN<2&&near)return;me=q;near=null;geo='far';return draw()}
   farN=0;me=q;gdStep();const id=[q.la,q.lo,q.acc].join(),again=id===lastQ&&q.acc>100;lastQ=id;
-  const a=n.slice(0,3),m=n.find(x=>/^(BL|PP|YL|PK|MT)/.test(x.c));if(!a.includes(m))a[2]=m;near=a;const was=geo;geo='ok';if(!again)track(q);
+  const a=n.slice(0,3),m=n.find(x=>/^(BL|PP|YL|PK|MT)/.test(x.c));if(!a.includes(m))a[2]=m;near=a;const was=geo;geo='ok';awayUp();if(!again)track(q);
   if(rest&&off){rest=false;touched=false;first=true}
   if(!touched&&(first||!sel.to)&&(!sel.from||sel.from.k!=='s'+n[0].g))set('from','s'+n[0].g);else if(was!=='ok')draw();else upd();
   if(q.acc<=200||Date.now()-t0>3e4)first=false},
@@ -1198,7 +1202,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-s]'),b=e.t
 
 // 首頁
 function sign(n){const c=n.c,l=lineOf(c),q=L[l][6],i=q.indexOf(c),s=S[c],p=q[i-1],x=q[i+1];
- return`<button class="sign" data-g="${n.g}" style="${css(l)}"><span class="t"><span><b>${s[0]}</b>${EL?'':`<span>${s[1]}</span>`}<span class="en">${s[2]}</span></span><span class="w">${n.d<.15?_('就在這','Right here'):mins(n.d)+_(' 分鐘<br><span class="en">走路 ',' min<br><span class="en">walk ')+km(n.d)+'</span>'}</span></span><span class="band"><span>${p?'‹ '+S[p][1]:''}</span><em>${show(c)}</em><span>${x?S[x][1]+' ›':''}</span></span></button>`}
+ return`<button class="sign" data-g="${n.g}" style="${css(l)}"><span class="t"><span><b>${s[0]}</b>${EL?'':`<span>${s[1]}</span>`}<span class="en">${s[2]}</span></span><span class="w">${n.d<.15?_('就在這','Right here'):mins(n.d)+_(' 分鐘<br><span class="en">走路 ',' min<br><span class="en">walk ')+km(n.d*1.3)+'</span>'}</span></span><span class="band"><span>${p?'‹ '+S[p][1]:''}</span><em>${show(c)}</em><span>${x?S[x][1]+' ›':''}</span></span></button>`}
 const GM='https://www.google.com/maps/search/?api=1&query=MRT+BTS+station+near+me';
 function nearH(){let h='';
  if(geo==='ok')h+=`<div class="hd"><h2>${near[0].d<.3?_('你現在在這一站','You are at this station'):_('離你最近的車站','Nearest station')}</h2><button data-loc>${ic(PIN)}${_('更新</button>','Update</button>')}</div>${sign(near[0])}${near[0].d>.06?`<button class="pill gb" data-gs="${near[0].c}">${ic(NAV)}${_('箭頭指路，帶我走到車站','Arrow guide to the station')}</button>`:''}<div class="oth">${near.slice(1).map(n=>`<button data-g="${n.g}">${tag(n.c)}<b>${S[n.c][0]}</b><span class="en">${_(`${S[n.c][1]}，走路 ${mins(n.d)} 分`,`${mins(n.d)} min walk`)}</span></button>`).join('')}</div>`;
