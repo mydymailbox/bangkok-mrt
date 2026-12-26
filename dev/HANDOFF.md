@@ -44,7 +44,7 @@
 | `EL`、`_()`、`sb()`、`nm()` | `EL` 是目前是否為英文。`sb()` 是站名下的小字，`nm()` 是一行寫完的站名。英文版會把 `S`、`G` 的中文站名換成英文，搜尋用的名稱在那之前就建好，所以打中文仍找得到 |
 | `XE`、`DE`、`CE` | 景點與美食、菜名、分類的英文。**`P` 加了新項目，`XE` 最後也要加一行**，格式是「名稱\|介紹\|提醒」。程式比對用的鍵（`p.zh`、`cat`）仍是中文，顯示名稱用 `p.t` |
 | `#lng` | 切換語言，會重新載入。第一次來的人可以用 `?lang=en` 直接開英文版，自己選過的語言優先 |
-| `facSheet()`、`WC`、`LF`、`LK`、`BG` | 車站設施：廁所、電梯、自助寄物櫃、人工寄物。首頁捷徑和路線頁都能開。沒有資料的站會寫「還沒查到可靠資料」，不要用猜的補上 |
+| `facSheet()`、`facCard()`、`WC`、`LF`、`TX`、`LK`、`BG` | 車站設施，用圖示加狀態（有、問站務員、不確定、沒查到）。`facCard()` 是首頁 `#fac` 和路線頁的入口卡。`WC`、`LF` 回傳 [狀態, 說明]，查不到寫 0，不要猜；這時視窗會改列最近確定有的站 |
 | `WT`、`wtB()`、`wtSet()`、`wtList()` | 想去清單。`WT` 是景點編號（`p0`…），後加的在前面。愛心按鈕用 `[data-wt]`，按下只換按鈕、不重排清單，按錯可以馬上按回來。清單在「景點美食」的「想去」分類，首頁 `#wt` 有內容才顯示 |
 | `<footer>`、`#src` | 頁尾只留一行，資料來源收在「資料來源」裡，點了才展開（使用者嫌太長）。新的來源加在裡面的 `<p>`，中英文都要；OpenStreetMap、Namtang GTFS、Wikimedia 的標示不能刪 |
 | `layer()`、`hist()` | 視窗與手機返回鍵 |
@@ -63,8 +63,9 @@ localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`
 - BEM 票價頁寫明請勿大量存取，不要批次抓取。
 - **Google 資料**：網頁只存地點編號、名稱和自己寫的介紹，不存評分和照片。美食照片是 Wikimedia 的菜色示意圖。
 - **車站設施**（2026-12-26 查，沒有現場核對）：
-  - 廁所：藍線、紫線依 BEM 設施說明頁；BTS 依 2024-06-07 公告「每站都有，請站務員帶路」（MGR Online、Thaiger）；機場快線依 2019 年營運商貼文和 Kapook；中央車站依 seat61。金線、黃線、粉紅線和其餘紅線車站沒有找到資料。
-  - 電梯：藍線、紫線依 BEM（每站兩部，馬路兩側各一）；機場快線依兩個旅遊網站；BTS 只列 2018 年 ThisAble.me 逐站調查有路面電梯的站（Nana 當時沒有，Victory Monument 當時未開放，都不列）；紅線依 2023 年每日新聞的電梯修復報導。**電梯在幾號出口還沒有資料。**
+  - 廁所：藍線、紫線依 BEM 設施說明頁，藍線的出口（`TX`）至少兩份資料都提到（Sanook 2018、home.co.th 2023、inzpy 2023、lemon8 2025）；BTS 依 2024-06-07 公告「每站都有，請站務員帶路」；粉紅線依營運商 X 貼文「每站都有，在售票樓層」；機場快線依 2019 年營運商貼文和 Kapook；中央車站依 seat61；Rangsit 依 OpenStreetMap 和 lemon8。黃線（lemon8）和 Bang Bamru（Pantip）只有旅客提到，所以寫「問站務員」。金線和其餘紅線站沒有資料。
+  - 電梯：藍線、紫線依 BEM；紅線依營運商 SRTET 各站頁面和 Bangkok Post 的維修清單（Taling Chan 的頁面沒列電梯，所以是不確定）；粉紅線依 ADB 環評（每站有，但路面電梯會鎖，要找站務員）；黃線依 PPTV；金線依 checkraka 實地文章；機場快線依旅遊網站；BTS 依 BLT Bangkok 2018-04-05 和 The Standard，當時 Nana、Sala Daeng、Saphan Taksin 還缺到路面的電梯，之後有沒有補裝查不到。2018 年後開通的 BTS 站只有維基百科的概括說明。**電梯在幾號出口還沒有資料。**
+  - OpenStreetMap 有電梯標記，但 2026-12-26 從雲端連 overpass-api.de 一直被中斷，沒有取到。
   - Lock Box：官網憑證有問題讀不到，所以只列至少兩份網路清單都提到的車站和出口（salehere、asia-study、storagenearme、lemon8）。只有一份提到的沒列：Sutthisan、Huai Khwang、Thailand Cultural Centre、Phra Ram 9、Phetchaburi、BTS Phaya Thai、機場快線 Makkasan 等。中央車站依 thailandtrains 和 seat61。
   - AIRPORTELs：依該公司網站的地點頁（2026-11 更新）。
 - **藍線月台**：1 號往 Lak Song，2 號往 Tha Phra（經 Bang Sue）。BL1 的 3、4 號往 BL2 方向。

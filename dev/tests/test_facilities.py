@@ -9,15 +9,15 @@ body='''
     def pick(g,q):
         g.tap('#sh [data-fcp]');g.fill('#q',q);g.press('#q','Enter');g.wait_for_timeout(80)
     # 首頁：還沒定位先問車站；選了就顯示
-    g=new();g.evaluate('err(1)');g.tap('[data-qk=fac]');ok('ask station',vis(g,'ov'));g.fill('#q','Lat Phrao');g.press('#q','Enter');g.wait_for_timeout(80);x=T(g);print(x.replace('\\\\n','/'));ok('locker exit','4 號出口' in x and '售票樓層' in x)
+    g=new();g.evaluate('err(1)');g.tap('#fac button');ok('ask station',vis(g,'ov'));g.fill('#q','Lat Phrao');g.press('#q','Enter');g.wait_for_timeout(80);x=T(g);print(x.replace('\\\\n','/'));ok('locker exit',x.count('4 號出口')==2)
     ok('not set as destination',not vis(g,'res'))
-    # 粉紅線沒有資料，要照實說，並指到最近能寄的站
-    pick(g,'PK5');x=T(g);ok('unknown is said',x.count('還沒查到可靠資料')==2 and '沒有查到寄物' in x,x);g.tap('#sh .lb2');g.wait_for_timeout(80);ok('nearest storage','泰銖' in T(g),T(g))
+    # 查不到的要說不確定，並指到最近確定有廁所和能寄行李的站，不能整頁空白
+    pick(g,'RN02');x=T(g);ok('unknown is said','不確定' in x and '最近確定有廁所' in x and '最近可以寄行李' in x,x);ok('red lift',g.locator('#sh .fct .s2').count()==1);g.screenshot(path=SHOTS+'/fac0.png');g.tap('#sh .fr >> nth=0');g.wait_for_timeout(80);ok('nearest toilet',g.locator('#sh .fct .s2').count()>=1,T(g))
     # 有定位時直接看最近的站；
-    g=new();fx(g,P('E4'));g.tap('[data-qk=fac]');g.wait_for_timeout(80);x=T(g);ok('near',all(k in x for k in('E4','Terminal 21','Lock Box')),x);ok('counter once',x.count('Terminal 21')==1);g.screenshot(path=SHOTS+'/fac.png')
+    g=new();fx(g,P('E4'));ok('home shows station','Asok' in g.inner_text('#fac') and g.locator('#fac em').count()==3);g.screenshot(path=SHOTS+'/fach.png');g.tap('#fac button');g.wait_for_timeout(80);x=T(g);ok('near',all(k in x for k in('E4','Terminal 21','自助寄物櫃')),x);ok('counter once',x.count('Terminal 21')==1);g.screenshot(path=SHOTS+'/fac.png')
     g.tap('#sh [data-x]')
     # 路線頁：目的地的按鈕，視窗裡可換到路線上其他站
-    dest(g,'BL15');q='#res [data-fcs]';ok('route button','Lat Phrao' in g.inner_text(q));g.tap(q);g.wait_for_timeout(80);n=g.locator('.fcr button').count();ok('route stations',n>1,n);g.locator('.fcr button').first.tap();g.wait_for_timeout(80);ok('switch',g.get_attribute('.fcr button >> nth=0','aria-pressed')=='true');g.screenshot(path=SHOTS+'/facr.png')
+    dest(g,'BL15');q='#res [data-fcs]';ok('route button','Lat Phrao' in g.inner_text(q));g.locator(q).scroll_into_view_if_needed();g.screenshot(path=SHOTS+'/facq.png');g.tap(q);g.wait_for_timeout(80);n=g.locator('.fcr button').count();ok('route stations',n>1,n);g.locator('.fcr button').first.tap();g.wait_for_timeout(80);ok('switch',g.get_attribute('.fcr button >> nth=0','aria-pressed')=='true');g.screenshot(path=SHOTS+'/facr.png')
     N=json.loads(__import__('subprocess').run(['node','-e',"process.argv[2]='index.html';console.log(require('./dev/tests/dump.js').G.length)"],capture_output=True,text=True).stdout)
     # 每一站，中英文，最窄寬度
     for l in('zh','en'):
