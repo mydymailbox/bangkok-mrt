@@ -4,7 +4,7 @@
 
 開啟網頁：https://mydymailbox.github.io/bangkok-mrt/
 
-- 中文為預設，右上角可切換英文；英文版可直接開 https://mydymailbox.github.io/bangkok-mrt/?lang=en
+- 中文為預設，右上角可切換英文和泰文；可直接開 [英文版](https://mydymailbox.github.io/bangkok-mrt/?lang=en) 或 [泰文版](https://mydymailbox.github.io/bangkok-mrt/?lang=th)
 - 定位你目前在哪一站，搭車時顯示還有幾站下車或轉車（需要允許瀏覽器定位）
 - 用中文、英文、泰文站名、車站代號或景點查路線
 - 列出車站附近景點，附照片、簡介與步行距離

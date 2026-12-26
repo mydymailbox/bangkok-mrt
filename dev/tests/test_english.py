@@ -12,17 +12,17 @@ body='''
         g.wait_for_timeout(60);h=g.evaluate(HAN);ok('no Chinese: '+n,not h,h);h=g.evaluate(CUT);ok('fits: '+n,not h,h)
     EN={'bkk-lang':'en'}
     # 預設中文，按一下換英文並記住，再按回中文；路線要留著
-    g=new();ok('default zh',g.evaluate('document.documentElement.lang')=='zh-Hant' and '想去哪裡' in g.inner_text('h1') and g.inner_text('#lng')=='English')
-    fx(g,P('E4'));dest(g,'BL31');g.tap('#lng');g.wait_for_timeout(300);fx(g,P('E4'));ok('switch',g.evaluate("document.documentElement.lang+localStorage['bkk-lang']")=='enen' and 'Sanam Chai' in g.inner_text('#bto') and vis(g,'res'),g.inner_text('#ask'));ok('title','Bangkok by Train' in g.title())
-    g.reload();g.wait_for_timeout(200);ok('remembered',g.inner_text('#lng')=='中文');g.tap('#lng');g.wait_for_timeout(300);ok('back to zh','三塘' in g.inner_text('#bto') or '要去' in g.inner_text('#bto'),g.inner_text('#bto'));ok('zh kept',g.evaluate("localStorage['bkk-lang']")=='zh')
+    g=new();ok('default zh',g.evaluate('document.documentElement.lang')=='zh-Hant' and '想去哪裡' in g.inner_text('h1') and g.inner_text('#lng [aria-pressed=true]')=='中文')
+    fx(g,P('E4'));dest(g,'BL31');g.tap('#lng [data-lg=en]');g.wait_for_timeout(300);fx(g,P('E4'));ok('switch',g.evaluate("document.documentElement.lang+localStorage['bkk-lang']")=='enen' and 'Sanam Chai' in g.inner_text('#bto') and vis(g,'res'),g.inner_text('#ask'));ok('title','Bangkok by Train' in g.title())
+    g.reload();g.wait_for_timeout(200);ok('remembered',g.inner_text('#lng [aria-pressed=true]')=='EN');g.tap('#lng [data-lg=zh]');g.wait_for_timeout(300);ok('back to zh','三塘' in g.inner_text('#bto') or '要去' in g.inner_text('#bto'),g.inner_text('#bto'));ok('zh kept',g.evaluate("localStorage['bkk-lang']")=='zh')
     # 英文連結：沒選過語言才生效
     g.goto(U+'?lang=en');g.wait_for_timeout(200);ok('own choice wins',g.evaluate('document.documentElement.lang')=='zh-Hant')
     g=new();g.evaluate('localStorage.clear()');g.goto(U+'?lang=en');g.wait_for_timeout(200);ok('?lang=en',g.evaluate('document.documentElement.lang')=='en' and g.is_visible('h1'));g.goto(U);g.wait_for_timeout(200);ok('?lang=en kept',g.evaluate('document.documentElement.lang')=='en')
     # 分享來的路線換語言後還在
-    g=new();g.goto(U+'?n=1#r=A1~E4');g.wait_for_timeout(200);g.tap('#lng');g.wait_for_timeout(300);ok('shared kept','Suvarnabhumi' in g.inner_text('#bfrom') and g.inner_text('.shr span')=='A route shared with you',g.inner_text('#ask'))
+    g=new();g.goto(U+'?n=1#r=A1~E4');g.wait_for_timeout(200);g.tap('#lng [data-lg=en]');g.wait_for_timeout(300);ok('shared kept','Suvarnabhumi' in g.inner_text('#bfrom') and g.inner_text('.shr span')=='A route shared with you',g.inner_text('#ask'))
     # 不能儲存的瀏覽器：還是能切換
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.route('**/*googleapis*',lambda r:r.abort());g.on('pageerror',lambda e:print('ERR',e));g.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('no')}})");g.goto(U);g.wait_for_timeout(200)
-    g.tap('#lng');g.wait_for_timeout(300);ok('no storage en',g.evaluate('document.documentElement.lang')=='en');g.tap('#lng');g.wait_for_timeout(300);ok('no storage zh',g.evaluate('document.documentElement.lang')=='zh-Hant')
+    g.tap('#lng [data-lg=en]');g.wait_for_timeout(300);ok('no storage en',g.evaluate('document.documentElement.lang')=='en');g.tap('#lng [data-lg=zh]');g.wait_for_timeout(300);ok('no storage zh',g.evaluate('document.documentElement.lang')=='zh-Hant')
     # 每個畫面，最窄與一般寬度
     for W in(320,390):
         w=f' {W}';v={'viewport':{'width':W,'height':760}}

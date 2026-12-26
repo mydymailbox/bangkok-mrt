@@ -9,7 +9,7 @@ body='''
     # 資料表：景點編號、車站代號都存在，且名稱沒有對錯
     q="""process.argv[2]='index.html';const m=require('./dev/tests/dump.js'),h=require('fs').readFileSync('index.html','utf8'),a=h.indexOf('const XT='),s=h.slice(a,h.indexOf('// 出口編號在 EN',a)).trim().replace(/,$/,'');console.log(JSON.stringify({...new Function(s+';return{XT,XF}')(),P:m.P.map(p=>[p.zh,p.note||''])}))"""
     J=json.loads(__import__('subprocess').run(['node','-e',q],capture_output=True,text=True).stdout);XT=J['XT'];XF=J['XF'];N=J['P']
-    ok('stations exist',all(c in S for v in XT.values() for c in v));ok('format',all(re.fullmatch(r'(W|\\d[AB]?(/\\d[AB]?)*)(\\|[^|]+\\|[^|]+)?',x) for v in XT.values() for x in v.values()))
+    ok('stations exist',all(c in S for v in XT.values() for c in v));ok('format',all(re.fullmatch(r'(W|\\d[AB]?(/\\d[AB]?)*)(\\|[^|]+\\|[^|]+\\|[^|]+)?',x) for v in XT.values() for x in v.values()))
     for i,n in((0,'大皇宮'),(4,'龍蓮寺'),(16,'恰圖恰週末'),(24,'花市'),(42,'Samyan'),(49,'王權'),(62,'詩麗吉國際'),(84,'帕希瑪哈泰'),(99,'Seacon Bangkae'),(121,'蘇帕甲'),(137,'空軍'),(150,'Rama 9'),(151,'ICONSIAM'),(154,'Samyan'),(160,'One Bangkok'),(173,'ICONSIAM'),(218,'CentralWorld'),(223,'Ladprao'),(235,'Rama 9'),(236,'Rama 9'),(237,'Terminal 21'),(252,'Ladprao')):ok(f'index {i}',n in N[i][0],N[i][0])
     # 介紹裡手寫的出口要和資料表一致
     for i,(n,t) in enumerate(N):
