@@ -18,5 +18,5 @@ with sync_playwright() as p:
     g.reload();g.wait_for_timeout(900);g.tap('#fv [data-f]');g.wait_for_timeout(300);print(T('#ask'),'|',T('#res')[:150]);print(g.eval_on_selector_all('#res .act a,#res .act button','e=>e.map(x=>x.textContent+" "+(x.href||""))'))
     g.tap('#bto');g.wait_for_timeout(100);print(T('#ls')[:160]);g.screenshot(path=SHOTS+'/3.png');g.fill('#q','小明');print(T('#ls'));g.press('#q','Enter');g.wait_for_timeout(200);print(T('#ask'))
     g.tap('#bto');g.fill('#q','BL31');g.press('#q','Enter');g.wait_for_timeout(200);g.tap('#res [data-fadd]');print(T('#fs')[:80]);g.tap('[data-fx]')
-    g.tap('#bto');g.fill('#q','小明');g.press('#q','Enter');g.reload();g.wait_for_timeout(900);print('reload',T('#ask'));g.tap('[data-new]');g.tap('[data-fman]');g.screenshot(path=SHOTS+'/4.png')
+    g.tap('#bto');g.fill('#q','小明');g.press('#q','Enter');g.wait_for_timeout(300);g.reload();g.wait_for_timeout(900);print('reload',T('#ask'));g.tap('[data-new]');g.tap('[data-fman]');g.screenshot(path=SHOTS+'/4.png')
     g.tap('.mg:nth-of-type(3) [data-fe]');g.fill('#fn','老家');g.tap('[data-fsave]');g.tap('[data-fman]');g.tap('[data-fd]');g.tap('[data-fd]');g.tap('[data-fx]');print(T('#fv'),g.evaluate("localStorage['bkk-fav']"),g.evaluate('document.documentElement.scrollWidth'))

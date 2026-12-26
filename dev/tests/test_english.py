@@ -41,8 +41,10 @@ body='''
         g.tap('[data-fman]');chk(g,'edit places'+w);g.tap('#fs [data-fx]')
         g.evaluate("document.querySelector('[data-gs]')?.click()");chk(g,'guide'+w);g.evaluate("document.querySelector('[data-turn]')?.click()");chk(g,'guide consent'+w);g.evaluate("document.querySelector('[data-gc]').click()")
         g.tap('nav [data-v=vm]');g.wait_for_timeout(150);chk(g,'map'+w);g.tap('nav [data-v=vs]')
-        for k in range(9):g.locator('#cats button').nth(k).tap();chk(g,f'places {k}'+w)
+        for k in range(g.locator('#cats button').count()):g.locator('#cats button').nth(k).tap();chk(g,f'places {k}'+w)
         n=g.locator('#pl .sc').count();ok('all places',n>140,n);bad=[]
+        for k in(0,1):g.locator('#pl [data-wt]').nth(k).tap()
+        chk(g,'wish saved'+w);g.tap('#cats [data-k="想去"]');ok('wish list'+w,g.locator('#pl .wgo').count()==2);chk(g,'wish list'+w);g.tap('nav [data-v=vr]');chk(g,'home wish list'+w);g.tap('nav [data-v=vs]');g.tap('#cats [data-k="全部"]')
         # 每一張介紹卡（景點；美食另外看）
         bad=g.evaluate("(H=>{const f=eval(H),o=[];for(const e of document.querySelectorAll('#pl .sc')){e.click();const h=f();if(h.length)o.push(h);document.querySelector('#sh [data-x]').click()}return o.slice(0,4)})("+json.dumps(HAN)+")");ok('place cards'+w,not bad,bad)
         g.goto(U+'?n=2#food',wait_until='domcontentloaded');g.wait_for_timeout(250);chk(g,'food'+w);bad=g.evaluate("(H=>{const f=eval(H),o=[];for(const e of document.querySelectorAll('#pl .sc')){e.click();const h=f();if(h.length)o.push(h);document.querySelector('#sh [data-x]').click()}return o.slice(0,4)})("+json.dumps(HAN)+")");ok('food cards'+w,not bad,bad)
