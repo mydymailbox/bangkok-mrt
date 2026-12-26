@@ -22,7 +22,7 @@ with sync_playwright() as p:
     fx=lambda g,q,acc=20,age=0:(g.evaluate(f'fix({q[0]},{q[1]},{acc},{age})'),g.wait_for_timeout(20))
     live=lambda g:g.inner_text('#live').replace('\n','/') if g.query_selector('#live') else '(none)'
     def dest(g,q):g.tap('#bto');g.fill('#q',q);g.press('#q','Enter');g.wait_for_timeout(120)
-    vis=lambda g,i:g.is_visible('#'+i)
+    vis=lambda g,i:g.is_visible('#'+i) and not g.evaluate(f"document.getElementById('{i}').hidden")  # 視窗關閉後還會滑出一下，這時算已關閉
     # 返回鍵、焦點、捲動
     g=new();fx(g,P('BL15'));g.evaluate('scrollTo(0,300)');g.tap('#bto');g.wait_for_timeout(100);ok('ov focus',g.evaluate("document.activeElement.id")=='q');ok('inert',g.evaluate("document.querySelector('#app').inert"))
     g.go_back();g.wait_for_timeout(200);ok('back closes search',not vis(g,'ov'));ok('scroll kept',abs(g.evaluate('scrollY')-300)<60,g.evaluate('scrollY'))  # Playwright 點按前會自己捲一點;ok('focus back',g.evaluate("document.activeElement.id")=='bto')
