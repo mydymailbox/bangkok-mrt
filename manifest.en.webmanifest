@@ -1,0 +1,30 @@
+{
+  "id": "/bangkok-mrt/",
+  "name": "Bangkok by Train",
+  "short_name": "BKK Train",
+  "description": "Bangkok MRT and BTS routes, transfers and places near each station",
+  "lang": "en",
+  "start_url": "./?lang=en",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff8f5e",
+  "theme_color": "#ff8f5e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
