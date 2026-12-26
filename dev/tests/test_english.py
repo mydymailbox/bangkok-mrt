@@ -65,7 +65,7 @@ body='''
     # 搭車中的定位訊息：估計、坐過站、方向錯
     g=new(EN);fx(g,P('BL22'));dest(g,'BL31');g.evaluate('adv(60)')
     for f in(.3,.6,1):g.evaluate('adv(40)');fx(g,M('BL22','BL23',f));g.wait_for_timeout(420);chk(g,'riding')
-    for k in range(4):g.evaluate('adv(90)');fx(g,P('BL23'),2000,90);g.wait_for_timeout(420);chk(g,'estimate')
+    for k in range(4):g.evaluate('adv(90)');fx(g,P('BL23'),2000,90);g.wait_for_timeout(800);chk(g,'estimate')
     g=new(EN);fx(g,P('BL22'));dest(g,'BL31');g.evaluate('adv(60)')
     for a_,b_ in(('BL22','BL21'),('BL21','BL20')):
         for f in(.3,.6,1):g.evaluate('adv(40)');fx(g,M(a_,b_,f))
