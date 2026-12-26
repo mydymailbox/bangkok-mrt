@@ -32,7 +32,7 @@ body='''
     spin(g,275,75);g.wait_for_timeout(250);n=g.evaluate(GRN);ok('route line',n>1000,n);g.screenshot(path=SHOTS+'/ar2.png');spin(g,0,20)
     fx(g,(S2[0],S2[1]+.00095),10);print('過第一個路口',T(g));ok('advance','直走' in T(g)[0] or '前' in T(g)[0],T(g))
     fx(g,(S2[0]+.001,S2[1]+.004),10);ok('throttle',len(calls)==1);g.evaluate('adv(40)');fx(g,(S2[0]+.001,S2[1]+.004),10);g.wait_for_timeout(200);ok('reroute',len(calls)==2,len(calls))
-    fx(g,st,10);print('抵達',T(g));ok('there','到了' in T(g)[0])
+    fx(g,st,10);print('抵達',T(g));ok('there','車站就在附近' in T(g)[0],T(g))
     g.go_back();g.wait_for_timeout(250);ok('back closes',not vis(g,'gd'));ok('camera off',g.evaluate("!document.querySelector('#gv').srcObject"))
     # 服務失敗、沒有羅盤
     g=new();fx(g,(st[0]-.003,st[1]),15);g.route('**/routing.openstreetmap.de/**',lambda r:r.abort());g.tap('[data-gs]');g.tap('[data-turn]');g.tap('[data-yes]');g.wait_for_timeout(300);print(T(g));ok('fallback','查不到' in T(g)[2]);ok('cardinal','往' in T(g)[0] and '方走' in T(g)[0],T(g))
