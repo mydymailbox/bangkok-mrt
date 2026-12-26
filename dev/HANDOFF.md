@@ -1,6 +1,6 @@
 # 交接說明
 
-給接手修改的人（或新的 Claude 對話）。更新於 2026-12-25。
+給接手修改的人（或新的 Claude 對話）。更新於 2026-12-26。
 
 ## 基本規則
 
@@ -42,6 +42,7 @@
 | `EL`、`_()`、`sb()`、`nm()` | `EL` 是目前是否為英文。`sb()` 是站名下的小字，`nm()` 是一行寫完的站名。英文版會把 `S`、`G` 的中文站名換成英文，搜尋用的名稱在那之前就建好，所以打中文仍找得到 |
 | `XE`、`DE`、`CE` | 景點與美食、菜名、分類的英文。**`P` 加了新項目，`XE` 最後也要加一行**，格式是「名稱\|介紹\|提醒」。程式比對用的鍵（`p.zh`、`cat`）仍是中文，顯示名稱用 `p.t` |
 | `#lng` | 切換語言，會重新載入。第一次來的人可以用 `?lang=en` 直接開英文版，自己選過的語言優先 |
+| `facSheet()`、`WC`、`LF`、`LK`、`BG` | 車站設施：廁所、電梯、自助寄物櫃、人工寄物。首頁捷徑和路線頁都能開。沒有資料的站會寫「還沒查到可靠資料」，不要用猜的補上 |
 | `layer()`、`hist()` | 視窗與手機返回鍵 |
 
 localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`、`m`、`cal`、`osm`、`tix`（紀念車票）、`lang`（語言）。
@@ -54,6 +55,11 @@ localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`
 - **即時到站**：沒有找到 MRT 的公開資料；BTS 沒有官方公開 API。
 - BEM 票價頁寫明請勿大量存取，不要批次抓取。
 - **Google 資料**：網頁只存地點編號、名稱和自己寫的介紹，不存評分和照片。美食照片是 Wikimedia 的菜色示意圖。
+- **車站設施**（2026-12-26 查，沒有現場核對）：
+  - 廁所：藍線、紫線依 BEM 設施說明頁；BTS 依 2024-06-07 公告「每站都有，請站務員帶路」（MGR Online、Thaiger）；機場快線依 2019 年營運商貼文和 Kapook；中央車站依 seat61。金線、黃線、粉紅線和其餘紅線車站沒有找到資料。
+  - 電梯：藍線、紫線依 BEM（每站兩部，馬路兩側各一）；機場快線依兩個旅遊網站；BTS 只列 2018 年 ThisAble.me 逐站調查有路面電梯的站（Nana 當時沒有，Victory Monument 當時未開放，都不列）；紅線依 2023 年每日新聞的電梯修復報導。**電梯在幾號出口還沒有資料。**
+  - Lock Box：官網憑證有問題讀不到，所以只列至少兩份網路清單都提到的車站和出口（salehere、asia-study、storagenearme、lemon8）。只有一份提到的沒列：Sutthisan、Huai Khwang、Thailand Cultural Centre、Phra Ram 9、Phetchaburi、BTS Phaya Thai、機場快線 Makkasan 等。中央車站依 thailandtrains 和 seat61。
+  - AIRPORTELs：依該公司網站的地點頁（2026-11 更新）。
 - **藍線月台**：1 號往 Lak Song，2 號往 Tha Phra（經 Bang Sue）。BL1 的 3、4 號往 BL2 方向。
 - **上下層月台**：BL25 Lumphini、BL26 Si Lom、BL27 Sam Yan 的 2 號在上層 B2、1 號在下層 B4。樓層來自維基百科（BL27 有泰文、英文兩版），三站是疊式月台另有早期 MRTA 資料。使用者在 Sam Yan 往 Lat Phrao 走錯過，這是 `test_check.py` 的主要案例。
 - **站內不畫指引線**：地下沒有可靠定位，畫線會帶錯路。
