@@ -1524,7 +1524,7 @@ function arDraw(ts){if(!gCam||$('gd').hidden)return;requestAnimationFrame(arDraw
 let gCamB=false;
 async function gdCam(on){const v=$('gv');if(!on){if(gCam)gCam.getTracks().forEach(t=>t.stop());gCam=null;v.srcObject=null;v.hidden=$('gl').hidden=true;$('gd').classList.remove('cam','ar');gdBtns();return}
  if(gCam||gCamB)return;gCamB=true;const to=gt;
- try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if($('gd').hidden||gt!==to){s.getTracks().forEach(t=>t.stop());return}gCam=s;v.srcObject=s;v.hidden=false;await v.play().catch(()=>{});$('gd').classList.add('cam');$('gl').hidden=false;gPos=null;gMsg='';requestAnimationFrame(arDraw)}catch(e){gMsg=_('沒有開啟鏡頭，箭頭一樣可以用。','The camera is off. The arrow still works.')}finally{gCamB=false}gdBtns();gdPaint()}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if($('gd').hidden||gt!==to){s.getTracks().forEach(t=>t.stop());return}gCam=s;v.srcObject=s;v.hidden=false;await v.play().catch(()=>{});if($('gd').hidden||gt!==to)return;$('gd').classList.add('cam');$('gl').hidden=false;gPos=null;gMsg='';requestAnimationFrame(arDraw)}catch(e){gMsg=_('沒有開啟鏡頭，箭頭一樣可以用。','The camera is off. The arrow still works.')}finally{gCamB=false}if($('gd').hidden||gt!==to)return;gdBtns();gdPaint()}
 function gdBtns(){const cam=camOk();
  $('gx').innerHTML=(cam?`<button data-cam aria-pressed="${!!gCam}">${gCam?_('關閉鏡頭','Camera off'):_('鏡頭指引線','Camera guide')}</button>`:'')+`<button data-turn aria-pressed="${!!gR}"${gBusy?' disabled':''}>${gR?_('改回直線箭頭','Straight arrow'):_('顯示路口轉彎','Show turns')}</button><a target="_blank" rel="noopener" href="${gt.u}">${_('Google 地圖','Google Maps')}</a>`}
 let gAsk=false;
