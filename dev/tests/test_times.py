@@ -15,7 +15,7 @@ body='''
     ok('arrived','到了' in live(g),live(g));g.reload();g.wait_for_timeout(200);dest(g,'BL20') if 0 else None
     g.evaluate("localStorage.removeItem('bkk-trip')");g.reload();g.wait_for_timeout(200);SET(g,'2026-12-28T23:20');fx(g,P('BL20'));dest(g,'BL29');print(g.inner_text('.tot').replace('\\n','/'),'|',g.inner_text('.late').replace('\\n','/'));g.evaluate("document.querySelector('.tot').scrollIntoView()");g.wait_for_timeout(80);g.screenshot(path=SHOTS+'/1.png')
     ok('cal note','校正' in g.inner_text('.pay'));g.tap('[data-cal]');g.wait_for_timeout(80);ok('cal cleared',g.evaluate("localStorage.getItem('bkk-cal')")in('',None) and '已用你的' not in g.inner_text('.pay'))
-    SET(g,'2026-12-29T01:30');dest(g,'BL26');print(g.inner_text('.late').replace('\\n','/'));SET(g,'2026-12-29T04:40');dest(g,'BL27');print(g.inner_text('.late').replace('\\n','/'));SET(g,'2026-12-31T23:50');dest(g,'BL26');print(g.inner_text('.lt'))
+    SET(g,'2026-12-29T01:30');dest(g,'BL26');print(g.inner_text('.late').replace('\\n','/'));SET(g,'2026-12-29T04:40');dest(g,'BL27');print(g.inner_text('.late').replace('\\n','/'));SET(g,'2026-12-31T23:50');dest(g,'BL26');print(g.locator('.late,.lt').first.inner_text())
     # 壞的校正資料
     g=new({'bkk-cal':'{"constructor":[1,1],"BL20-BL21":["x",1],"BL21-BL22":[9,2]}'});ok('bad cal',vis(g,'home'))
 '''
