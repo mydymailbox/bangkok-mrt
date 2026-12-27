@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8139),functools.partial(Q,directory=ROOT));threading.Thread(target=sv.serve_forever,daemon=True).start()
 U='http://localhost:8139/index.html'
-MOCK='''(()=>{let off=+(sessionStorage.o||0);const D=Date.now.bind(Date);Date.now=()=>D()+off;window.adv=s=>{off+=s*1000;sessionStorage.o=off};window.cbs={};let id=0;
+MOCK='''(()=>{try{if(!sessionStorage.tour)localStorage.setItem('bkk-tour','1')}catch(e){}  /* 其他測試不要新手帶領 */let off=+(sessionStorage.o||0);const D=Date.now.bind(Date);Date.now=()=>D()+off;window.adv=s=>{off+=s*1000;sessionStorage.o=off};window.cbs={};let id=0;
 const g={watchPosition(o,e){cbs[++id]=[o,e];return id},clearWatch(i){delete cbs[i]},getCurrentPosition(){}};Object.defineProperty(navigator,'geolocation',{value:g});
 window.fix=(la,lo,acc=20,age=0)=>Object.values(cbs).forEach(c=>c[0]({coords:{latitude:la,longitude:lo,accuracy:acc},timestamp:Date.now()-age*1000}));window.err=c=>Object.values(cbs).forEach(x=>x[1]({code:c}))})()'''
 S=json.loads(__import__('subprocess').run(['node','-e',"process.argv[2]='index.html';const m=require('./dev/tests/dump.js');console.log(JSON.stringify(m.S))"],capture_output=True,text=True).stdout)

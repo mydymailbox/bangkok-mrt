@@ -7,7 +7,7 @@ s=http.server.ThreadingHTTPServer(('127.0.0.1',8127),H);threading.Thread(target=
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,color_scheme='dark',geolocation={'latitude':13.8050,'longitude':100.5735,'accuracy':20},permissions=['geolocation'])
-    g=c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
+    g=c.new_page();g.add_init_script("localStorage.setItem('bkk-tour','1')");g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
     g.goto('http://localhost:8127/index.html');g.wait_for_timeout(900)
     T=lambda q:g.inner_text(q).replace('\n','/')
     g.tap('#fv [data-fadd]');g.tap('[data-fsave]');print(T('#fs .er'))

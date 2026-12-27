@@ -10,7 +10,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for lang in('zh','en'):
         c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,color_scheme='dark',geolocation={'latitude':13.7960,'longitude':100.5900,'accuracy':20},permissions=['geolocation'])
-        g=c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
+        g=c.new_page();g.add_init_script("localStorage.setItem('bkk-tour','1')");g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
         g.goto('http://localhost:8143/index.html'+('?lang=en' if lang=='en' else ''));g.wait_for_timeout(900)
         A=lambda:g.eval_on_selector_all('#ls [data-aw]','e=>e.map(x=>x.textContent)')
         K=lambda:g.eval_on_selector_all('#ls [data-aw]','e=>e.map(x=>x.dataset.aw)')

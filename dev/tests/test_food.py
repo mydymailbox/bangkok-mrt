@@ -7,7 +7,7 @@ s=http.server.ThreadingHTTPServer(('127.0.0.1',8128),H);threading.Thread(target=
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,color_scheme='dark',geolocation={'latitude':13.7424,'longitude':100.5101,'accuracy':20},permissions=['geolocation'])
-    g=c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
+    g=c.new_page();g.add_init_script("localStorage.setItem('bkk-tour','1')");g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
     g.goto('http://localhost:8128/index.html');g.wait_for_timeout(900)
     g.evaluate("document.querySelector('.eat').scrollIntoView({block:'center'})");g.wait_for_timeout(200);g.screenshot(path=SHOTS+'/1.png')
     g.tap('[data-eat]');g.wait_for_timeout(200);g.screenshot(path=SHOTS+'/2.png')

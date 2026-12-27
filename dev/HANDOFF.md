@@ -52,12 +52,13 @@
 | `facSheet()`、`facCard()`、`WC`、`LF`、`TX`、`LK`、`BG` | 車站設施，用圖示加狀態（有、問站務員、不確定、沒查到）。`facCard()` 是首頁 `#fac` 和路線頁的入口卡。`WC`、`LF` 回傳 [狀態, 說明]，查不到寫 0，不要猜；這時視窗會改列最近確定有的站 |
 | `WT`、`wtB()`、`wtSet()`、`wtList()` | 想去清單。`WT` 是景點編號（`p0`…），後加的在前面。愛心按鈕用 `[data-wt]`，按下只換按鈕、不重排清單，按錯可以馬上按回來。清單在「景點美食」的「想去」分類，首頁 `#wt` 有內容才顯示 |
 | `<footer>`、`#src` | 頁尾只留一行，資料來源收在「資料來源」裡，點了才展開（使用者嫌太長）。新的來源加在裡面的 `<p>`，三種語言都要；OpenStreetMap、Namtang GTFS、Wikimedia 的標示不能刪 |
+| `tour()`、`trNow()`、`trText()`、`#tr`、`#how` | 新手帶領，底部一條，一次只說一步，要按的地方加亮框（`body[data-tour]`）。步驟看畫面狀態決定：沒起點 1、沒目的地 2、有路線 3 看月台方向、4 確認月台、5 上車後看哪裡。第一次來才自動出現，開始搭車、開視窗、換分頁時收起；首頁「怎麼用？」可以重看。改了 `.dir`、`.pfc`、`#live` 的位置或名稱時要一起改。測試在 `test_tour.py`，其他測試預先設 `bkk-tour` 為 1 |
 | `layer()`、`hist()` | 視窗與手機返回鍵 |
 | `slide()`、`drop()` | 換頁滑入、視窗往下滑關閉。視窗開關仍然只看 `hidden`，滑出動畫由 CSS（`transition-behavior`、`@starting-style`）處理，不支援的瀏覽器會直接開關。手機系統自己有返回動畫時加 `.nt`，避免播兩次 |
 | `insUp()`、`insSheet()` | 「放到手機桌面」教學，從桌面打開或在電腦上不顯示。按鈕名稱照 Apple 使用手冊（iOS 27：網址列選單圖示是三條線，iOS 26 是三個點）和 Google Chrome 說明，改版時要重新核對。Android 能直接安裝時改用系統的安裝視窗 |
 | `manifest.en.webmanifest`、`manifest.th.webmanifest` | 英文、泰文版用，從桌面打開才會仍是同一種語言。圖示和 `id` 要和中文的相同 |
 
-localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`、`m`、`cal`、`osm`、`tix`（紀念車票）、`want`（想去清單）、`lang`（語言）、`ins`（關掉了桌面教學卡片）。
+localStorage 的鍵都以 `bkk-` 開頭：`from`、`to`、`rec`、`fav`、`trip`、`m`、`cal`、`osm`、`tix`（紀念車票）、`want`（想去清單）、`lang`（語言）、`ins`（關掉了桌面教學卡片）、`tour`（新手帶領：0 進行中，1 看過了）。
 
 ## 資料來源與判斷
 

@@ -7,7 +7,7 @@ s=http.server.ThreadingHTTPServer(('127.0.0.1',8129),H);threading.Thread(target=
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,color_scheme='dark',geolocation={'latitude':13.7376,'longitude':100.5172,'accuracy':20},permissions=['geolocation'])
-    g=c.new_page();g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
+    g=c.new_page();g.add_init_script("localStorage.setItem('bkk-tour','1')");g.set_default_timeout(5000);g.on('pageerror',lambda e:print('ERR',e));g.route('**/*googleapis*',lambda r:r.abort());g.route('**/*wikimedia*/**',lambda r:r.abort())
     g.goto('http://localhost:8129/index.html');g.wait_for_timeout(900)
     C=lambda t:print(t,'|',g.inner_text('#ctr').replace('\n','/'),'|',g.inner_text('#sw').replace('\n','/') if g.is_visible('#sw') else '-','|',g.inner_text('#pl').replace('\n','/')[:170])
     g.tap('#ns [data-eat]');C('home eat, no dest')

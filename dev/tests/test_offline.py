@@ -7,7 +7,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 os.makedirs('/tmp/w',exist_ok=True);os.path.exists('/tmp/w/bangkok-mrt') or os.symlink(ROOT,'/tmp/w/bangkok-mrt')
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',8149),functools.partial(Q,directory='/tmp/w'));threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.on('pageerror',lambda e:print('ERR',e))
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);c=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);g=c.new_page();g.add_init_script("localStorage.setItem('bkk-tour','1')");g.on('pageerror',lambda e:print('ERR',e))
     U='http://localhost:8149/bangkok-mrt/';g.goto(U,wait_until='domcontentloaded');g.evaluate('navigator.serviceWorker.ready');g.wait_for_timeout(1500)
     sv.shutdown();sv.server_close();c.set_offline(True);g.goto(U+'?v=9',wait_until='domcontentloaded');g.wait_for_timeout(300)
     g.tap('#bfrom');g.fill('#q','BL15');g.press('#q','Enter');g.wait_for_timeout(100);g.tap('#bto');g.fill('#q','大皇宫');g.press('#q','Enter');g.wait_for_timeout(200);print('offline:',g.inner_text('.tot').replace('\n','/'))
