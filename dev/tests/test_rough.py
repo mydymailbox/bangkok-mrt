@@ -12,7 +12,7 @@ body='''
         g.tap('#bfrom');g.wait_for_timeout(150);t=ls(g);ok(la+' list',may in t and nr not in t and g.eval_on_selector_all('#ls [data-aw]','e=>e.every(x=>!x.textContent)'),t[:200])
         fx(g,q,15);t=ls(g);ok(la+' list recovers',nr in t and may not in t and g.eval_on_selector_all('#ls [data-aw]','e=>e.length==3&&e.every(x=>x.textContent)'),t[:200])
         g.tap('#bk');t=nb(g);ok(la+' label recovers','（' not in g.inner_text('#bfrom') and '(' not in g.inner_text('#bfrom'));ok(la+' home recovers',may not in t and at in t and g.query_selector('#nb .sign') is not None,t)
-        fx(g,q,2000);ok(la+' rough again',may in nb(g),nb(g))
+        g.wait_for_timeout(150);fx(g,q,2000);ok(la+' rough again',may in nb(g),nb(g))
     # 界線：150 公尺照舊
     g=new();fx(g,q,150);ok('150 m is fine','現在在' in nb(g),nb(g))
     # 猜的起點要提醒；定位證實或自己選了就不提醒
