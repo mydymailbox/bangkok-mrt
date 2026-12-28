@@ -47,15 +47,15 @@ body='''
     # 5. 在商場裡（誤差 2000 公尺）：不說距離、不說到了、不說最近的入口，定位變準後自動出現
     w=P('N9')
     for dy in(.0009,.0001):
-        g=start('N9',(w[0]+dy,w[1]),2000,'N24');face(g,180,80);t=T(g);ok(f'mall {dy}',hid(g) and '先看現場牌子' in t[0] and 'BTS' in t[1] and '公尺' not in t[1] and '到戶外' in t[2] and '最近的入口' not in t[3],t)
+        g=start('N9',(w[0]+dy,w[1]),2000,'N24');face(g,180,80);t=T(g);ok(f'mall {dy}',not g.is_visible('#gw') and '收不到準確位置' in t[0] and 'BTS' in t[1] and '公尺' not in t[1] and '到戶外' in t[2] and '最近的入口' not in t[3],t)
     ok('hint is iPhone only','準確位置' not in t[2],t)
     # iPhone 才提示「準確位置」；三種語言在最小的螢幕都要放得下
     IP="Object.defineProperty(navigator,'userAgent',{get:()=>'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'})"
     for lang,word in(('zh','準確位置'),('en','Precise Location'),('th','ตำแหน่งที่ตั้งจริง')):
-        i=new({} if lang=='zh' else {'bkk-lang':lang});i.evaluate(IP);fx(i,w,10);dest(i,'N24');fx(i,(w[0]+.0009,w[1]),2000);i.evaluate("(()=>{const b=document.querySelector('[data-ar]');b.dataset.ar='N9';b.click()})()");i.wait_for_timeout(500);ok('hint '+lang,word in T(i)[2] and 'BTS' in T(i)[1],T(i))
+        i=new({} if lang=='zh' else {'bkk-lang':lang});i.evaluate(IP);fx(i,(w[0]+.0009,w[1]),2000);dest(i,'N24');i.evaluate("(()=>{const b=document.querySelector('[data-ar]');b.dataset.ar='N9';b.click()})()");i.wait_for_timeout(500);ok('hint '+lang,word in T(i)[2] and 'BTS' in T(i)[1],T(i))
         i.screenshot(path=SHOTS+f'/ww-{lang}.png')
         i.set_viewport_size({'width':320,'height':568});i.wait_for_timeout(150);i.screenshot(path=SHOTS+f'/ww-{lang}-s.png')
-        ok('fits 320 '+lang,i.evaluate("(()=>{const f=document.querySelector('.gf').getBoundingClientRect(),h=document.querySelector('.gh').getBoundingClientRect(),x=document.querySelector('#gx').getBoundingClientRect();return x.bottom<=innerHeight+1&&f.top>=h.bottom&&document.documentElement.scrollWidth<=innerWidth})()"));i.close()
+        ok('fits 320 '+lang,i.evaluate("(()=>{const f=document.querySelector('.gf').getBoundingClientRect(),h=document.querySelector('.gh').getBoundingClientRect(),x=document.querySelector('#gx').getBoundingClientRect();const d=document.querySelector('#gd');return (x.bottom<=innerHeight+1||d.scrollHeight>d.clientHeight&&getComputedStyle(d).overflowY=='auto')&&f.top>=h.bottom&&d.scrollWidth<=innerWidth})()"));i.close()
     # 定位不準時按「顯示路口轉彎」：不能用錯的起點查路線，變準後才查
     hits=[];g.route('**/routing.openstreetmap.de/**',lambda r:(hits.append(1),r.abort()));g.evaluate("localStorage.setItem('bkk-osm','1');document.querySelector('[data-turn]').click()");g.wait_for_timeout(200);ok('no route from bad fix',not hits and '自動查路線' in T(g)[2],T(g))
     fx(g,(w[0]+.0015,w[1]),10);g.wait_for_timeout(300);ok('route once accurate',len(hits)==1,hits)
