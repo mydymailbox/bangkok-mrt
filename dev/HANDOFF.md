@@ -11,6 +11,8 @@
 - 整個網站就是 `index.html`，沒有建置步驟，直接改它。推送到 `main` 後約 1 分鐘，GitHub Pages 會更新。
 - 改完先跑 `dev/run_tests.sh`，推送後再確認線上版本真的更新了。
 - 另有一份內容相同的 Claude artifact（私人）。那裡不能定位、不能載入外部圖片，屬於次要版本。
+- **著作權與隱私**：公開內容在 `LICENSE`（保留一切權利，不是開源授權，不要改成 MIT 之類）、`PRIVACY.md` 和 `README.md`，網頁上是頁尾的「著作權與隱私」（`legal()`，三種語言）。新增對外連線、手機權限或 localStorage 資料時，這幾處要一起改；`test_legal.py` 會檢查連到的網域都有寫。OpenStreetMap 的資料依 ODbL，不能一起寫成保留權利。
+- 這個 repo 是公開的，不要寫使用者本人的行程、所在位置、姓名、email 或公司。真機回報只寫技術情況。
 
 ## index.html 裡的重要東西
 

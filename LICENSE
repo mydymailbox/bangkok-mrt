@@ -1,0 +1,59 @@
+著作權聲明（保留一切權利）
+Copyright © 2026 mydymailbox. All rights reserved.
+
+本專案「曼谷捷運怎麼搭」（https://mydymailbox.github.io/bangkok-mrt/）不是開放原始碼軟體。
+程式碼公開在 GitHub 上，不代表授權任何人使用。
+
+一、保留的權利
+在著作權法保護的範圍內，本專案的程式碼、畫面設計、插畫、圖示、文字、翻譯，以及內容的
+選擇與編排，權利均由著作權人保留。
+
+二、可以做的事
+1. 透過官方網址，為個人用途正常使用本網站，包括放到手機桌面、分享路線或車票圖片。
+2. 分享或連結到官方網址。
+3. GitHub 服務條款允許的瀏覽與分支（fork），以及法律允許的合理使用。
+
+三、未經著作權人事先書面同意，不得
+1. 複製、修改、翻譯、散布或公開傳輸本專案的全部或一部分。
+2. 在其他網址重新架設，或包裝成 App 上架。
+3. 用於商業用途，包括販售、放置廣告或併入付費服務。
+4. 移除或更改著作權標示，或讓人誤以為是自己的作品或與著作權人有關。
+5. 用來訓練人工智慧模型（GitHub 服務條款另有約定的部分除外）。
+
+四、不屬於著作權人的內容
+下列內容依各自的授權條件使用，不受本聲明第一、三條限制：
+1. OpenStreetMap 資料：車站、出入口與部分景點的座標，包括 dev/data/entrances.json 和
+   index.html 裡的同一份資料，© OpenStreetMap 貢獻者，依 Open Database License (ODbL) 1.0
+   提供。https://www.openstreetmap.org/copyright
+2. 泰國交通部 Namtang GTFS 的班距資料，依 CC BY 4.0 授權，本專案經整理後使用。
+   https://creativecommons.org/licenses/by/4.0/
+3. 景點與菜色照片來自 Wikimedia Commons，檔案不在本專案內，作者與授權見各照片連結。
+4. 字型 LXGW WenKai TC、Prompt、Noto Sans TC 由 Google Fonts 提供，依 SIL Open Font
+   License 1.1 授權。
+5. 車站名稱、營運商名稱與商標屬於各權利人。時刻、票價等事實資料本身不主張著作權。
+
+五、免責聲明
+本網站是個人製作，不是 MRT、BTS 或任何營運商的官方網站，與他們沒有合作或隸屬關係。
+內容依現狀提供，僅供參考，不保證正確、完整或即時。實際班次、票價、月台、出口與設施，
+請以車站現場和營運商公告為準。在法律允許的範圍內，著作權人不對使用本網站造成的損失負責。
+
+六、聯絡與授權
+想取得授權，或認為本專案侵害了你的權利，請到
+https://github.com/mydymailbox/bangkok-mrt/issues 提出（內容是公開的，請勿填寫個人資料）。
+
+----------------------------------------------------------------------
+English summary (the Chinese text above prevails)
+
+This is NOT open-source software. The source is visible on GitHub, but no licence is granted
+to copy, modify, redistribute, re-host, repackage as an app, use commercially, or use for AI
+training without prior written permission, except as GitHub's Terms of Service or the law
+allow. Personal use of the official website, and linking to it, are welcome.
+
+Third-party material is excluded and keeps its own licence: OpenStreetMap data, including
+dev/data/entrances.json and its copy in index.html (© OpenStreetMap contributors, ODbL 1.0);
+Namtang GTFS headways (CC BY 4.0, adapted); Wikimedia Commons photos (see each photo); fonts
+(SIL OFL 1.1); and operators' names and trademarks.
+
+This is an unofficial personal project, not affiliated with any operator. It is provided
+"as is", without warranty of any kind. To the extent permitted by law, the copyright holder
+is not liable for any loss arising from its use.

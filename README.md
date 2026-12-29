@@ -1,6 +1,6 @@
 # 曼谷捷運怎麼搭
 
-手機版曼谷軌道交通路線查詢，涵蓋 MRT、BTS、機場快線與紅線。
+手機版曼谷軌道交通路線查詢，涵蓋 MRT、BTS、機場快線與紅線。個人製作，不是官方網站。
 
 開啟網頁：https://mydymailbox.github.io/bangkok-mrt/
 
@@ -24,4 +24,20 @@
 
 要修改這個網站，請先看 [dev/HANDOFF.md](dev/HANDOFF.md)。
 
-車站、出入口與部分景點座標 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 貢獻者，依 ODbL 授權。景點照片來自 Wikimedia Commons，作者與授權見各照片連結。
+## 資料來源
+
+車站、出入口與部分景點座標 © [OpenStreetMap](https://www.openstreetmap.org/copyright) 貢獻者，依 ODbL 授權。景點照片來自 Wikimedia Commons，作者與授權見各照片連結。班距資料改編自泰國交通部 Namtang GTFS，依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。這些第三方內容不屬於本專案的著作權範圍，請依各自的授權使用。
+
+## 著作權與授權
+
+© 2026 mydymailbox。保留一切權利。
+
+**這不是開放原始碼專案。** 程式碼看得到，不代表可以拿去用。未經書面同意，請勿複製、修改、重新架設、包裝成 App 或用於商業用途。歡迎直接使用或分享[官方網址](https://mydymailbox.github.io/bangkok-mrt/)。完整內容見 [LICENSE](LICENSE)。
+
+## 隱私
+
+沒有帳號、廣告和流量分析。常用車站、位置和搭乘紀錄只留在使用者的手機。會連到哪些外部服務，見[隱私權政策](PRIVACY.md)。
+
+## 免責聲明
+
+這是個人製作的網站，不是 MRT、BTS 或任何營運商的官方網站，與他們沒有合作或隸屬關係。資訊僅供參考，請以車站現場和營運商公告為準。
