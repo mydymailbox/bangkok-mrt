@@ -18,7 +18,7 @@ body='''
     g.screenshot(path=SHOTS+'/list0.png')
     y=g.evaluate("document.querySelector('.stops').getBoundingClientRect().top");g.tap('[data-bd]');w(g);y2=g.evaluate("document.querySelector('.stops').getBoundingClientRect().top")
     ok('list stays put',abs(y-y2)<3 and g.evaluate("document.querySelector('.mid details').open"),(y,y2));ok('start button gone',not g.is_visible('[data-bd]'))
-    ok('total is labelled','全程' in g.inner_text('.tot') and not g.is_visible('.tot .dpb'),g.inner_text('.tot'))
+    ok('total is labelled','全程' in g.inner_text('.tot') and not g.is_visible('.tot .dpb') and not g.is_visible('.arb'),g.inner_text('.tot'))
     n0=num(g);eta=g.inner_text('[data-eta]');ok('minutes at start',20<=n0<=30,lf(g))
     adv(g,600);c=cur(g);ok('one row, same as card',len(c)==1 and code(g) in c[0] and '推估' in c[0],(c,live(g)));ok('list still open',g.evaluate("document.querySelector('.mid details').open"))
     ok('minutes count down',abs(n0-10-num(g))<=1,(n0,num(g)));ok('same arrival',g.inner_text('[data-eta]')==eta and eta in g.inner_text('.la'),(eta,g.inner_text('[data-eta]'),g.inner_text('.la')))
