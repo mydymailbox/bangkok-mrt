@@ -22,9 +22,10 @@ body='''
     # 付款
     pay=lambda g:g.inner_text('.pay')
     x=pay(go('BL11','BL12','2026-12-28T14:00'));ok('mrt cards','JCB' in x and '簽帳金融卡' in x,x)
+    ok('no qr yet','QR' not in pay(go('BL11','BL12','2026-12-28T14:00')));ok('qr tickets','QR 碼' in pay(go('BL11','BL12','2027-01-01T09:00')))
     x=pay(go('YL1','YL11','2026-12-28T14:00'));ok('yellow cards','黃線' in x and 'JCB' not in x,x)
     x=pay(go('E4','N8','2026-12-28T14:00'));ok('bts before','還不能刷' in x,x)
-    g=go('E4','N8','2027-01-01T09:00');x=pay(g);ok('bts after','寬閘門' in x and 'EMV' in g.inner_text('.fare'),x);g.evaluate("document.querySelector('.fare').scrollIntoView({block:'center'})");g.screenshot(path=SHOTS+'/pay27.png')
+    g=go('E4','N8','2027-01-01T09:00');x=pay(g);ok('bts after','寬閘門' in x and '陸續增加' not in x and 'EMV' in g.inner_text('.fare'),x);g.evaluate("document.querySelector('.fare').scrollIntoView({block:'center'})");g.screenshot(path=SHOTS+'/pay27.png')
     for l in('zh','en','th'):
         g=go('E4','BL29','2026-12-31T23:00',{'bkk-lang':l});ok('width '+l,g.evaluate("[...document.querySelectorAll('.fare,.lt,.late')].every(e=>e.scrollWidth<=e.clientWidth+1)"));print(L(g),'|',g.inner_text('.fare').replace('\\n','/'));g.screenshot(path=SHOTS+f'/ny-{l}.png')
 '''
